@@ -1,6 +1,7 @@
 {
   // "entryPoints": ["src/index.ts", "src/types/data.ts"],
-  "entryPoints": ["./src/main.ts"],
+  "entryPoints": ["src/main.ts", "src/*/**"],
+  "categoryOrder": ["Core", "*", "Internal"],
   "out": "docs",
   "plugin": ["typedoc-rhineai-theme"],
   "projectDocuments": [
@@ -8,7 +9,7 @@
     "documents/standard/README.md",
     "documents/agreement/README.md",
     "documents/v2.md",
-    "documents/v3.md",
+    "documents/v3.md"
   ],
   "includeVersion": true
 }

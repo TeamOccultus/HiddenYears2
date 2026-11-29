@@ -34,7 +34,7 @@
  * > ——Mili《铁花飞》
  *
  * @module HiddenYears2
- * @category Main
+ * @category Core
  */
 import { initialize } from "./server/initialize";
 // import "./test";

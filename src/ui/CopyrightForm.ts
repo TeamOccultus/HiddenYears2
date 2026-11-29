@@ -31,7 +31,7 @@ export class CopyrightForm extends FormLike {
           },
           { text: "\n" },
           {
-            text: `CTN Emoji v1.6.0`
+            text: `CTN Emoji v1.7.0`
           }
         ]
       })
