@@ -4,12 +4,10 @@
  */
 import {
   BlockRegistries,
-  BlockWithDestroyCondition,
   FoodMaterial,
   InteractableBlock,
   ItemRegistries,
   JobSkillComponent,
-  OreBlock,
   ToolMaterial,
   WeaponMaterial
 } from "@occultus/api";
@@ -19,7 +17,6 @@ import { WeaponTypeComponent } from "../components/WeaponTypeComponent/Component
 import { CrossbowComponent } from "../components/CrossbowComponent";
 import { ArrowPresentComponent } from "../components/ArrowPresentComponent/Component";
 import { TrophyBundleComponent } from "../components/TrophyBundleComponent/Component";
-import { CoinComponent } from "../components/CoinComponent/Component";
 import { ExpFoodComponent } from "../components/ExpFoodComponent/Component";
 import { FrameActiverComponent } from "../components/FrameActiverComponent/Component";
 import { VaultComponent } from "../components/VaultComponent/Component";
@@ -62,7 +59,6 @@ export function registerCustomComponents() {
   new ArrowPresentComponent("hiddenyears:arrow_present");
   new TrophyBundleComponent("hiddenyears:trophy_bundle");
   new ExpFoodComponent("hiddenyears:exp_food");
-  new CoinComponent("hiddenyears:coin");
   new VaultComponent("hiddenyears:vault");
   new BossSpawnerComponent("hiddenyears:boss_spawner");
   new FrameActiverComponent("hiddenyears:frame_activer");
