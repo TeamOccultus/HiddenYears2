@@ -99,7 +99,6 @@ export function registerCustomComponents() {
   item.add(new ToolMaterial("hiddenyears:custom_tool"));
   item.add(new WeaponMaterial("hiddenyears:custom_weapon"));
   block.add(new InteractableBlock("hiddenyears:interactable"));
-  block.add(new OreBlock("hiddenyears:custom_ore"));
   item.register();
   block.register();
 }
