@@ -1,0 +1,155 @@
+{
+  "pools": [
+    {
+      "rolls": {
+        "min": 1,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "item",
+          "weight": 1,
+          "name": "hiddenyears:bone_pickaxe"
+        },
+        {
+          "type": "item",
+          "weight": 1,
+          "name": "hiddenyears:bone_shovel"
+        },
+        {
+          "type": "item",
+          "weight": 1,
+          "name": "hiddenyears:bone_hammer"
+        },
+        {
+          "type": "item",
+          "weight": 1,
+          "name": "hiddenyears:refined_rock_pickaxe"
+        },
+        {
+          "type": "item",
+          "weight": 1,
+          "name": "hiddenyears:refined_rock_shovel"
+        },
+        {
+          "type": "item",
+          "weight": 1,
+          "name": "hiddenyears:refined_rock_hammer"
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 3,
+        "max": 8
+      },
+      "entries": [
+        {
+          "type": "item",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ],
+          "name": "minecraft:diamond"
+        },
+        {
+          "type": "item",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 5
+              }
+            }
+          ],
+          "name": "minecraft:iron_ingot"
+        },
+        {
+          "type": "item",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ],
+          "name": "minecraft:gold_ingot"
+        },
+        {
+          "type": "item",
+          "weight": 15,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ],
+          "name": "minecraft:bread"
+        },
+        {
+          "type": "item",
+          "weight": 5,
+          "name": "minecraft:iron_pickaxe"
+        },
+        {
+          "type": "item",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ],
+          "name": "minecraft:coal"
+        },
+        {
+          "type": "item",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ],
+          "name": "minecraft:stick"
+        },
+        {
+          "type": "item",
+          "weight": 5,
+          "name": "minecraft:iron_shovel"
+        },
+        {
+          "type": "item",
+          "weight": 5,
+          "name": "hiddenyears:iron_hammer"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "loot_table",
+          "name": "loot_tables/gameplay/village_coin.json"
+        }
+      ]
+    }
+  ]
+}
