@@ -1,0 +1,367 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>boss | @occultus/hidden-years - v3.1.0-alpha.4</title><meta name="description" content="Documentation for @occultus/hidden-years"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-sys-color-primary: #f6be46;
+    --md-sys-color-on-primary: #412d00;
+    --md-sys-color-primary-container: #5d4200;
+    --md-sys-color-on-primary-container: #ffdea3;
+    --md-sys-color-secondary: #d9c4a0;
+    --md-sys-color-on-secondary: #3b2f15;
+    --md-sys-color-secondary-container: #53452a;
+    --md-sys-color-on-secondary-container: #f6e0bb;
+    --md-sys-color-tertiary: #b2cfa8;
+    --md-sys-color-on-tertiary: #1e361a;
+    --md-sys-color-tertiary-container: #344d2f;
+    --md-sys-color-on-tertiary-container: #cdebc2;
+    --md-sys-color-error: #ffb4ab;
+    --md-sys-color-on-error: #690005;
+    --md-sys-color-error-container: #93000a;
+    --md-sys-color-on-error-container: #ffb4ab;
+    --md-sys-color-background: #1e1b16;
+    --md-sys-color-on-background: #e9e1d9;
+    --md-sys-color-surface: #1e1b16;
+    --md-sys-color-on-surface: #e9e1d9;
+    --md-sys-color-surface-variant: #4e4639;
+    --md-sys-color-on-surface-variant: #d1c5b4;
+    --md-sys-color-outline: #9a8f80;
+    --md-sys-color-outline-variant: #4e4639;
+    --md-sys-color-shadow: #000000;
+    --md-sys-color-scrim: #000000;
+    --md-sys-color-inverse-surface: #e9e1d9;
+    --md-sys-color-inverse-on-surface: #34302a;
+    --md-sys-color-inverse-primary: #7a5900;
+    --md-sys-color-surface-dim: #16130e;
+    --md-sys-color-surface-bright: #3d3933;
+    --md-sys-color-surface-container-lowest: #110e09;
+    --md-sys-color-surface-container-low: #1e1b16;
+    --md-sys-color-surface-container: #221f1a;
+    --md-sys-color-surface-container-high: #2d2924;
+    --md-sys-color-surface-container-highest: #38342e
+  }
+}
+:root[data-theme="dark"] {
+  --md-sys-color-primary: #f6be46;
+  --md-sys-color-on-primary: #412d00;
+  --md-sys-color-primary-container: #5d4200;
+  --md-sys-color-on-primary-container: #ffdea3;
+  --md-sys-color-secondary: #d9c4a0;
+  --md-sys-color-on-secondary: #3b2f15;
+  --md-sys-color-secondary-container: #53452a;
+  --md-sys-color-on-secondary-container: #f6e0bb;
+  --md-sys-color-tertiary: #b2cfa8;
+  --md-sys-color-on-tertiary: #1e361a;
+  --md-sys-color-tertiary-container: #344d2f;
+  --md-sys-color-on-tertiary-container: #cdebc2;
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffb4ab;
+  --md-sys-color-background: #1e1b16;
+  --md-sys-color-on-background: #e9e1d9;
+  --md-sys-color-surface: #1e1b16;
+  --md-sys-color-on-surface: #e9e1d9;
+  --md-sys-color-surface-variant: #4e4639;
+  --md-sys-color-on-surface-variant: #d1c5b4;
+  --md-sys-color-outline: #9a8f80;
+  --md-sys-color-outline-variant: #4e4639;
+  --md-sys-color-shadow: #000000;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-inverse-surface: #e9e1d9;
+  --md-sys-color-inverse-on-surface: #34302a;
+  --md-sys-color-inverse-primary: #7a5900;
+  --md-sys-color-surface-dim: #16130e;
+  --md-sys-color-surface-bright: #3d3933;
+  --md-sys-color-surface-container-lowest: #110e09;
+  --md-sys-color-surface-container-low: #1e1b16;
+  --md-sys-color-surface-container: #221f1a;
+  --md-sys-color-surface-container-high: #2d2924;
+  --md-sys-color-surface-container-highest: #38342e
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --md-sys-color-primary: #7a5900;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #ffdea3;
+    --md-sys-color-on-primary-container: #261900;
+    --md-sys-color-secondary: #6c5c3f;
+    --md-sys-color-on-secondary: #ffffff;
+    --md-sys-color-secondary-container: #f6e0bb;
+    --md-sys-color-on-secondary-container: #251a04;
+    --md-sys-color-tertiary: #4b6545;
+    --md-sys-color-on-tertiary: #ffffff;
+    --md-sys-color-tertiary-container: #cdebc2;
+    --md-sys-color-on-tertiary-container: #092007;
+    --md-sys-color-error: #ba1a1a;
+    --md-sys-color-on-error: #ffffff;
+    --md-sys-color-error-container: #ffdad6;
+    --md-sys-color-on-error-container: #410002;
+    --md-sys-color-background: #fffbff;
+    --md-sys-color-on-background: #1e1b16;
+    --md-sys-color-surface: #fffbff;
+    --md-sys-color-on-surface: #1e1b16;
+    --md-sys-color-surface-variant: #ede1cf;
+    --md-sys-color-on-surface-variant: #4e4639;
+    --md-sys-color-outline: #7f7667;
+    --md-sys-color-outline-variant: #d1c5b4;
+    --md-sys-color-shadow: #000000;
+    --md-sys-color-scrim: #000000;
+    --md-sys-color-inverse-surface: #34302a;
+    --md-sys-color-inverse-on-surface: #f8efe7;
+    --md-sys-color-inverse-primary: #f6be46;
+    --md-sys-color-surface-dim: #e1d9d0;
+    --md-sys-color-surface-bright: #fff8f2;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #fbf2e9;
+    --md-sys-color-surface-container: #f5ede4;
+    --md-sys-color-surface-container-high: #efe7de;
+    --md-sys-color-surface-container-highest: #e9e1d9
+  }
+}
+:root[data-theme="light"] {
+  --md-sys-color-primary: #7a5900;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffdea3;
+  --md-sys-color-on-primary-container: #261900;
+  --md-sys-color-secondary: #6c5c3f;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #f6e0bb;
+  --md-sys-color-on-secondary-container: #251a04;
+  --md-sys-color-tertiary: #4b6545;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #cdebc2;
+  --md-sys-color-on-tertiary-container: #092007;
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-background: #fffbff;
+  --md-sys-color-on-background: #1e1b16;
+  --md-sys-color-surface: #fffbff;
+  --md-sys-color-on-surface: #1e1b16;
+  --md-sys-color-surface-variant: #ede1cf;
+  --md-sys-color-on-surface-variant: #4e4639;
+  --md-sys-color-outline: #7f7667;
+  --md-sys-color-outline-variant: #d1c5b4;
+  --md-sys-color-shadow: #000000;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-inverse-surface: #34302a;
+  --md-sys-color-inverse-on-surface: #f8efe7;
+  --md-sys-color-inverse-primary: #f6be46;
+  --md-sys-color-surface-dim: #e1d9d0;
+  --md-sys-color-surface-bright: #fff8f2;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fbf2e9;
+  --md-sys-color-surface-container: #f5ede4;
+  --md-sys-color-surface-container-high: #efe7de;
+  --md-sys-color-surface-container-highest: #e9e1d9
+}
+</style><link rel="stylesheet" href="../assets/material-style.css"/></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar"><div class="tsd-toolbar-contents container"><a href="../index.html" class="title">@occultus/hidden-years - v3.1.0-alpha.4</a><div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/><ul role="listbox" id="tsd-search-results"></ul><div id="tsd-search-status" aria-live="polite" aria-atomic="true"><div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header><div class="container container-main"><div class="col-content"><div class="tsd-page-title"><ul class="tsd-breadcrumb" aria-label="Breadcrumb"><li><a href="更新策划案.html">更新策划案</a></li><li><a href="更新策划案.3.1.0.html">3.1.0</a></li><li><a href="" aria-current="page">boss</a></li></ul></div><div class="tsd-panel tsd-typography"><h1 id="征讨首领" class="tsd-anchor-link">征讨首领<a href="#征讨首领" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>征讨首领是游戏的小 BOSS，他们的挑战难度相对于主线 BOSS 难度更低，同时在客户端资源方面采用原版模型或类原版模型。</p>
+<h2 id="召唤机制" class="tsd-anchor-link">召唤机制<a href="#召唤机制" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>部分群系中有概率生成一系列<strong>征讨遗迹</strong>，通过征讨遗迹中的某个特殊方块可以召唤首领。</p>
+<p>召唤首领，需要将生物引诱到特殊方块上面并将其击杀，击杀生物累计到一定程度后即可开始正式战斗。</p>
+<h2 id="山地类生物群系" class="tsd-anchor-link">山地类生物群系<a href="#山地类生物群系" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="樱花精灵" class="tsd-anchor-link">樱花精灵<a href="#樱花精灵" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>血量：200</li>
+<li>近战攻击：无</li>
+<li>远程攻击：1~3（樱桃飞弹）</li>
+<li>移动方式：漂浮</li>
+<li>模型基础：怒目怪（Minecraft Live 2021 落选生物）</li>
+</ul>
+<p><em>无风时代里，童话书中的美丽精灵</em></p>
+<p><strong>【技能 1】樱花的祝福</strong>（冷却 20 秒）：将自身和玩家脚下九个方块替换为粉红色小花</p>
+<p><strong>【技能 2】自然的盛怒</strong>（冷却 40 秒）</p>
+<p>将自身脚下九个方块中的粉红色小花转换为空气，对一定范围内玩家造成一定量伤害。</p>
+<ul>
+<li>技能范围：5 + 自身脚下可用粉红色小花数</li>
+<li>伤害：2 + 玩家脚下可用粉红色小花数</li>
+</ul>
+<p>【召唤机制】</p>
+<ul>
+<li>召唤方块：征讨祭坛</li>
+<li>召唤遗迹：<strong>樱花巨树</strong></li>
+<li>献祭生物与数量：5 只被动生物</li>
+<li>对应群系：樱花树林、樱花平原</li>
+</ul>
+<p>【掉落】</p>
+<p>掉落<strong>樱桃护符</strong></p>
+<h3 id="安眠亡魂（草甸）" class="tsd-anchor-link">安眠亡魂（草甸）<a href="#安眠亡魂（草甸）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>血量：150</li>
+<li>模型基础：鬼魂（参见<a href="https://wiki.bedrock.dev/guide/files/RP/models/entity/ghost.geo.json">RP/models/entity/ghost.geo.json | Bedrock Wiki</a>）</li>
+<li>随从：<strong>亡魂</strong></li>
+</ul>
+<p><em>不知何时安眠于此的魂灵，对你无礼的行为似乎很不爽……</em></p>
+<p><strong>【技能 1】安魂曲</strong>（开始时使用一次，之后冷却 75 秒）</p>
+<p>召唤两只亡魂随从，若干僵尸与骷髅。</p>
+<p>亡魂随从本体不受伤害，吐出火球对玩家进行伤害。</p>
+<p><strong>【技能 2】幽冥河</strong>（冷却 45 秒）</p>
+<p>杀死半径 15 格内除自身与玩家外所有生物，同时对自身造成若干治疗，选择半径 20 格内某一随机玩家施加若干窒息伤害。</p>
+<ul>
+<li>治疗值：5 + 所有被处死生物最大生命值总和 * 0.3</li>
+<li>伤害值：1 + + 所有被处死生物最大生命值总和 * 0.25</li>
+</ul>
+<p>【召唤机制】</p>
+<ul>
+<li>召唤方块：征讨祭坛</li>
+<li>召唤遗迹：<strong>破败坟墓</strong></li>
+<li>献祭生物与数量：5 只亡灵生物</li>
+<li>对应群系：草甸</li>
+</ul>
+<p>【掉落】</p>
+<p>掉落<strong>亡灵之心</strong>。</p>
+<h2 id="森林类生物群系" class="tsd-anchor-link">森林类生物群系<a href="#森林类生物群系" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="树精（森林）" class="tsd-anchor-link">树精（森林）<a href="#树精（森林）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>模型基础：玩家</li>
+<li>血量：150</li>
+<li>近战攻击：5~8</li>
+</ul>
+<p><em>森林间异变的小精灵</em></p>
+<p>使用其他类型的武器攻击树精一次只能造成 1~2 点伤害，同时向玩家发送消息提示。</p>
+<p>使用斧攻击一次可以造成 12% 的额外伤害，着火后的伤害加倍。</p>
+<p><strong>【技能 1】藤蔓缠绕</strong>（开始时使用一次，之后冷却 30 秒）</p>
+<p>半径 15 格内玩家脚下方块变为「藤蔓」方块，并使玩家获得缓慢 Ⅲ 6 秒。</p>
+<p>如果玩家主手手持打火石或斧，则一次性消耗其 15% 的剩余耐久度。</p>
+<p><strong>【技能 2】林野瘴气</strong>（冷却 45 秒）</p>
+<p>生成<strong>绿色粒子</strong>，对半径 15 格内所有非自身生物添加中毒效果 15 秒与 1~5 点伤害。</p>
+<p>若佩戴森林护符则免疫此技能，佩戴<strong>绿叶精华</strong>可以免疫中毒效果。</p>
+<p>【召唤机制】</p>
+<ul>
+<li>召唤方块：征讨祭坛</li>
+<li>召唤遗迹：<strong>林野祭坛</strong></li>
+<li>献祭生物与数量：5 只亡灵生物</li>
+<li>对应群系：森林</li>
+</ul>
+<p>【掉落】</p>
+<p>掉落<strong>森林护符</strong>。</p>
+<h3 id="流浪弓手（针叶林、积雪针叶林）" class="tsd-anchor-link">流浪弓手（针叶林、积雪针叶林）<a href="#流浪弓手（针叶林、积雪针叶林）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>模型基础：流浪者</li>
+<li>血量：150</li>
+<li>近战攻击：无</li>
+<li>远程攻击：3~5，外加 15 秒缓慢</li>
+</ul>
+<p>若流浪弓手着火，则造成的伤害翻倍。</p>
+<p><strong>【技能 1】游荡首领</strong>（开始时使用一次，之后冷却 45 秒）</p>
+<p>召唤四只流浪者（血量 8），并在玩家脚下生成两格细雪。</p>
+<p><strong>【技能 2】冰箭如雨</strong>（冷却 75 秒）</p>
+<p>向最近的一名玩家射出 8 根带有寒冷效果的箭矢。</p>
+<p>同时杀死半径 15 格内所有流浪者，将其剩余血量转换为自身血量。</p>
+<p>【召唤机制】</p>
+<ul>
+<li>召唤方块：征讨祭坛</li>
+<li>召唤遗迹：<strong>雪林靶场</strong></li>
+<li>献祭生物与数量：5 只流浪者或骷髅</li>
+<li>对应群系：针叶林、积雪针叶林</li>
+</ul>
+<p>【掉落】</p>
+<p>掉落<strong>雪林护符</strong>。</p>
+<h3 id="白雪树精（原始松木针叶林、原始云杉针叶林、雪林）" class="tsd-anchor-link">白雪树精（原始松木针叶林、原始云杉针叶林、雪林）<a href="#白雪树精（原始松木针叶林、原始云杉针叶林、雪林）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>模型基础：<strong>嘎枝</strong></li>
+<li>血量：200</li>
+</ul>
+<h3 id="采花者（神赐花园、繁花森林）" class="tsd-anchor-link">采花者（神赐花园、繁花森林）<a href="#采花者（神赐花园、繁花森林）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>模型基础：灾厄村民</li>
+<li>血量：150</li>
+<li>近战攻击：5~8</li>
+</ul>
+<p><em>曾是灾厄初期采花的孩童，却被异变的光芒照射化为了魔物</em></p>
+<h3 id="王国卫兵（桦木森林、原始桦木森林）" class="tsd-anchor-link">王国卫兵（桦木森林、原始桦木森林）<a href="#王国卫兵（桦木森林、原始桦木森林）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>模型基础：玩家</li>
+<li>血量：150</li>
+</ul>
+<h3 id="血色精灵（黑森林）" class="tsd-anchor-link">血色精灵（黑森林）<a href="#血色精灵（黑森林）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>模型基础：恼鬼（略微放大）</li>
+<li>血量：150</li>
+<li>近战攻击：6~10</li>
+</ul>
+<h3 id="剑士（竹林、稀疏竹林）" class="tsd-anchor-link">剑士（竹林、稀疏竹林）<a href="#剑士（竹林、稀疏竹林）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>模型基础：掠夺者</li>
+<li>血量：150</li>
+<li>近战攻击：6~10</li>
+</ul>
+<h3 id="雨季的诅咒（丛林）" class="tsd-anchor-link">雨季的诅咒（丛林）<a href="#雨季的诅咒（丛林）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>模型基础：旋风人</li>
+<li>血量：150</li>
+<li>战斗时强制天气为雷雨</li>
+</ul>
+<h3 id="冒险者残魂（斑驳森林）" class="tsd-anchor-link">冒险者残魂（斑驳森林）<a href="#冒险者残魂（斑驳森林）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h2 id="湿地类生物群系" class="tsd-anchor-link">湿地类生物群系<a href="#湿地类生物群系" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="巫槌（沼泽）" class="tsd-anchor-link">巫槌（沼泽）<a href="#巫槌（沼泽）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>模型基础：女巫</li>
+<li>血量：150</li>
+<li>使用战锤进行近战攻击</li>
+</ul>
+<p>原型：《女巫之槌》（Malleus Maleficarum）是由海因里希·克拉马与约翰·司布伦格于1487年合著的宗教手册，是<strong>猎巫运动</strong>的实践指南。</p>
+<h3 id="根系之主（红树林沼泽）" class="tsd-anchor-link">根系之主（红树林沼泽）<a href="#根系之主（红树林沼泽）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>血量：150</li>
+</ul>
+<h2 id="平原类生物群系" class="tsd-anchor-link">平原类生物群系<a href="#平原类生物群系" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="灾厄首领（平原、向日葵平原）" class="tsd-anchor-link">灾厄首领（平原、向日葵平原）<a href="#灾厄首领（平原、向日葵平原）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>模型基础：唤魔者</li>
+<li>血量：150</li>
+</ul>
+<h3 id="冰冻塑像（雪原、冰刺之地）" class="tsd-anchor-link">冰冻塑像（雪原、冰刺之地）<a href="#冰冻塑像（雪原、冰刺之地）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>模型基础：雪傀儡？</li>
+<li>血量：150</li>
+</ul>
+<h2 id="干旱类生物群系" class="tsd-anchor-link">干旱类生物群系<a href="#干旱类生物群系" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="武装行商（热带草原、热带高原、风袭热带草原）" class="tsd-anchor-link">武装行商（热带草原、热带高原、风袭热带草原）<a href="#武装行商（热带草原、热带高原、风袭热带草原）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>模型基础：流浪商人</li>
+<li>血量：150</li>
+<li>击败后出现对应 NPC</li>
+</ul>
+<h3 id="木乃伊首领（沙漠）" class="tsd-anchor-link">木乃伊首领（沙漠）<a href="#木乃伊首领（沙漠）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>血量：150</li>
+<li>模型基础：木乃伊</li>
+</ul>
+<h3 id="诅咒沙尘（恶地、风蚀恶地、疏林恶地）" class="tsd-anchor-link">诅咒沙尘（恶地、风蚀恶地、疏林恶地）<a href="#诅咒沙尘（恶地、风蚀恶地、疏林恶地）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>策划：h梓u_元rk</li>
+<li>血量：150</li>
+<li>模型基础：旋风人</li>
+</ul>
+<h2 id="洞穴类生物群系" class="tsd-anchor-link">洞穴类生物群系<a href="#洞穴类生物群系" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="繁茂史莱姆（繁茂洞穴）" class="tsd-anchor-link">繁茂史莱姆（繁茂洞穴）<a href="#繁茂史莱姆（繁茂洞穴）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>血量：150</li>
+<li>模型基础：中型史莱姆</li>
+</ul>
+<h3 id="硫黄史莱姆（硫黄洞穴）" class="tsd-anchor-link">硫黄史莱姆（硫黄洞穴）<a href="#硫黄史莱姆（硫黄洞穴）" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li>血量：150</li>
+<li>模型基础：中型史莱姆</li>
+<li>近战攻击：5~8 伤害</li>
+<li>攻击后：敌人获得 12 秒反胃 III</li>
+</ul>
+</div></div><div class="col-sidebar"><div class="page-menu"><div class="tsd-navigation settings"><details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg><h3>Settings</h3></summary><div class="tsd-accordion-details"><div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span><ul id="tsd-filter-options"><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div><div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div><details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg><h3>On This Page</h3></summary><div class="tsd-accordion-details"><a href="#征讨首领"><span>征讨首领</span></a><ul><li><a href="#召唤机制"><span>召唤机制</span></a></li><li><a href="#山地类生物群系"><span>山地类生物群系</span></a></li><li><ul><li><a href="#樱花精灵"><span>樱花精灵</span></a></li><li><a href="#安眠亡魂（草甸）"><span>安眠亡魂（草甸）</span></a></li></ul></li><li><a href="#森林类生物群系"><span>森林类生物群系</span></a></li><li><ul><li><a href="#树精（森林）"><span>树精（森林）</span></a></li><li><a href="#流浪弓手（针叶林、积雪针叶林）"><span>流浪弓手（针叶林、积雪针叶林）</span></a></li><li><a href="#白雪树精（原始松木针叶林、原始云杉针叶林、雪林）"><span>白雪树精（原始松木针叶林、原始云杉针叶林、雪林）</span></a></li><li><a href="#采花者（神赐花园、繁花森林）"><span>采花者（神赐花园、繁花森林）</span></a></li><li><a href="#王国卫兵（桦木森林、原始桦木森林）"><span>王国卫兵（桦木森林、原始桦木森林）</span></a></li><li><a href="#血色精灵（黑森林）"><span>血色精灵（黑森林）</span></a></li><li><a href="#剑士（竹林、稀疏竹林）"><span>剑士（竹林、稀疏竹林）</span></a></li><li><a href="#雨季的诅咒（丛林）"><span>雨季的诅咒（丛林）</span></a></li><li><a href="#冒险者残魂（斑驳森林）"><span>冒险者残魂（斑驳森林）</span></a></li></ul></li><li><a href="#湿地类生物群系"><span>湿地类生物群系</span></a></li><li><ul><li><a href="#巫槌（沼泽）"><span>巫槌（沼泽）</span></a></li><li><a href="#根系之主（红树林沼泽）"><span>根系之主（红树林沼泽）</span></a></li></ul></li><li><a href="#平原类生物群系"><span>平原类生物群系</span></a></li><li><ul><li><a href="#灾厄首领（平原、向日葵平原）"><span>灾厄首领（平原、向日葵平原）</span></a></li><li><a href="#冰冻塑像（雪原、冰刺之地）"><span>冰冻塑像（雪原、冰刺之地）</span></a></li></ul></li><li><a href="#干旱类生物群系"><span>干旱类生物群系</span></a></li><li><ul><li><a href="#武装行商（热带草原、热带高原、风袭热带草原）"><span>武装行商（热带草原、热带高原、风袭热带草原）</span></a></li><li><a href="#木乃伊首领（沙漠）"><span>木乃伊首领（沙漠）</span></a></li><li><a href="#诅咒沙尘（恶地、风蚀恶地、疏林恶地）"><span>诅咒沙尘（恶地、风蚀恶地、疏林恶地）</span></a></li></ul></li><li><a href="#洞穴类生物群系"><span>洞穴类生物群系</span></a></li><li><ul><li><a href="#繁茂史莱姆（繁茂洞穴）"><span>繁茂史莱姆（繁茂洞穴）</span></a></li><li><a href="#硫黄史莱姆（硫黄洞穴）"><span>硫黄史莱姆（硫黄洞穴）</span></a></li></ul></li></ul></div></details></div><div class="site-menu"><nav class="tsd-navigation"><a href="../modules.html">@occultus/hidden-years - v3.1.0-alpha.4</a><ul class="tsd-small-nested-navigation" id="tsd-nav-container"><li>Loading...</li></ul></nav></div></div></div><footer><p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer><div class="overlay"></div><script>
+          try {
+            const generateLinkElement = document.querySelector(".tsd-generator a");
+            const link = document.createElement("a");
+            Object.assign(link, {
+              href: "https://github.com/dmnsgn/typedoc-material-theme",
+              target: "_blank",
+              rel: "noreferrer",
+              innerText: "typedoc-material-theme."
+            });
+            generateLinkElement.insertAdjacentElement("afterend", link);
+            generateLinkElement.insertAdjacentText("afterend", " with ");
+          } catch (error) {
+
+          }
+        </script></body></html>
