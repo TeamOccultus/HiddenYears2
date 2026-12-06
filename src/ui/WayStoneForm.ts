@@ -1,3 +1,6 @@
+/**
+ * @category Forms
+ */
 import { CustomComponentParameters, Player, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { WayPoint } from "../core/WayPoint";

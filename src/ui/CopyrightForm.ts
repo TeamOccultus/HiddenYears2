@@ -1,8 +1,15 @@
+/**
+ * 本模块定义了版权声明界面的相关内容
+ * @module ui/CopyrightForm
+ * @category Forms
+ */
 import { Player } from "@minecraft/server";
 import { MessageFormData } from "@minecraft/server-ui";
-import { ProfileForm } from "./ProfileForm";
 import { FormLike, OccultusCore, StarTenon } from "@occultus/api";
 
+/**
+ * 版权声明界面
+ */
 export class CopyrightForm extends FormLike {
   display(player: Player, backTo: FormLike[]) {
     const form = new MessageFormData()

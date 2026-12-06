@@ -3,9 +3,10 @@
   "entryPoints": ["src/main.ts", "src/*/**"],
   "categoryOrder": ["Core", "*", "Internal"],
   "out": "docs",
-  "plugin": ["typedoc-rhineai-theme"],
+  "plugin": ["typedoc-material-theme"],
   "projectDocuments": [
     "documents/README.md",
+    "documents/updates/README.md",
     "documents/standard/README.md",
     "documents/agreement/README.md",
     "documents/v2.md",

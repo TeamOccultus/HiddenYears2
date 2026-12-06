@@ -1,6 +1,8 @@
+/**
+ * @category Forms
+ */
 import { Player } from "@minecraft/server";
 import { MessageBox, MessageFormData } from "@minecraft/server-ui";
-import { Format } from "@occultus/api";
 
 export class WarningForm {
   static display(player: Player) {

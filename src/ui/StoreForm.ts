@@ -1,3 +1,6 @@
+/**
+ * @category Forms
+ */
 import { ItemStack, Player, system } from "@minecraft/server";
 import { ModalFormData, ModalFormResponse } from "@minecraft/server-ui";
 import { CoinOrder, MagicEnergy } from "../core/MagicEnergy";

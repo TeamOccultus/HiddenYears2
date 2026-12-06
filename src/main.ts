@@ -37,6 +37,5 @@
  * @category Core
  */
 import { initialize } from "./server/initialize";
-// import "./test";
 
 initialize();

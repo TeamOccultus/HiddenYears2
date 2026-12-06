@@ -1,3 +1,6 @@
+/**
+ * @category Forms
+ */
 import { Player } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { CopyrightForm } from "./CopyrightForm";
