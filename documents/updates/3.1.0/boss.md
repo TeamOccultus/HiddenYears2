@@ -1,4 +1,8 @@
-
+---
+title: 征讨首领
+group: Documents
+category: Documents
+---
 # 征讨首领
 
 征讨首领是游戏的小 BOSS，他们的挑战难度相对于主线 BOSS 难度更低，同时在客户端资源方面采用原版模型或类原版模型。
