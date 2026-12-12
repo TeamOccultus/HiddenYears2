@@ -2,9 +2,7 @@
  * @module server/registry/component
  * @category Registry Bus
  */
-import {
-  JobSkillComponent,
-} from "@occultus/api";
+import { JobSkillComponent } from "@occultus/api";
 import { OreTypeComponent } from "../components/OreTypeComponent/Component";
 import { ToolTypeComponent } from "../components/ToolTypeComponent/Component";
 import { WeaponTypeComponent } from "../components/WeaponTypeComponent/Component";
@@ -40,7 +38,12 @@ import { EggEmbryoBlockComponent } from "../components/EggEmbryoBlock";
 import { MagicEnergyComponent } from "../components/MagicEnergyComponent/Component";
 import { TrapComponent } from "../components/TrapComponent/Component";
 import { ExperiencedBlockComponent } from "../components/ExperiencedBlockComponent/Component";
-import { FoodComponents } from "@occultus/data-driven";
+import {
+  FoodComponents,
+  InteractableBlockComponents,
+  ToolComponents,
+  WeaponComponents
+} from "@occultus/data-driven";
 
 /**
  * 注册自定义组件
@@ -86,9 +89,7 @@ export function registerCustomComponents() {
   new TrapComponent("hiddenyears:trap");
   new ExperiencedBlockComponent("hiddenyears:experienced_block");
   new FoodComponents("hiddenyears:custom_food");
-  item.add(new ToolMaterial("hiddenyears:custom_tool"));
-  item.add(new WeaponMaterial("hiddenyears:custom_weapon"));
-  block.add(new InteractableBlock("hiddenyears:interactable"));
-  item.register();
-  block.register();
+  ToolComponents.create("hiddenyears:custom_tool");
+  new WeaponComponents("hiddenyears:custom_weapon");
+  InteractableBlockComponents.create("hiddenyears:interactable");
 }

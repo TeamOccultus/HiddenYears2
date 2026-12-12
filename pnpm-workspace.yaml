@@ -7,3 +7,4 @@ minimumReleaseAgeExclude:
   - '@occultus/math-api@1.0.0-beta'
   - '@occultus/setting-api@1.0.0-beta.1'
   - '@occultus/text-api@1.0.0-rc.1'
+  - '@occultus/api@1.0.0-alpha.4'

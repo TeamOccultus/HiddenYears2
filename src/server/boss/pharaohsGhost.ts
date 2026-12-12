@@ -96,8 +96,11 @@ const caughtInSand = new BossSkill(
   10
 );
 
-export const pharaohsGhost = new Boss(
-  "hiddenyears:pharaohs_ghost",
-  [sandGuardian, mummy, drought, caughtInSand],
-  { trackId: "music.boss.pharaohs_ghost", radius: 20 }
-);
+export function getPharaohsGhost() {
+  const pharaohsGhost = new Boss(
+    "hiddenyears:pharaohs_ghost",
+    [sandGuardian, mummy, drought, caughtInSand],
+    { music: { trackId: "music.boss.pharaohs_ghost", radius: 20 } }
+  );
+  return pharaohsGhost;
+}

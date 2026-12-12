@@ -1,5 +1,10 @@
 import { Player, RawMessage } from "@minecraft/server";
-import { Color, Format, ModManager, WelcomeNotification } from "@occultus/api";
+import {
+  Color,
+  Format,
+  ModInitializer,
+  WelcomeNotification
+} from "@occultus/api";
 
 export function registerMessage() {
   new WelcomeNotification((player: Player) => {
@@ -7,8 +12,8 @@ export function registerMessage() {
       const rawtexts: RawMessage[] = [
         { translate: "message.hiddenyears:welcome", with: [player.name] }
       ];
-      const version = ModManager.getInitializer().getVersion();
-      if (version.includes("alpha") || version.includes("beta")) {
+      const VERSION = ModInitializer.getInitializer().getVersion();
+      if (VERSION.includes("alpha") || VERSION.includes("beta")) {
         rawtexts.push(
           { text: Format.newLine },
           { text: Color.red },

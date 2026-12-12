@@ -1,13 +1,13 @@
 import { default as chapteredArticles } from "../../../config/articles/chaptered_article.json";
 import {
-  ArticleServerBindings
+  ArticleComponents
 } from "@occultus/api";
 
 /**
  * 注册所有的文章
  */
 export function registerArticles() {
-  ArticleServerBindings.create({
+  ArticleComponents.create({
     componentName: "hiddenyears:article",
     contentComponentName: "hiddenyears:article_content",
     centerComponentName: "hiddenyears:article_center",
@@ -18,7 +18,7 @@ export function registerArticles() {
     }
   });
   chapteredArticles.forEach((chapteredArticle) => {
-    ArticleServerBindings.getInstance().preloadContent(chapteredArticle.id, {
+    ArticleComponents.getInstance().preloadContent(chapteredArticle.id, {
       chapter: chapteredArticle.chapters,
       description: chapteredArticle.content
     });

@@ -14,7 +14,6 @@ import {
   Format,
   RandomEvent,
   Random,
-  heal,
   addEffect,
   EntityHealthUtils
 } from "@occultus/api";

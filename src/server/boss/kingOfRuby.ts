@@ -1,5 +1,12 @@
-import { Player, system } from "@minecraft/server";
-import { BossSkill, getAllExp, Boss, heal } from "@occultus/api";
+import { EntityDieAfterEvent, Player, system } from "@minecraft/server";
+import {
+  BossSkill,
+  getAllExp,
+  Boss,
+  EntityHealthUtils,
+  EventBus
+} from "@occultus/api";
+import { listenIsisMonologue } from "../../data/monologues";
 
 const stealExperience = new BossSkill(
   "steal_exp",
@@ -17,7 +24,7 @@ const stealExperience = new BossSkill(
         entity.resetLevel();
       }
     });
-    heal(excu, stolen / 5);
+    new EntityHealthUtils(excu).heal(stolen / 5);
   },
   15
 );
@@ -83,8 +90,17 @@ const lightningFromPast = new BossSkill(
   15
 );
 
-export const kingOfRuby = new Boss(
-  "hiddenyears:king_of_ruby",
-  [stealExperience, spawnGuardian, lightningFromPast],
-  { trackId: "music.boss.ruby", radius: 20 }
-)
+export function getKingOfRuby() {
+  const kingOfRuby = new Boss(
+    "hiddenyears:king_of_ruby",
+    [stealExperience, spawnGuardian, lightningFromPast],
+    { music: { trackId: "music.boss.ruby", radius: 20 } }
+  );
+  EventBus.getInstance().on<EntityDieAfterEvent>("boss:die", (callback) => {
+    callback.deadEntity.dimension.setBlockType(
+      callback.deadEntity.location,
+      "hiddenyears:ruby_griffin_egg"
+    );
+  });
+  return kingOfRuby;
+}

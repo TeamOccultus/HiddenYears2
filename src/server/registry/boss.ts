@@ -4,20 +4,13 @@
  */
 
 import { BossServer } from "@occultus/api";
-import { kingOfRuby } from "../boss/kingOfRuby";
-import { pharaohsGhost } from "../boss/pharaohsGhost";
-import { muatsWarth } from "../boss/mutasWarth";
-
-kingOfRuby.onDie((arg) => {
-  arg.deadEntity.dimension.setBlockType(
-    arg.deadEntity.location,
-    "hiddenyears:ruby_griffin_egg"
-  );
-});
+import { getKingOfRuby } from "../boss/kingOfRuby";
+import { getPharaohsGhost } from "../boss/pharaohsGhost";
+import { getMutasWrath } from "../boss/mutasWarth";
 
 export function registerBoss() {
   const server = new BossServer();
-  server.addBoss(kingOfRuby);
-  server.addBoss(pharaohsGhost);
-  server.addBoss(muatsWarth);
+  server.addBoss(getKingOfRuby());
+  server.addBoss(getPharaohsGhost());
+  server.addBoss(getMutasWrath());
 }

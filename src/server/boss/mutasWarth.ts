@@ -3,14 +3,16 @@ import {
   WeatherType,
   EquipmentSlot,
   system,
-  EntityDamageCause
+  EntityDamageCause,
+  EntityDieAfterEvent
 } from "@minecraft/server";
 import {
   BossSkill,
   RandomEvent,
   getEquipmentItem,
   Boss,
-  Vector3Utils
+  Vector3Utils,
+  EventBus
 } from "@occultus/api";
 import { listenIsisMonologue } from "../../data/monologues";
 
@@ -145,30 +147,30 @@ const muta = new BossSkill(
   25
 );
 
-const muatsWarth = new Boss(
-  "hiddenyears:mutas_wrath",
-  [kahe, osiris, isis, muta],
-  {
-    trackId: "music.boss.isis",
-    radius: 15
-  }
-);
 
-muatsWarth.onDie((arg) => {
-  const dim = arg.deadEntity.dimension;
-  const boss = arg.deadEntity;
-  dim
-    .getEntities({ location: boss.location, minDistance: 0, maxDistance: 20 })
-    .forEach((entity) => {
-      if (entity instanceof Player) {
-        if (
-          entity.getDynamicProperty("hiddenyears:has_listened_isis_monologue")
-        ) {
-          return;
+export function getMutasWrath() {
+  const muatsWarth = new Boss(
+    "hiddenyears:mutas_wrath",
+    [kahe, osiris, isis, muta],
+    {
+      music: { trackId: "music.boss.isis", radius: 15 }
+    }
+  );
+  EventBus.getInstance().on<EntityDieAfterEvent>("boss:die", (callback) => {
+    const dim = callback.deadEntity.dimension;
+    const boss = callback.deadEntity;
+    dim
+      .getEntities({ location: boss.location, minDistance: 0, maxDistance: 20 })
+      .forEach((entity) => {
+        if (entity instanceof Player) {
+          if (
+            entity.getDynamicProperty("hiddenyears:has_listened_isis_monologue")
+          ) {
+            return;
+          }
+          listenIsisMonologue(entity);
         }
-        listenIsisMonologue(entity);
-      }
-    });
-});
-
-export { muatsWarth };
+      });
+  });
+  return muatsWarth;
+}

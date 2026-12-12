@@ -17,8 +17,9 @@
     "@minecraft/server": "2.11.0",
     "@minecraft/server-ui": "2.3.0",
     "@minecraft/vanilla-data": "1.26.30",
-    "@occultus/api": "^0.31.0-beta",
-    "@occultus/core": "^1.1.0",
+    "@occultus/api": "1.0.0-alpha.3",
+    "@occultus/core": "^2.0.0-beta.6",
+    "@occultus/data-driven": "1.0.0-beta.2",
     "@occultus/loom": "^1.2.0",
     "typescript": "^5.9.3"
   },
