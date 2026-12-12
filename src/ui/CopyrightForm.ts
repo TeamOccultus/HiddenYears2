@@ -6,6 +6,7 @@
 import { Player } from "@minecraft/server";
 import { MessageFormData } from "@minecraft/server-ui";
 import { FormLike, OccultusCore, StarTenon } from "@occultus/api";
+import { default as builtinData } from "../prebuild.json";
 
 /**
  * 版权声明界面
@@ -39,6 +40,14 @@ export class CopyrightForm extends FormLike {
           { text: "\n" },
           {
             text: `CTN Emoji v1.7.0`
+          },
+          { text: "\n\n" },
+          {
+            text: `Build info:`
+          },
+          { text: "\n" },
+          {
+            text: JSON.stringify(builtinData, null, 2)
           }
         ]
       })
