@@ -8,6 +8,7 @@
     "clear": "moonlike clear",
     "init": "moonlike init",
     "doc": "typedoc --options typedoc.json",
+    "prebuild": "node prebuild.cjs",
     "prettier": "prettier --write ."
   },
   "author": "CTN Studios",
@@ -22,6 +23,7 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "git-rev-sync": "^3.0.2",
     "typedoc": "^0.28.16",
     "typedoc-material-theme": "^1.4.1",
     "typedoc-rhineai-theme": "^1.2.0"
