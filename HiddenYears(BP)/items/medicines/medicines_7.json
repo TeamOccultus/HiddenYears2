@@ -8,7 +8,7 @@
       }
     },
     "components": {
-      "hiddenyears:effective_food": {
+      "hiddenyears:custom_food": {
         "effect": "minecraft:speed",
         "duration": 2400,
         "clear": ["minecraft:slowness"],

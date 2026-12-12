@@ -6,14 +6,13 @@ import {
 } from "@minecraft/server";
 import {
   EntitiesUtils,
-  heal,
+  EntityHealthUtils,
   ItemConditions,
   Job,
   JobSkill,
   RandomEvent
 } from "@occultus/api";
 import { getJobDescription } from "../toolkit";
-import { MaigcEnergyConditions } from "../../conditions/ME";
 
 export const arcaneWizard = new Job(
   "hiddenyears:arcane_wizard",
@@ -68,7 +67,7 @@ const skill2 = new JobSkill(
 // 对半径 5 格内敌人造成 等级*2.0 的神圣伤害，同时回复自身等级*0.8 的生命值。
 skill1.onRelease((arg) => {
   const player = arg.source;
-  heal(player, arcaneWizard.getLevel(player) * 0.8);
+  new EntityHealthUtils(player).heal(arcaneWizard.getLevel(player) * 0.8);
   new EntitiesUtils(player.dimension, {
     location: player.location,
     maxDistance: 5,

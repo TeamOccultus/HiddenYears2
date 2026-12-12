@@ -1,14 +1,13 @@
-import { EntityDamageCause, Player, TicksPerSecond } from "@minecraft/server";
+import { Player, TicksPerSecond } from "@minecraft/server";
 import {
   EntitiesUtils,
-  heal,
+  EntityHealthUtils,
   ItemConditions,
   Job,
   JobSkill,
   RandomEvent
 } from "@occultus/api";
 import { getJobDescription } from "../toolkit";
-import { MaigcEnergyConditions } from "../../conditions/ME";
 
 export const orisonPastor = new Job(
   "hiddenyears:orison_pastor",
@@ -32,7 +31,7 @@ export const orisonPastor = new Job(
         max: 15,
         condition: [new ItemConditions("hiddenyears:magic_origin", 25, true)]
       }
-    ],
+    ]
   }
 );
 
@@ -67,7 +66,7 @@ skill1.onRelease((arg) => {
     maxDistance: 3,
     families: ["player"]
   }).tryOperateEntity((entity) => {
-    heal(entity, orisonPastor.getLevel(player) * 2.5);
+    new EntityHealthUtils(entity).heal(orisonPastor.getLevel(player) * 2.5);
   });
 });
 
@@ -80,7 +79,7 @@ skill2.onRelease((arg) => {
     families: ["player"]
   });
   utils.tryOperateEntity((entity) => {
-    heal(entity, orisonPastor.getLevel(player) * 3);
+    new EntityHealthUtils(entity).heal(orisonPastor.getLevel(player) * 3);
     entity.addEffect("minecraft:absorption", 15 * TicksPerSecond, {
       amplifier: 1
     });
@@ -94,8 +93,7 @@ orisonPastor.onHurt((arg) => {
   // 被动技能
   if (orisonPastor.isReleasingSkills(player)) {
     new RandomEvent(0.5, () => {
-      heal(
-        arg.hurtEntity,
+      new EntityHealthUtils(arg.hurtEntity).heal(
         orisonPastor.getLevel(arg.hurtEntity as Player) * 0.7
       );
     }).call();

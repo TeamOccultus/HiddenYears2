@@ -8,7 +8,7 @@
       }
     },
     "components": {
-      "hiddenyears:effective_food": {
+      "hiddenyears:custom_food": {
         "effect": ["minecraft:strength", "minecraft:hunger"],
         "duration": [600, 850],
         "amplifier": [4, 3]

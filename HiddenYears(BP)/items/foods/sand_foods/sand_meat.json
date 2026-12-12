@@ -9,7 +9,7 @@
       }
     },
     "components": {
-      "hiddenyears:effective_food": {
+      "hiddenyears:custom_food": {
         "effect": ["minecraft:hunger"],
         "duration": 400
       },

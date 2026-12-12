@@ -16,7 +16,7 @@
         "movement_modifier": 0.5
       },
       "minecraft:glint": true,
-      "hiddenyears:effective_food": {
+      "hiddenyears:custom_food": {
         "effect": ["minecraft:saturation"],
         "duration": 600
       },

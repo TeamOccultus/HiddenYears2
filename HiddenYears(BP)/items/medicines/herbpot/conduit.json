@@ -8,7 +8,7 @@
       }
     },
     "components": {
-      "hiddenyears:effective_food": {
+      "hiddenyears:custom_food": {
         "effect": ["minecraft:conduit_power"],
         "duration": 500,
         "amplifier": 1

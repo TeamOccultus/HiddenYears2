@@ -6,7 +6,7 @@ import {
 } from "@minecraft/server";
 import {
   EntitiesUtils,
-  heal,
+  EntityHealthUtils,
   ItemConditions,
   Job,
   JobSkill,
@@ -96,7 +96,7 @@ amnestyPastor.config.skills = [skill1, skill2];
 amnestyPastor.onHitEntity((arg) => {
   const player = arg.damagingEntity as Player;
   new RandomEvent(0.12, () => {
-    heal(player, amnestyPastor.getLevel(player) * 0.4);
+    new EntityHealthUtils(player).heal(amnestyPastor.getLevel(player) * 0.4);
   }).call();
   const hurtEntity = arg.hitEntity;
   if (!hurtEntity.isValid) return;
@@ -111,6 +111,6 @@ amnestyPastor.onHitEntity((arg) => {
       cause: EntityDamageCause.magic,
       damagingEntity: player
     });
-    heal(player, damage * 0.5);
+    new EntityHealthUtils(player).heal(damage * 0.5);
   }
 });

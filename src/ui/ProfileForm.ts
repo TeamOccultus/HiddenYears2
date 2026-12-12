@@ -5,7 +5,7 @@ import { Player } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { CopyrightForm } from "./CopyrightForm";
 import {
-  ArticleServerBindings,
+  ArticleComponents,
   ArtifactForm,
   CreditsScreen,
   FormLike
@@ -84,7 +84,7 @@ export class ProfileForm extends FormLike {
         return;
       }
       if (result.selection === 4) {
-        const center = ArticleServerBindings.getCenter();
+        const center = ArticleComponents.getCenter();
         this.jumpTo(player, center, backTo);
         return;
       }
@@ -105,11 +105,10 @@ export class ProfileForm extends FormLike {
         return;
       }
       if (result.selection === 9) {
-        CreditsScreen.display(
-          player,
+        new CreditsScreen(
           "CREDITS of Hidden Years²: Governor at the Skyline",
           credits
-        );
+        ).display(player, backTo);
         return;
       }
     });

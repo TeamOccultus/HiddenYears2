@@ -8,7 +8,7 @@
       }
     },
     "components": {
-      "hiddenyears:effective_food": {
+      "hiddenyears:custom_food": {
         "effect": "minecraft:absorption",
         "duration": 2400,
         "clear": "BAD"

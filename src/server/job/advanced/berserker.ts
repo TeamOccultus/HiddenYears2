@@ -1,8 +1,7 @@
 import { EntityDamageCause, Player, TicksPerSecond } from "@minecraft/server";
 import {
-  consumeHealthAmplifier,
   EntitiesUtils,
-  getCurrentHealth,
+  EntityHealthUtils,
   ItemConditions,
   Job,
   JobSkill
@@ -61,9 +60,9 @@ const skill2 = new JobSkill(
 
 skill1.onRelease((arg) => {
   const player = arg.source;
-  consumeHealthAmplifier(player, 0.2);
+  new EntityHealthUtils(player).damageWithAmplifier(0.2);
   const damage =
-    (5 + berserker.getLevel(player) * 20) / getCurrentHealth(player);
+    (5 + berserker.getLevel(player) * 20) / new EntityHealthUtils(player).current
   new EntitiesUtils(player.dimension, {
     location: player.location,
     maxDistance: 6,
@@ -76,7 +75,7 @@ skill1.onRelease((arg) => {
 
 skill2.onRelease((arg) => {
   const player = arg.source;
-  consumeHealthAmplifier(player, 0.3);
+ new EntityHealthUtils(player).damageWithAmplifier(0.3);
 });
 
 berserker.config.skills = [skill1, skill2];
@@ -92,7 +91,7 @@ berserker.onHitEntity((arg) => {
   hurtEntity.applyDamage(damagedAmount * 0.8);
   // 在技能 2 发动期间，对目标造成额外伤害
   if (skill2.isReleasing(player)) {
-    const currentHealth = getCurrentHealth(player);
+    const currentHealth = new EntityHealthUtils(player).current;
     if (currentHealth > 5) {
       const damage = (berserker.getLevel(player) * 30) / (currentHealth - 5);
       hurtEntity.applyDamage(damage, {

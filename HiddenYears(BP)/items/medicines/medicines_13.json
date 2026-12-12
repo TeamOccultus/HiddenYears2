@@ -8,7 +8,7 @@
       }
     },
     "components": {
-      "hiddenyears:effective_food": {
+      "hiddenyears:custom_food": {
         "effect": "minecraft:water_breathing",
         "duration": 2000,
         "clear": "minecraft:mining_fatigue"

@@ -1,7 +1,7 @@
 import {
   EntitiesUtils,
+  EntityHealthUtils,
   giveItem,
-  heal,
   ItemConditions,
   Job,
   JobSkill,
@@ -72,7 +72,7 @@ const skill2 = new JobSkill(
 
 skill1.onRelease((arg) => {
   const player = arg.source;
-  heal(player, pastor.getLevel(player) * 1.2);
+  new EntityHealthUtils(player).heal(pastor.getLevel(player) * 1.2);
 });
 
 skill2.onRelease((arg) => {
@@ -83,7 +83,7 @@ skill2.onRelease((arg) => {
     type: "player"
   });
   entities.tryOperateEntity((entity) => {
-    heal(entity, pastor.getLevel(player) * 2.5);
+    new EntityHealthUtils(player).heal(pastor.getLevel(player) * 2.5);
   });
 });
 
@@ -92,7 +92,7 @@ pastor.config.skills = [skill1, skill2];
 pastor.onHurt((_arg, player) => {
   if (pastor.isReleasingSkills(player)) {
     new RandomEvent(0.5, () => {
-      heal(player, pastor.getLevel(player) * 0.8);
+      new EntityHealthUtils(player).heal(pastor.getLevel(player) * 0.8);
     }).call();
   }
 });

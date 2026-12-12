@@ -8,7 +8,7 @@
       }
     },
     "components": {
-      "hiddenyears:effective_food": {
+      "hiddenyears:custom_food": {
         "effect": ["minecraft:blindness", "minecraft:darkness"],
         "duration": 2000,
         "clear": "minecraft:night_vision"
