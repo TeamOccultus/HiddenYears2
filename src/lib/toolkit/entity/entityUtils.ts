@@ -9,7 +9,7 @@ import {
   ItemStack,
   Player
 } from "@minecraft/server";
-import { EffectData, effectGroupMap, EffectGroups } from "@occultus/common";
+import { EffectData, effectGroupMap, EffectGroups } from "../../common/index";
 import { OccultusError } from "@occultus/core";
 import { ensureNoNamespace } from "../identifier/namespace";
 import { EntityHealthUtils } from "./EntityHealthUtils";
@@ -281,9 +281,10 @@ function consumeAmount(item: ItemStack, value: number): ItemStack | undefined {
  */
 export function consumeEquipmentAmount(
   player: Player,
-  amount: number = 1
+  amount: number = 1,
+  slot: EquipmentSlot = EquipmentSlot.Mainhand
 ): boolean {
   const item = getEquipmentItem(player);
   if (!item) return false;
-  return setEquipmentItem(player, consumeAmount(item, amount));
+  return setEquipmentItem(player, consumeAmount(item, amount), slot);
 }

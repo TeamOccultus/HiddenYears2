@@ -5,8 +5,7 @@ import {
   ItemComponentTypes,
   ItemDurabilityComponent,
   Player,
-  GameMode,
-  EnchantmentTypeNotCompatibleError
+  GameMode
 } from "@minecraft/server";
 import { OccultusError } from "@occultus/core";
 

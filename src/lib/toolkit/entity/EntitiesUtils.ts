@@ -8,7 +8,7 @@ import {
   EntityEffectOptions,
   ItemStack
 } from "@minecraft/server";
-import { EffectGroups, EffectData } from "@occultus/common";
+import { EffectGroups, EffectData } from "../../common/index";
 import { addEffect, applyEffectData, clearSlot, giveItem } from "./entityUtils";
 import { EntityHealthUtils } from "./EntityHealthUtils";
 

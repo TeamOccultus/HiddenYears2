@@ -1,6 +1,6 @@
 import { Player, RawMessage } from "@minecraft/server";
 import { Conditions } from "./Conditions";
-import { getAllExp } from "@occultus/toolkit";
+import { getAllExp } from "../../toolkit/entity/entityUtils";
 
 /**
  * 等级条件

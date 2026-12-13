@@ -3,8 +3,8 @@ import { Conditions } from "./Conditions";
 import {
   getTagItemAmountInContainer,
   removeTagItemInContainer
-} from "@occultus/toolkit";
-import { TextProvider } from "@occultus/text-api";
+} from "../../toolkit/item/container";
+import { TextProvider } from "../../text/index";
 
 /**
  * 物品标签条件

@@ -1,5 +1,5 @@
 import { Player } from "@minecraft/server";
-import { TextProvider } from "@occultus/text-api";
+import { TextProvider } from "../../text/index";
 
 /**
  * 条件的抽象类

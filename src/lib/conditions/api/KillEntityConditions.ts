@@ -1,6 +1,6 @@
 import { EntityDamageCause, Player, RawMessage, world } from "@minecraft/server";
 import { Conditions } from "./Conditions";
-import { TranslateProvider } from "@occultus/text-api";
+import { TranslateProvider } from "../../text/index";
 
 /**
  * 击杀实体条件

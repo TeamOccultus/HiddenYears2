@@ -1,7 +1,7 @@
 import { ItemStack, Player, RawMessage } from "@minecraft/server";
 import { Conditions } from "./Conditions";
-import { getItemAmountOfPlayer, removeItemOfPlayer } from "@occultus/toolkit";
-import { TextProvider, toOneLine } from "@occultus/text-api";
+import { getItemAmountOfPlayer, removeItemOfPlayer } from "../../toolkit/item/container";
+import { TextProvider, toOneLine } from "../../text/index";
 
 /**
  * 物品条件
