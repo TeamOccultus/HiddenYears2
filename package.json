@@ -1,7 +1,7 @@
 {
   "name": "@occultus/hidden-years",
   "version": "3.1.0-alpha.4",
-  "description": "A Minecraft adventure mod",
+  "description": "A Minecraft adventure mod.",
   "scripts": {
     "build": "moonlike build",
     "ready": "moonlike prepare",
