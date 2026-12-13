@@ -2,16 +2,12 @@ import {
   ItemStack,
   PlayerInteractWithBlockAfterEvent
 } from "@minecraft/server";
-import {
-  BlockEntity,
-  BlockWithEntity,
-  consumeAmount,
-  setEquipmentItem,
-  Vector3Utils,
-  migrateDamage,
-  migrateEnchantments
-} from "@occultus/api";
 import { MSTRecipeManager } from "../recipe/magicSmithingTable/MSTRecipeManager";
+import { consumeAmount, migrateDamage, migrateEnchantments } from "../../../lib/toolkit/item/item";
+import { BlockEntity } from "../../../lib/entity/api/BlockEntity";
+import { setEquipmentItem } from "../../../lib/toolkit/entity/entityUtils";
+import { Vector3Utils } from "../../../lib/math";
+import { BlockWithEntity } from "../../../lib/entity/api/BlockWithEntity";
 
 export class MagicSmithingTable extends BlockWithEntity {
   constructor() {

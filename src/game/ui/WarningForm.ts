@@ -2,9 +2,12 @@
  * @category Forms
  */
 import { Player } from "@minecraft/server";
-import { MessageBox, MessageFormData } from "@minecraft/server-ui";
+import { MessageBox } from "@minecraft/server-ui";
 
-export class WarningForm {
+/**
+ * 警告玩家使用该道具会破坏地形的类
+ */
+export class TerrainWarningForm {
   static display(player: Player) {
     const form = new MessageBox(player, {
       translate: "ui.warn"

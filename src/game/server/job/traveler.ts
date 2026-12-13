@@ -1,10 +1,11 @@
-import { Format, giveItem, ItemConditions, Job } from "@occultus/api";
-import { ItemStack } from "@minecraft/server";
 import { wizard } from "./beginner/wizard";
 import { pastor } from "./beginner/pastor";
 import { warrior } from "./beginner/warrior";
 import { archer } from "./beginner/archer";
 import { MaigcEnergyConditions } from "../conditions/ME";
+import { Format } from "../../../lib/text/api/Format";
+import { Job } from "../../../lib/job/api/Job";
+import { ItemConditions } from "../../../lib/conditions/api/ItemConditions";
 
 export const traveler = new Job(
   "hiddenyears:traveler",
@@ -54,4 +55,3 @@ export const traveler = new Job(
   }
 );
 
-traveler.onUpgrade((arg) => {});

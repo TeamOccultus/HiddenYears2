@@ -1,5 +1,5 @@
 import { Player, world } from "@minecraft/server";
-import { Monologue } from "@occultus/api";
+import { Monologue } from "../../lib/logue/api/Monologue";
 
 export class IngameHelper {
   static readonly WELCOME_MESSAGE_FLAG = "hiddenyears:watch_welcome";

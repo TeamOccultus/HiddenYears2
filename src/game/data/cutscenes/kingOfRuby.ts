@@ -5,7 +5,7 @@ import {
   system,
   TicksPerSecond
 } from "@minecraft/server";
-import { Vector3Utils, toVec3 } from "@occultus/api";
+import { toVec3, Vector3Utils } from "../../../lib/math/api/Vector3Utils";
 
 export function kingOfRubyCutscene(player: Player) {
   player.inputPermissions.setPermissionCategory(

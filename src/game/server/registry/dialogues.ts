@@ -1,4 +1,5 @@
-import { Dialogue } from "@occultus/api";
+import { Dialogue } from "../../../lib/logue/api/Dialogue";
+
 
 export function registerDialogues() {
   new Dialogue(

@@ -1,7 +1,5 @@
+import { ArticleComponents } from "@occultus/data-driven/src/ArticleComponents/Components";
 import { default as chapteredArticles } from "../../../../config/articles/chaptered_article.json";
-import {
-  ArticleComponents
-} from "@occultus/api";
 
 /**
  * 注册所有的文章

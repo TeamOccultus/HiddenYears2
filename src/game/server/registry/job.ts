@@ -1,4 +1,3 @@
-import { JobCenter, JobServer } from "@occultus/api";
 import { traveler } from "../job/traveler";
 import { CommandPermissionLevel } from "@minecraft/server";
 import { warrior } from "../job/beginner/warrior";
@@ -13,6 +12,8 @@ import { conjureWizard } from "../job/advanced/conjureWizard";
 import { magicArcher } from "../job/advanced/magicArcher";
 import { orisonPastor } from "../job/advanced/orisonPastor";
 import { swordman } from "../job/advanced/swordman";
+import { JobServer } from "../../../lib/job/api/JobServer";
+import { JobCenter } from "../../../lib/job/api/JobCenter";
 
 export const jobServer = new JobServer();
 export const jobCenter = new JobCenter("hiddenyears:job_center", jobServer);

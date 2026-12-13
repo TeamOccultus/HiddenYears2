@@ -1,12 +1,9 @@
 import { EntityDieAfterEvent, Player, system } from "@minecraft/server";
-import {
-  BossSkill,
-  getAllExp,
-  Boss,
-  EntityHealthUtils,
-  EventBus
-} from "@occultus/api";
-import { listenIsisMonologue } from "../../data/monologues";
+import { BossSkill } from "../../../lib/entity/api/BossSkill";
+import { EntityHealthUtils } from "../../../lib/toolkit/entity/EntityHealthUtils";
+import { getAllExp } from "../../../lib/toolkit/entity/entityUtils";
+import { Boss } from "../../../lib/entity/api/Boss";
+import { EventBus } from "@occultus/core";
 
 const stealExperience = new BossSkill(
   "steal_exp",
@@ -43,22 +40,22 @@ const spawnGuardian = new BossSkill(
       }
     });
     system.runTimeout(() => {
-      excu?.dimension.spawnEntity("hiddenyears:ruby_guardian", {
+      excu?.dimension.spawnEntity<string>("hiddenyears:ruby_guardian", {
         x: excu.location.x + 2,
         y: excu.location.y,
         z: excu.location.z
       });
-      excu?.dimension.spawnEntity("hiddenyears:ruby_guardian", {
+      excu?.dimension.spawnEntity<string>("hiddenyears:ruby_guardian", {
         x: excu.location.x - 2,
         y: excu.location.y,
         z: excu.location.z
       });
-      excu?.dimension.spawnEntity("hiddenyears:ruby_guardian", {
+      excu?.dimension.spawnEntity<string>("hiddenyears:ruby_guardian", {
         x: excu.location.x,
         y: excu.location.y,
         z: excu.location.z + 2
       });
-      excu?.dimension.spawnEntity("hiddenyears:ruby_guardian", {
+      excu?.dimension.spawnEntity<string>("hiddenyears:ruby_guardian", {
         x: excu.location.x,
         y: excu.location.y,
         z: excu.location.z - 2
@@ -82,7 +79,10 @@ const lightningFromPast = new BossSkill(
       }
       system.runTimeout(() => {
         if (!entity.matches({ families: ["ruby"] })) {
-          entity.dimension.spawnEntity("lightning_bolt", entity.location);
+          entity.dimension.spawnEntity(
+            "minecraft:lightning_bolt",
+            entity.location
+          );
         }
       });
     });

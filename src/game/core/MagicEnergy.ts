@@ -1,5 +1,7 @@
 import { ItemStack, Player } from "@minecraft/server";
-import { giveItem, TaskAwards, TextProvider } from "@occultus/api";
+import { TextProvider } from "../../lib/text/types/TextProvider";
+import { TaskAwards } from "../../lib/task/api/awards/TaskAwards";
+import { giveItem } from "../../lib/toolkit/entity/entityUtils";
 
 /**
  * 管理魔法能源的类

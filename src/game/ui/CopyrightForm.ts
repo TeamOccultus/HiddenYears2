@@ -5,8 +5,8 @@
  */
 import { Player } from "@minecraft/server";
 import { MessageFormData } from "@minecraft/server-ui";
-import { FormLike, OccultusCore, StarTenon } from "@occultus/api";
 import { default as builtinData } from "../../prebuild.json";
+import { FormLike, OccultusCore } from "@occultus/core";
 
 /**
  * 版权声明界面
@@ -18,7 +18,7 @@ export class CopyrightForm extends FormLike {
       .body({
         rawtext: [
           {
-            text: "Copyright (c) 2025 Team Occultus, licensed under the HY-OSS License and CC BY-SA 4.0"
+            text: "Copyright (c) 2027 Team Occultus, licensed under the HY-OSS License and CC BY-SA 4.0"
           },
           { text: "\n\n" },
           {
@@ -35,7 +35,7 @@ export class CopyrightForm extends FormLike {
           },
           { text: "\n" },
           {
-            text: `Occultus SDK v${StarTenon.version}`
+            text: `Occultus SDK (Built-in)`
           },
           { text: "\n" },
           {

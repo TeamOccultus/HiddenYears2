@@ -6,7 +6,8 @@ import { ModalFormData, ModalFormResponse } from "@minecraft/server-ui";
 import { CoinOrder, MagicEnergy } from "../core/MagicEnergy";
 import { default as builtinData } from "../../../config/store/coin.json";
 import { FormLike } from "@occultus/core";
-import { Color, Format } from "@occultus/api";
+import { Format } from "../../lib/text/api/Format";
+import { Color } from "../../lib/text/api/Color";
 
 export class StoreForm extends FormLike {
   static items: StoreItemData[] = builtinData;

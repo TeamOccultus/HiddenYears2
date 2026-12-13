@@ -3,7 +3,8 @@
  * @category Registry Bus
  */
 import { default as credits } from "../../../../config/credits.json";
-import { CreditsManager } from "@occultus/api";
+import { CreditsManager } from "../../../lib/credits/api/CreditsManager";
+
 import { MigrateCommand } from "../commands/MigrateCommand";
 import { ProfileCommand } from "../commands/ProfileCommand";
 import { CommandPermissionLevel } from "@minecraft/server";

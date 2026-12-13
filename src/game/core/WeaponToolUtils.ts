@@ -3,11 +3,11 @@ import { warrior } from "../server/job/beginner/warrior";
 import { berserker } from "../server/job/advanced/berserker";
 import { assassin } from "../server/job/advanced/assassin";
 import { WeaponTypeParams } from "../server/components/WeaponTypeComponent/Params";
-import { Random } from "@occultus/api";
 import { StaffParams } from "../server/components/StaffComponent/Params";
 import { wizard } from "../server/job/beginner/wizard";
 import { conjureWizard } from "../server/job/advanced/conjureWizard";
 import { arcaneWizard } from "../server/job/advanced/arcaneWizard";
+import { Random } from "../../lib/random/api/Random";
 
 /**
  * 获取玩家攻击敌人时触发战锤技能的概率

@@ -1,11 +1,10 @@
 import { Player, RawMessage } from "@minecraft/server";
-import {
-  Color,
-  Format,
-  parseToRaw,
-  Task,
-  Toast
-} from "@occultus/api";
+import { Task } from "../../lib/task/api/Task";
+import { Color } from "../../lib/text/api/Color";
+import { Format } from "../../lib/text/api/Format";
+import { parseToRaw } from "../../lib/text/lib/parser";
+import { Toast } from "../../lib/notification/api/Toast";
+
 
 export class TaskToast extends Toast {
   constructor(

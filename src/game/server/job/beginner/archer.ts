@@ -1,10 +1,3 @@
-import {
-  giveItem,
-  ItemConditions,
-  Job,
-  JobSkill,
-  Vector3Utils
-} from "@occultus/api";
 import { magicArcher } from "../advanced/magicArcher";
 import {
   EntityComponentTypes,
@@ -17,6 +10,10 @@ import {
 } from "@minecraft/server";
 import { getJobDescription } from "../toolkit";
 import { MaigcEnergyConditions } from "../../conditions/ME";
+import { Job } from "../../../../lib/job/api/Job";
+import { ItemConditions } from "../../../../lib/conditions/api/ItemConditions";
+import { JobSkill } from "../../../../lib/job/api/JobSkill";
+import { Vector3Utils } from "../../../../lib/math/api/Vector3Utils";
 
 export const archer = new Job(
   "hiddenyears:archer",

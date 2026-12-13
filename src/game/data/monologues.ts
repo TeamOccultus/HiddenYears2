@@ -1,6 +1,6 @@
 import { ItemStack, Player, system } from "@minecraft/server";
-import { giveItem, Monologue } from "@occultus/api";
-
+import { Monologue } from "../../lib/logue/api/Monologue";
+import { giveItem } from "../../lib/toolkit/entity/entityUtils";
 export function listenIsisMonologue(player: Player) {
   player.onScreenDisplay.hideAllExcept([]);
   player.addEffect("regeneration", 120, { amplifier: 5, showParticles: false });

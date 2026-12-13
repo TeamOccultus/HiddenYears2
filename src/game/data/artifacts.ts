@@ -9,15 +9,13 @@ import {
 } from "@minecraft/server";
 import { default as crop } from "../../../config/crop.json";
 import { default as herd } from "../../../config/herd.json";
-import {
-  Artifact,
-  Format,
-  RandomEvent,
-  Random,
-  addEffect,
-  EntityHealthUtils,
-  EventBus
-} from "@occultus/api";
+import { Artifact } from "../../lib/artifact/api/Artifact";
+import { Format } from "../../lib/text/api/Format";
+import { EventBus } from "@occultus/core";
+import { Random } from "../../lib/random/api/Random";
+import { RandomEvent } from "../../lib/random/api/RandomEvent";
+import { EntityHealthUtils } from "@occultus/api";
+import { addEffect } from "../../lib/toolkit/entity/entityUtils";
 
 /**
  * 钻石制战士徽章
@@ -38,7 +36,7 @@ const diamondBadge = new Artifact(
   ARTIFACT_BODY,
   "textures/items/diamond_badge"
 );
-EventBus.getInstance().on<Artifacte>()
+EventBus.getInstance()
 
 diamondBadge.onEquip((arg) => {
   addEffect(arg.source, "minecraft:health_boost", "infinite", {
@@ -408,7 +406,7 @@ engulfGlove.onHitEntity((arg) => {
   const { hitEntity, damagingEntity } = arg;
   if (!damagingEntity.isValid) return;
   const rand = Random.integer(5, 1);
-  heal(damagingEntity, rand);
+  new EntityHealthUtils(damagingEntity).heal(rand);
 });
 
 const rubyRing = new Artifact(

@@ -1,5 +1,5 @@
 import { Player, Vector3 } from "@minecraft/server";
-import { toVec3, Vector3Utils } from "@occultus/api";
+import { toVec3, Vector3Utils } from "../../lib/math/api/Vector3Utils";
 
 export class WayPoint {
   static DYNAMIC_PROPERTY = "hiddenyears:waystone";

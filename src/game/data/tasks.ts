@@ -1,16 +1,14 @@
-import {
-  Format,
-  ItemAwards,
-  ItemConditions,
-  ItemTagConditions,
-  KillEntityConditions,
-  KillEntityFamilyConditions,
-  Task,
-  TaskGroup,
-  TaskServer
-} from "@occultus/api";
 import { TaskToast } from "../core/Toast";
 import { MagicEnergyAwards } from "../core/MagicEnergy";
+import { TaskServer } from "../../lib/task/api/TaskServer";
+import { Task } from "../../lib/task/api/Task";
+import { ItemConditions } from "../../lib/conditions/api/ItemConditions";
+import { KillEntityFamilyConditions } from "../../lib/conditions/api/KillEntityFamilyCondition";
+import { TaskGroup } from "../../lib/task/api/TaskGroup";
+import { Format } from "../../lib/text/api/Format";
+import { ItemTagConditions } from "../../lib/conditions/api/ItemTagConditions";
+import { ItemAwards } from "../../lib/task/api/awards/ItemAwards";
+import { KillEntityConditions } from "../../lib/conditions/api/KillEntityConditions";
 
 const server = new TaskServer();
 const tasks = new Map<string, Task>();
@@ -713,7 +711,7 @@ const wither = new Task(
       { translate: "task.wither.desc_1" },
       { text: Format.newLine },
       { translate: "task.wither.desc_2" },
-      { text: Format.blankLine() },
+      { text: "\n\n" },
       { translate: "task.wither.desc_3" }
     ]
   },

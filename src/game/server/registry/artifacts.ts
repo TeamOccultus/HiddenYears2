@@ -3,13 +3,11 @@
  * @category Registry Bus
  */
 import { CommandPermissionLevel } from "@minecraft/server";
-import {
-  ArtifactForm,
-  ArtifactRegistries,
-  ArtifactSlotRegistries
-} from "@occultus/api";
 import * as slots from "../../data/artifactSlots";
 import { artifacts } from "../../data/artifacts";
+import { ArtifactSlotRegistries } from "../../../lib/artifact/api/base/ArtifactSlotRegistries";
+import { ArtifactForm } from "../../../lib/artifact/api/ArtifactForm";
+import { ArtifactRegistries } from "../../../lib/artifact/api/base/ArtifactRegistries";
 
 export function registerArtifacts() {
   const registry = new ArtifactRegistries("hiddenyears:artifacts");

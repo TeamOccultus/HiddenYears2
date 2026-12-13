@@ -4,12 +4,13 @@ import {
   EquipmentSlot,
   system
 } from "@minecraft/server";
-import { RandomEvent } from "@occultus/api";
+
 import {
   ArmorPresent,
   ArmorTypeParams
 } from "../server/components/ArmorTypeComponent/Params";
 import { getEquipmentItem } from "../../lib/toolkit/entity/entityUtils";
+import { RandomEvent } from "../../lib/random/api/RandomEvent";
 
 export class ArmorEffect {
   /**

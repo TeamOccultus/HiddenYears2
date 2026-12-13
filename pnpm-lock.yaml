@@ -4,28 +4,31 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@minecraft/server': 2.13.0-beta.1.26.70-stable
+
 importers:
 
   .:
     dependencies:
       '@minecraft/server':
-        specifier: 2.11.0
-        version: 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
+        specifier: 2.13.0-beta.1.26.70-stable
+        version: 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
       '@minecraft/server-ui':
-        specifier: 2.3.0
-        version: 2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
+        specifier: 2.5.0-beta.1.26.70-stable
+        version: 2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
       '@minecraft/vanilla-data':
-        specifier: 1.26.30
-        version: 1.26.30
+        specifier: 1.26.70
+        version: 1.26.70
       '@occultus/api':
         specifier: 1.0.0-alpha.3
-        version: 1.0.0-alpha.3(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+        version: 1.0.0-alpha.3(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
       '@occultus/core':
         specifier: ^2.0.0-beta.6
-        version: 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
+        version: 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
       '@occultus/data-driven':
         specifier: 1.0.0-beta.2
-        version: 1.0.0-beta.2(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+        version: 1.0.0-beta.2(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
       '@occultus/loom':
         specifier: ^1.2.0
         version: 1.2.0
@@ -512,20 +515,20 @@ packages:
   '@minecraft/common@1.2.0':
     resolution: {integrity: sha512-JdmEq4P3Z/FtoBzhLijFgMSVFnFRrUoLwY8DHHrgtFo0mfLTOLTB1RErYjLMsA6b7BGVNxkX/pfFRiH7QZ0XwQ==}
 
-  '@minecraft/server-ui@2.3.0':
-    resolution: {integrity: sha512-ziMm+Vww85F8xblLh3TdeuH79axWvPoaFamhBmaTxQdvjs9CyytMsd0HSCwQNrAqVyJEohD9JqL40RxqSJnLiw==}
+  '@minecraft/server-ui@2.5.0-beta.1.26.70-stable':
+    resolution: {integrity: sha512-InGijyOgHGXu34yteQCizXMni2bwIkpYmQXzT0yRAoBwU1qkzHcHj8Xc6PhtkwgGwEyo/41sRRhTVuBcpxKt3w==}
     peerDependencies:
       '@minecraft/common': ^1.0.0
-      '@minecraft/server': ^2.0.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
 
-  '@minecraft/server@2.11.0':
-    resolution: {integrity: sha512-w3iTWtltjahU95RSIkGXtFxf9gABY8OGMzruLq5A5WnLbrA2lwwsdA47ymXo0F4z290wuK8lOs9Emsv2yAg4Yg==}
+  '@minecraft/server@2.13.0-beta.1.26.70-stable':
+    resolution: {integrity: sha512-oQhnpD+rApoCvMzLfEy0r/WxglL4yo1Ix0A1vPpQrPBV8Kx+QAsMpR7FTD1K9nAhHw++yG4xcGHJr48X2xJ1Xw==}
     peerDependencies:
       '@minecraft/common': ^1.2.0
       '@minecraft/vanilla-data': '>=1.20.70'
 
-  '@minecraft/vanilla-data@1.26.30':
-    resolution: {integrity: sha512-fuLY09TsvwRk+7+J6YRujNZT+hyve9qmPK9QUwzpx1DCT2hplVxjWVI/T+Eh03jaNLqWJwGFLLyGbKRW9S3qvA==}
+  '@minecraft/vanilla-data@1.26.70':
+    resolution: {integrity: sha512-LAAogBCLjHxLHzseAeZffEB8za5eK+vJ6V8H0g5hYjCsDi+9UQR/uFrt3azSMc5nUVEb/S/sqvGrHItNd6Q/xw==}
 
   '@napi-rs/wasm-runtime@1.1.1':
     resolution: {integrity: sha512-p64ah1M1ld8xjWv3qbvFwHiFVWrq1yFvV4f7w+mzaqiR4IlSgkqhcRdHwsGgomwzBH51sRY4NEowLxnaBjcW/A==}
@@ -533,83 +536,83 @@ packages:
   '@occultus/api@1.0.0-alpha.3':
     resolution: {integrity: sha512-QkXeYfefZrrTSNkrRon1fNtEGvzssAm3aKIhJ2b9FJsWH+D5anNV+NinWkAmXuwb9ZWVRAPZwhg1kYxdVw4vEQ==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/article-api@1.0.0-beta.1':
     resolution: {integrity: sha512-EGC76hdGNQra2XrW7M3wxYcxn/zzUus5cJsAOm8XX8up77x/7NrHZinQM7BqBwOpRygjfCfeVcGfSU2HxU0xjw==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@minecraft/server-ui': ^2.1.0
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/article-api@1.0.0-beta.2':
     resolution: {integrity: sha512-uoUTCpiehevAnruzL1YloAgkd/cZGsRbimPo1MIazzfbjL7D9zpy9d/K41Z23bcRE+OO2WvdNGgeO3wd06HWSg==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@minecraft/server-ui': ^2.1.0
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/artifact-api@1.0.0-beta.2':
     resolution: {integrity: sha512-gUG5nPPd2u2DaCu55XWLDbIetGQePoqjWqUCSOKHVGEkSFVKDYDe6yeceJnQsXohb0yamBQXVSKJgZHfJw8xRw==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@minecraft/server-ui': ^2.1.0
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/common@1.0.0-beta.1':
     resolution: {integrity: sha512-dK6fNresjj6WUlhWu2+282jBi0UAsu6je5Mrf3SPYKrv2Fw1fIZi/RyF9vf9j5ilwStYuXiBCt/ME5Lhu7FfmQ==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
 
   '@occultus/condition-api@1.0.0-beta.1':
     resolution: {integrity: sha512-WKbmPSIGB08gCAIIb5NruiTiKkk4Dl3N9T4+CSXVprQQZz9WX74rkiMhH9eQ9ajGnkerQvVF4vkBVvUk2Cr7Bw==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/core@2.0.0-beta.6':
     resolution: {integrity: sha512-dsc/kN43PCKIK2/SugohtrjiTl5RdJO4C+J4BONCLuXHcajGPceCpPhi2ioD02cV1cSwpkbGBWcsf3g89yReUA==}
     peerDependencies:
-      '@minecraft/server': '>=2.0.0'
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
 
   '@occultus/credits-api@1.0.0-beta.1':
     resolution: {integrity: sha512-Ca2pjo1APfA5pYV6oZd6xGJVQGThvMyCR7XnUZvhEiMlR33cMmUxxQLhGO6717Lz4Bt+iB2xTZrVlcnD7jPSHQ==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@minecraft/server-ui': ^2.1.0
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/data-driven@1.0.0-beta.2':
     resolution: {integrity: sha512-tqPjHn4vnLb6dK8RKG+K8ZVKrqQ/ZfD7FpmL982p6JiVA6klGqu5miSUBL7NSsQ1/HfBLtOZc41Bz2lYBjq+ZA==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@minecraft/server-ui': ^2.1.0
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/effect-api@1.0.0-beta.2':
     resolution: {integrity: sha512-TRF95YXepQc1jCaRQLyMEpWErmXA4IkqQrhSWQZhb779Nz+KglFaa+mz9QzktYVYvbsjht0xncQjxn/CcXLd/g==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/entity-api@1.0.0-beta.3':
     resolution: {integrity: sha512-umiW96qdwuObaa10GPjvyIAq1i9Lk31PRkElR4bPpwzus80Um+BYaNC7rhJpsBXZCZTc71ABDn/qEziGyKQmzw==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/job-api@1.0.0-beta.1':
     resolution: {integrity: sha512-h+NTY71iKPeEVbnlXrNzxGvRvgeuv1HZGF9bPeGBAT4383clqk6NusezjfBTpP8pMcBP94m+0BgHgMfhgmZdvw==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@minecraft/server-ui': ^2.1.0
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/logue-api@1.0.0-beta.1':
     resolution: {integrity: sha512-Dju4uhlRvrVx0otRxz1WBom9vwBFzf7XtcY+cMo25cJc3PvFfPN8LJR6t8XrN9es0tbBmWit4CBA8bUNPgacsQ==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/loom@1.2.0':
@@ -619,62 +622,62 @@ packages:
   '@occultus/loot-api@1.0.0-beta.1':
     resolution: {integrity: sha512-cD0kV3xMffLxJ3i56mINOD7zo90JxSO9NUxkeIqYYeL9hFkcrhD1ULjSDscANgMo8h9yWkOFo8BDJ3rNrAZj3A==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/math-api@1.0.0-beta':
     resolution: {integrity: sha512-RrtTySd5yk5I24Tfcyniy6U5MixXOujh3zB54NW5h3Ugm4u0clBkwsjLA8IEUzolhZznS8B0QZ/tB++Aa69gRQ==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/music-api@1.0.0-beta.1':
     resolution: {integrity: sha512-D9nKSPox6Kjrv1LS1pFZOBT4pfbnuc0ECCbSpKMpfjuvZU8FIY6S8yZHP8YK5GRVQgjHnYbap2oBqOVTCgxa+Q==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/notification-api@1.0.0-beta.1':
     resolution: {integrity: sha512-tQCfKdEfDpcK0kNaVkqAkQYcUqsi3boPMgDfsE8fGkZQN9BQbsj/Nwxe0VSBamlrPF98dBFzBlaBDOefFyXi3g==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/random-api@1.0.0-beta.1':
     resolution: {integrity: sha512-x23gq1ih7H2NbpO7b3oUOpFqe+UoPqdFWoi7tqN6vQk++Tu2e7lZHl+0DdFLXJnqDao2tXjTC64oyaKTKDI9RQ==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/skill-api@0.21.0':
     resolution: {integrity: sha512-ofGn7zfyVDRKpF9OXX8l8eZW6ck2zYR2nKcGaVxfV0fueAIsADjL/JClkbA7vNdlJf2Ed7NqCB9d7SQmZlk5lw==}
     peerDependencies:
-      '@minecraft/server': ^2.4.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^1.1.0
 
   '@occultus/task-api@1.0.0-beta.1':
     resolution: {integrity: sha512-HTBmjCQ3Eq3+xWZ1Z/dmimxCIVnNsGZrcn0QlkhLvvca06/w0qbp4QLmJGnpLWrVTKOY4UCXOUKssYiMZe8qUA==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@minecraft/server-ui': ^2.1.0
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/text-api@1.0.0-rc.1':
     resolution: {integrity: sha512-ggKHS14RDaDRsG1FBu2P1oBw6L9j32VoQ6M0aknXrBU3lxS0uBee2OFCcjauzFRysRy+SMVGgv0XNj5PBldMsw==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/time-api@1.0.0-rc.1':
     resolution: {integrity: sha512-M1iVY/SswUPLTu/cM3gVA2AU34mHoJft5yT7BueSXXKujHpbE1/1Je8RYfliIdf+X64xloj1Eoq/5EXGVdyNbg==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@occultus/core': ^2.0.0-beta.6
 
   '@occultus/toolkit@1.0.0-beta.1':
     resolution: {integrity: sha512-vPFg/8Go1jNTtQJ6t+AdckA1j2lOOrwZBDET/9i6d1T+xeNAyRqFEzSgFYVHWec34t5v/H/ucEjQiHbeCsb7XA==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@minecraft/server-ui': ^2.1.0
       '@occultus/common': 1.0.0-beta.1
       '@occultus/core': ^2.0.0-beta.6
@@ -682,7 +685,7 @@ packages:
   '@occultus/tutorial-api@1.0.0-beta.2':
     resolution: {integrity: sha512-aXpwGW6ICbP1ezzpZU4zsVLo2VHQZo/gU4ADw0plUL/8DLkckPjhZUSWqtW83aYLFKc8FDhaAfnOEPo7cc27LA==}
     peerDependencies:
-      '@minecraft/server': ^2.8.0
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable
       '@minecraft/server-ui': ^2.1.0
       '@occultus/core': ^2.0.0-beta.6
 
@@ -1322,17 +1325,17 @@ snapshots:
 
   '@minecraft/common@1.2.0': {}
 
-  '@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))':
+  '@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))':
     dependencies:
       '@minecraft/common': 1.2.0
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
 
-  '@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)':
+  '@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)':
     dependencies:
       '@minecraft/common': 1.2.0
-      '@minecraft/vanilla-data': 1.26.30
+      '@minecraft/vanilla-data': 1.26.70
 
-  '@minecraft/vanilla-data@1.26.30': {}
+  '@minecraft/vanilla-data@1.26.70': {}
 
   '@napi-rs/wasm-runtime@1.1.1':
     dependencies:
@@ -1341,130 +1344,130 @@ snapshots:
       '@tybys/wasm-util': 0.10.1
     optional: true
 
-  '@occultus/api@1.0.0-alpha.3(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/api@1.0.0-alpha.3(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/article-api': 1.0.0-beta.2(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/artifact-api': 1.0.0-beta.2(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/common': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/condition-api': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/credits-api': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/effect-api': 1.0.0-beta.2(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/entity-api': 1.0.0-beta.3(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/job-api': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/logue-api': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/loot-api': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/math-api': 1.0.0-beta(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/music-api': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/notification-api': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/random-api': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/skill-api': 0.21.0(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/task-api': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/time-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/toolkit': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/tutorial-api': 1.0.0-beta.2(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/article-api': 1.0.0-beta.2(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/artifact-api': 1.0.0-beta.2(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/common': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/condition-api': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/credits-api': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/effect-api': 1.0.0-beta.2(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/entity-api': 1.0.0-beta.3(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/job-api': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/logue-api': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/loot-api': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/math-api': 1.0.0-beta(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/music-api': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/notification-api': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/random-api': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/skill-api': 0.21.0(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/task-api': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/time-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/toolkit': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/tutorial-api': 1.0.0-beta.2(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
     transitivePeerDependencies:
       - '@minecraft/server-ui'
 
-  '@occultus/article-api@1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/article-api@1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@minecraft/server-ui': 2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@minecraft/server-ui': 2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
 
-  '@occultus/article-api@1.0.0-beta.2(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/article-api@1.0.0-beta.2(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@minecraft/server-ui': 2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@minecraft/server-ui': 2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
 
-  '@occultus/artifact-api@1.0.0-beta.2(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/artifact-api@1.0.0-beta.2(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@minecraft/server-ui': 2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/toolkit': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@minecraft/server-ui': 2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/toolkit': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
     transitivePeerDependencies:
       - '@occultus/common'
 
-  '@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))':
+  '@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
 
-  '@occultus/condition-api@1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/condition-api@1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/toolkit': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/toolkit': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
     transitivePeerDependencies:
       - '@minecraft/server-ui'
       - '@occultus/common'
 
-  '@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))':
+  '@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
       esbuild: 0.27.7
       typedoc: 0.28.16(typescript@5.9.3)
       typedoc-rhineai-theme: 1.2.0(typedoc@0.28.16(typescript@5.9.3))
       typescript: 5.9.3
 
-  '@occultus/credits-api@1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/credits-api@1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@minecraft/server-ui': 2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@minecraft/server-ui': 2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
 
-  '@occultus/data-driven@1.0.0-beta.2(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/data-driven@1.0.0-beta.2(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@minecraft/server-ui': 2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/article-api': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/common': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/loot-api': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/math-api': 1.0.0-beta(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/music-api': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/random-api': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/toolkit': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@minecraft/server-ui': 2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/article-api': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/common': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/loot-api': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/math-api': 1.0.0-beta(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/music-api': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/random-api': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/toolkit': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
 
-  '@occultus/effect-api@1.0.0-beta.2(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/effect-api@1.0.0-beta.2(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
 
-  '@occultus/entity-api@1.0.0-beta.3(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/entity-api@1.0.0-beta.3(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/common': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/math-api': 1.0.0-beta(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/skill-api': 0.21.0(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/common': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/math-api': 1.0.0-beta(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/skill-api': 0.21.0(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
 
-  '@occultus/job-api@1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/job-api@1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@minecraft/server-ui': 2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/common': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/condition-api': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/math-api': 1.0.0-beta(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/skill-api': 0.21.0(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/toolkit': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@minecraft/server-ui': 2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/common': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/condition-api': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/math-api': 1.0.0-beta(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/skill-api': 0.21.0(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/toolkit': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
 
-  '@occultus/logue-api@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/logue-api@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
 
   '@occultus/loom@1.2.0':
     dependencies:
@@ -1481,73 +1484,73 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@occultus/loot-api@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/loot-api@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
 
-  '@occultus/math-api@1.0.0-beta(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/math-api@1.0.0-beta(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
 
-  '@occultus/music-api@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/music-api@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
 
-  '@occultus/notification-api@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/notification-api@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
 
-  '@occultus/random-api@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/random-api@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/math-api': 1.0.0-beta(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/math-api': 1.0.0-beta(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
 
-  '@occultus/skill-api@0.21.0(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/skill-api@0.21.0(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
 
-  '@occultus/task-api@1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/task-api@1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@minecraft/server-ui': 2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/condition-api': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
-      '@occultus/toolkit': 1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@minecraft/server-ui': 2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/condition-api': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
+      '@occultus/toolkit': 1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
     transitivePeerDependencies:
       - '@occultus/common'
 
-  '@occultus/text-api@1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/text-api@1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
 
-  '@occultus/time-api@1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/time-api@1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
 
-  '@occultus/toolkit@1.0.0-beta.1(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/toolkit@1.0.0-beta.1(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/common@1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@minecraft/server-ui': 2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/common': 1.0.0-beta.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@minecraft/server-ui': 2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/common': 1.0.0-beta.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
 
-  '@occultus/tutorial-api@1.0.0-beta.2(@minecraft/server-ui@2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))':
+  '@occultus/tutorial-api@1.0.0-beta.2(@minecraft/server-ui@2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))':
     dependencies:
-      '@minecraft/server': 2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)
-      '@minecraft/server-ui': 2.3.0(@minecraft/common@1.2.0)(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))
-      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.11.0(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.30)))
+      '@minecraft/server': 2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)
+      '@minecraft/server-ui': 2.5.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/core': 2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))
+      '@occultus/text-api': 1.0.0-rc.1(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70))(@occultus/core@2.0.0-beta.6(@minecraft/server@2.13.0-beta.1.26.70-stable(@minecraft/common@1.2.0)(@minecraft/vanilla-data@1.26.70)))
 
   '@oxc-project/types@0.111.0': {}
 

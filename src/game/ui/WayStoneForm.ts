@@ -4,9 +4,11 @@
 import { CustomComponentParameters, Player, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { WayPoint } from "../core/WayPoint";
-import { Color, FormLike, getEquipmentItem, toVec3 } from "@occultus/api";
 import { MagicEnergy } from "../core/MagicEnergy";
 import { ReturnGemParams } from "../server/components/ReturnGemComponent/Params";
+import { FormLike } from "@occultus/core/src/api/base/FormLike";
+import { toVec3 } from "../../lib/math/api/Vector3Utils";
+import { Color } from "../../lib/text/api/Color";
 
 export class WayStoneForm extends FormLike {
   private getMagicEnergy() {

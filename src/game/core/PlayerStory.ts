@@ -2,7 +2,9 @@ import { Player, RawMessage, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { default as builtinData } from "../../../config/articles/player_story.json";
 import { getTask, hasTask } from "../data/tasks";
-import { FormLike, parseToRaw, TaskStatus } from "@occultus/api";
+import { FormLike } from "@occultus/core";
+import { parseToRaw } from "../../lib/text/lib/parser";
+import { TaskStatus } from "../../lib/task/enum/TaskStatus";
 
 /**
  * 玩家故事配置文件的 JSON Schema
@@ -114,8 +116,7 @@ export class PlayerStory  extends FormLike{
         .button({
           translate: "gui.back"
         });
-      // @ts-ignore
-      chapterForm.show(player).then((response) => {
+      chapterForm.show(player).then((_response) => {
         contentForm.show(player);
       });
     });

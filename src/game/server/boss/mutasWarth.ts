@@ -6,15 +6,13 @@ import {
   EntityDamageCause,
   EntityDieAfterEvent
 } from "@minecraft/server";
-import {
-  BossSkill,
-  RandomEvent,
-  getEquipmentItem,
-  Boss,
-  Vector3Utils,
-  EventBus
-} from "@occultus/api";
 import { listenIsisMonologue } from "../../data/monologues";
+import { Vector3Utils } from "../../../lib/math/api/Vector3Utils";
+import { BossSkill } from "../../../lib/entity/api/BossSkill";
+import { RandomEvent } from "../../../lib/random/api/RandomEvent";
+import { getEquipmentItem } from "../../../lib/toolkit/entity/entityUtils";
+import { Boss } from "../../../lib/entity/api/Boss";
+import { EventBus } from "@occultus/core";
 
 const kahe = new BossSkill(
   "kahe",
@@ -53,19 +51,19 @@ const osiris = new BossSkill(
     boss.isSneaking = true;
     boss.playAnimation("animation.mutas_wrath.osiris_skill");
     system.runTimeout(() => {
-      boss.dimension.spawnEntity(
+      boss.dimension.spawnEntity<string>(
         "hiddenyears:mummy",
         Vector3Utils.add(boss.location, { x: 4, y: 0, z: 0 })
       );
-      boss.dimension.spawnEntity(
+      boss.dimension.spawnEntity<string>(
         "hiddenyears:mummy",
         Vector3Utils.add(boss.location, { x: -4, y: 0, z: 0 })
       );
-      boss.dimension.spawnEntity(
+      boss.dimension.spawnEntity<string>(
         "hiddenyears:drift_sand_bodyguard",
         Vector3Utils.add(boss.location, { x: 0, y: 0, z: 4 })
       );
-      boss.dimension.spawnEntity(
+      boss.dimension.spawnEntity<string>(
         "hiddenyears:drift_sand_bodyguard",
         Vector3Utils.add(boss.location, { x: 0, y: 0, z: -4 })
       );
@@ -102,7 +100,7 @@ const isis = new BossSkill(
         entity.playSound("mob.shulker.shoot");
       }
       new RandomEvent(0.9, () => {
-        entity.dimension.spawnEntity("lightning_bolt", entity.location);
+        entity.dimension.spawnEntity("minecraft:lightning_bolt", entity.location);
       }).call();
     });
   },

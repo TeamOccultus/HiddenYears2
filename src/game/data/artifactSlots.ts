@@ -1,7 +1,8 @@
 /**
  * @category Data
  */
-import { ArtifactSlot } from "@occultus/api";
+import { ArtifactSlot } from "../../lib/artifact/api/ArtifactSlot";
+
 
 export const ARTIFACT_HEAD = new ArtifactSlot(
   "hiddenyears:head",

@@ -1,17 +1,18 @@
 import { Player, BlockVolume } from "@minecraft/server";
-import { BossSkill, Boss } from "@occultus/api";
 import { droughtEffect } from "../effects/drought";
+import { BossSkill } from "../../../lib/entity/api/BossSkill";
+import { Boss } from "../../../lib/entity/api/Boss";
 
 const sandGuardian = new BossSkill(
   "summon_sand_guardian",
   600,
   (boss, entities) => {
-    boss?.dimension.spawnEntity("hiddenyears:drift_sand_bodyguard", {
+    boss?.dimension.spawnEntity<string>("hiddenyears:drift_sand_bodyguard", {
       x: boss.location.x,
       y: boss.location.y,
       z: boss.location.z + 2
     });
-    boss?.dimension.spawnEntity("hiddenyears:drift_sand_bodyguard", {
+    boss?.dimension.spawnEntity<string>("hiddenyears:drift_sand_bodyguard", {
       x: boss.location.x,
       y: boss.location.y,
       z: boss.location.z - 2
@@ -32,12 +33,12 @@ const mummy = new BossSkill(
   "summon_mummy",
   800,
   (boss, entities) => {
-    boss?.dimension.spawnEntity("hiddenyears:mummy", {
+    boss?.dimension.spawnEntity<string>("hiddenyears:mummy", {
       x: boss.location.x + 2,
       y: boss.location.y,
       z: boss.location.z
     });
-    boss?.dimension.spawnEntity("hiddenyears:mummy", {
+    boss?.dimension.spawnEntity<string>("hiddenyears:mummy", {
       x: boss.location.x - 2,
       y: boss.location.y,
       z: boss.location.z

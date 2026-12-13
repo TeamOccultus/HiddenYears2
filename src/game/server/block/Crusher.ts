@@ -1,16 +1,14 @@
 import {
-  BlockEntity,
-  BlockWithEntity,
-  consumeAmount,
-  setEquipmentItem,
-  Vector3Utils
-} from "@occultus/api";
-import {
   DataDrivenEntityTriggerAfterEvent,
   ItemStack,
   PlayerInteractWithBlockAfterEvent
 } from "@minecraft/server";
 import { CrusherRecipeManager } from "../recipe/crusher/CrusherRecipeManager";
+import { BlockWithEntity } from "../../../lib/entity/api/BlockWithEntity";
+import { consumeAmount } from "../../../lib/toolkit/item/item";
+import { BlockEntity } from "../../../lib/entity/api/BlockEntity";
+import { setEquipmentItem } from "../../../lib/toolkit/entity/entityUtils";
+import { Vector3Utils } from "../../../lib/math/api/Vector3Utils";
 
 export class Crusher extends BlockWithEntity {
   constructor() {

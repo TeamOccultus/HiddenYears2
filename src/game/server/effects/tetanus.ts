@@ -1,5 +1,5 @@
-import { Entity, EquipmentSlot, Player } from "@minecraft/server";
-import { VirtualEffect, getEquipmentItem } from "@occultus/api";
+import { Entity } from "@minecraft/server";
+import { VirtualEffect } from "../../../lib/effect/api/VirtualEffect";
 
 /**
  * 实体被攻击时，判断其是否会获得干旱效果

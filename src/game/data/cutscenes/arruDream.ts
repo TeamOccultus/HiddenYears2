@@ -5,7 +5,8 @@ import {
   system,
   TicksPerSecond
 } from "@minecraft/server";
-import { Monologue, toVec3, Vector3Utils } from "@occultus/api";
+import { toVec3, Vector3Utils } from "../../../lib/math/api/Vector3Utils";
+import { Monologue } from "../../../lib/logue/api/Monologue";
 
 export function arruDreamCutscene(player: Player) {
   const osirisMonologue = new Monologue(

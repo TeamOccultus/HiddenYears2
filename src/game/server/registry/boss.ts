@@ -3,10 +3,10 @@
  * @category Registry Bus
  */
 
-import { BossServer } from "@occultus/api";
 import { getKingOfRuby } from "../boss/kingOfRuby";
 import { getPharaohsGhost } from "../boss/pharaohsGhost";
 import { getMutasWrath } from "../boss/mutasWarth";
+import { BossServer } from "../../../lib/entity/api/base/BossServer";
 
 export function registerBoss() {
   const server = new BossServer();

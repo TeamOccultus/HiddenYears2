@@ -1,10 +1,3 @@
-import {
-  EntitiesUtils,
-  giveItem,
-  ItemConditions,
-  Job,
-  JobSkill
-} from "@occultus/api";
 import { arcaneWizard } from "../advanced/arcaneWizard";
 import { conjureWizard } from "../advanced/conjureWizard";
 import {
@@ -16,6 +9,10 @@ import {
 } from "@minecraft/server";
 import { getJobDescription } from "../toolkit";
 import { MaigcEnergyConditions } from "../../conditions/ME";
+import { Job } from "../../../../lib/job/api/Job";
+import { ItemConditions } from "../../../../lib/conditions/api/ItemConditions";
+import { JobSkill } from "../../../../lib/job/api/JobSkill";
+import { EntitiesUtils } from "../../../../lib/toolkit/entity/EntitiesUtils";
 
 export const wizard = new Job(
   "hiddenyears:wizard",

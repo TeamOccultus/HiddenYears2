@@ -1,10 +1,8 @@
 import { Player, RawMessage } from "@minecraft/server";
-import {
-  Color,
-  Format,
-  ModInitializer,
-  WelcomeNotification
-} from "@occultus/api";
+import { WelcomeNotification } from "../../lib/notification/api/WelcomeNotification";
+import { Format } from "../../lib/text/api/Format";
+import { Color } from "../../lib/text/api/Color";
+import { ModInitializer } from "@occultus/core";
 
 export function registerMessage() {
   new WelcomeNotification((player: Player) => {

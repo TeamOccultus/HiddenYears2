@@ -1,4 +1,5 @@
-import { Tutorial } from "@occultus/api";
+import { Tutorial } from "../../lib/tutorial/api/Tutorial";
+
 
 const startTutorial = new Tutorial(
   "hiddenyears:start",

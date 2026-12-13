@@ -38,12 +38,10 @@ import { EggEmbryoBlockComponent } from "../components/EggEmbryoBlock";
 import { MagicEnergyComponent } from "../components/MagicEnergyComponent/Component";
 import { TrapComponent } from "../components/TrapComponent/Component";
 import { ExperiencedBlockComponent } from "../components/ExperiencedBlockComponent/Component";
-import {
-  FoodComponents,
-  InteractableBlockComponents,
-  ToolComponents,
-  WeaponComponents
-} from "@occultus/data-driven";
+import { FoodComponents } from "../../../lib/data-driven/FoodComponents/Components";
+import { ToolComponents } from "@occultus/data-driven/src/ToolComponents/Components";
+import { InteractableBlockComponents } from "@occultus/data-driven/src/InteractableBlockComponents/Components";
+import { WeaponComponents } from "@occultus/data-driven/src/WeaponComponents/Components";
 
 /**
  * 注册自定义组件

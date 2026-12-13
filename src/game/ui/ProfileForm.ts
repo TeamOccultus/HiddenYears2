@@ -4,12 +4,6 @@
 import { Player } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { CopyrightForm } from "./CopyrightForm";
-import {
-  ArticleComponents,
-  ArtifactForm,
-  CreditsScreen,
-  FormLike
-} from "@occultus/api";
 import { taskCenter } from "../server/registry/task";
 import { default as credits } from "../../../config/credits.json";
 import { StoreForm } from "./StoreForm";
@@ -18,8 +12,15 @@ import { PlayerStory } from "../core/PlayerStory";
 import { tutorialCenter } from "../server/registry/tutorial";
 import "../data/settings";
 import { MagicEnergy } from "../core/MagicEnergy";
-// import { SettingScreen } from "@occultus/setting-api";
+import { FormLike } from "@occultus/core";
+import { ArtifactForm } from "../../lib/artifact/api/ArtifactForm";
+import { ArticleComponents } from "@occultus/data-driven/src/ArticleComponents/Components";
+import { SettingScreen } from "../../lib/settings/api/SettingScreen";
+import { CreditsScreen } from "../../lib/credits/ui/CreditsScreen";
 
+/**
+ * 游戏内怀表显示的主页面
+ */
 export class ProfileForm extends FormLike {
   display(player: Player, backTo: FormLike[]): void {
     const form = new ActionFormData()
@@ -85,6 +86,7 @@ export class ProfileForm extends FormLike {
       }
       if (result.selection === 4) {
         const center = ArticleComponents.getCenter();
+        
         this.jumpTo(player, center, backTo);
         return;
       }
@@ -97,7 +99,7 @@ export class ProfileForm extends FormLike {
         return;
       }
       if (result.selection === 7) {
-        // this.jumpTo(player, new SettingScreen(), backTo);
+        this.jumpTo(player, new SettingScreen(), backTo);
         return;
       }
       if (result.selection === 8) {
