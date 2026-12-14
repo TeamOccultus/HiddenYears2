@@ -3,7 +3,7 @@ import {
   ItemComponentUseEvent,
   system
 } from "@minecraft/server";
-import { consumeEquipmentAmount } from "@occultus/api";
+import { consumeEquipmentAmount } from "../../../../lib/toolkit/entity/entityUtils";
 import { MagicEnergy } from "../../../core/MagicEnergy";
 import { MagicEnergyParams } from "./Params";
 
@@ -23,7 +23,7 @@ function itemOnUse(
   arg0: ItemComponentUseEvent,
   arg1: CustomComponentParameters
 ) {
-  const { source, itemStack } = arg0;
+  const { source, itemStack  } = arg0;
   const p = arg1.params as MagicEnergyParams;
   let num: number = 1;
   if (source.isSneaking) num = itemStack.amount;

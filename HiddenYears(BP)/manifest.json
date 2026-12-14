@@ -14,7 +14,6 @@
     "version": "3.1.0-alpha.4",
     "pack_scope": "world"
   },
-  "capabilities": ["script_eval"],
   "modules": [
     {
       "type": "data",

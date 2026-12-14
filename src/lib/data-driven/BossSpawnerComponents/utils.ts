@@ -5,8 +5,8 @@ import {
   system
 } from "@minecraft/server";
 import { BossSpawnerParams } from "./ComponentParams";
-import { consumeEquipmentAmount, getEquipmentItem } from "@occultus/toolkit";
-import { Vector3Utils } from "@occultus/math-api";
+import { consumeEquipmentAmount, getEquipmentItem } from "../../toolkit/entity/entityUtils";
+import { Vector3Utils } from "../../math/index";
 import { OccultusError } from "@occultus/core";
 
 /**
