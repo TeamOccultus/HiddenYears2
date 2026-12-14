@@ -1,5 +1,5 @@
 import { Entity } from "@minecraft/server";
-import { Skill } from "@occultus/skill-api";
+import { Skill } from "../../skill/index";
 
 /**
  * 表示 Boss 技能的类

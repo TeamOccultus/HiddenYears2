@@ -1,4 +1,4 @@
-import { EffectGroups } from "@occultus/common";
+import { EffectGroups } from "../../common/index";
 
 export type FoodComponentParams = FoodEffects[];
 

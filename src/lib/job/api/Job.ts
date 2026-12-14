@@ -2,13 +2,13 @@ import {
   Player,
   system,
 } from "@minecraft/server";
-import { TextProvider, parseToRaw } from "@occultus/text-api";
+import { TextProvider, parseToRaw } from "../../text/index";
 import { JobUpgradeEvent } from "../interface/JobUpgradeEvent";
 import { JobConfig } from "../interface/JobConfig";
 import { JobInternalUtils } from "../utils/JobUtils";
 import { JobTransformEvent } from "../interface/JobTransformEvent";
-import { NumberRangeUtils } from "@occultus/math-api";
-import { Conditions } from "@occultus/condition-api";
+import { NumberRangeUtils } from "../../math/index";
+import { Conditions } from "../../conditions/index";
 import { EventBus } from "@occultus/core";
 import { JobOwnEvent } from "../interface/JobOwnEvent";
 
