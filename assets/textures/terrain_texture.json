@@ -154,14 +154,14 @@
     "hiddenyears:king_of_ruby_doll": {
       "textures": "textures/blocks/king_of_ruby_doll"
     },
+    "hiddenyears:light_blue_hydrangea": {
+      "textures": "textures/blocks/light_blue_hydrangea"
+    },
     "hiddenyears:lightning_grave": {
       "textures": "textures/blocks/lightning_grave"
     },
     "hiddenyears:lightning_trap": {
       "textures": "textures/blocks/lightning_trap"
-    },
-    "hiddenyears:light_blue_hydrangea": {
-      "textures": "textures/blocks/light_blue_hydrangea"
     },
     "hiddenyears:loose_copper_ore": {
       "textures": "textures/blocks/loose_copper_ore"
@@ -259,6 +259,9 @@
     "hiddenyears:ruby_stone_bricks": {
       "textures": "textures/blocks/ruby_stone_bricks"
     },
+    "hiddenyears:sand_grave": {
+      "textures": "textures/blocks/sand_grave"
+    },
     "hiddenyears:sandstone_coal_ore": {
       "textures": "textures/blocks/sandstone_coal_ore"
     },
@@ -267,9 +270,6 @@
     },
     "hiddenyears:sandstone_iron_ore": {
       "textures": "textures/blocks/sandstone_iron_ore"
-    },
-    "hiddenyears:sand_grave": {
-      "textures": "textures/blocks/sand_grave"
     },
     "hiddenyears:sheep_trap": {
       "textures": "textures/blocks/sheep_trap"

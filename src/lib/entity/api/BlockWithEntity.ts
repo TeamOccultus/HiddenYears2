@@ -79,7 +79,7 @@ export class BlockWithEntity {
    * @returns
    */
   placeEntity(dimension: Dimension, location: Vector3) {
-    const entity = dimension.spawnEntity(this.entityId, location);
+    const entity = dimension.spawnEntity<string>(this.entityId, location);
     entity.setDynamicProperty("starock:blockEntityLocation", location);
     entity.setDynamicProperty("starock:blockEntityId", entity.id);
     return entity;

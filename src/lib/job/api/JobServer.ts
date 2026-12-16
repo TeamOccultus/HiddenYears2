@@ -1,5 +1,5 @@
 import { world, Player } from "@minecraft/server";
-import { ModInitializer, RegistriesManager } from "@occultus/core";
+import { ModInitializer } from "@occultus/core";
 import { Job } from "./Job";
 import { JobEvents } from "../events/JobEvents";
 

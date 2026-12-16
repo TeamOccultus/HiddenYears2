@@ -1,7 +1,7 @@
 /**
  * 所有中性效果的ID
  */
-export const neutralEffectsId: string[] = [
+export const NEUTRAL_EFFECTS: string[] = [
   "bad_omen",
   "trial_omen",
   "raid_omen"
@@ -10,7 +10,7 @@ export const neutralEffectsId: string[] = [
 /**
  * 所有负面效果的ID
  */
-export const negativeEffectsId: string[] = [
+export const NEGATIVE_EFFECTS: string[] = [
   "slowness",
   "mining_fatigue",
   "instant_damage",
@@ -32,7 +32,7 @@ export const negativeEffectsId: string[] = [
 /**
  * 所有正面效果的ID
  */
-export const positiveEffectsId: string[] = [
+export const POSITIVE_EFFECTS: string[] = [
   "speed",
   "haste",
   "strength",

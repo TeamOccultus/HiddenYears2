@@ -1,6 +1,6 @@
 import { Player, world } from "@minecraft/server";
 import { EventBus } from "@occultus/core";
-import { parseText, TextProvider } from "@occultus/text-api";
+import { parseText, TextProvider } from "../../text/index";
 import { NotificationSendEvent } from "../types/NotificationSendEvent";
 
 /**

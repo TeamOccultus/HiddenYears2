@@ -1,7 +1,7 @@
 import { Player } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { TutorialGroup } from "../api/TutorialGroup";
-import { parseToRaw } from "@occultus/text-api";
+import { parseToRaw } from "../../text/index";
 import { Tutorial } from "../api/Tutorial";
 import { TutorialCenter } from "../api/TutorialCenter";
 import { CenterElement } from "../types/CenterElement";

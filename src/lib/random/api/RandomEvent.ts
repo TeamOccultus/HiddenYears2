@@ -1,5 +1,5 @@
 import { EventBus, OccultusError } from "@occultus/core";
-import { Percent } from "@occultus/math-api";
+import { Percent } from "../../math/index";
 import { Random } from "./Random";
 import { RandomEventTriggerEvent } from "../types/RandomEventTriggerEvent";
 

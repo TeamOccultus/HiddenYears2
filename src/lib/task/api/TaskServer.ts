@@ -5,10 +5,10 @@ import {
   Conditions,
   ItemConditions,
   ItemTagConditions
-} from "@occultus/condition-api";
+} from "../../conditions/index";
 
 import { Task } from "./Task";
-import { getFamilies } from "@occultus/toolkit";
+import { getFamilies } from "../../toolkit/entity/entityUtils";
 import { TaskStatus } from "../enum/TaskStatus";
 
 /**

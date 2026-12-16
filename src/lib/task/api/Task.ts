@@ -1,4 +1,4 @@
-import { parseText, parseToRaw, TextProvider } from "@occultus/text-api";
+import { parseText, parseToRaw, TextProvider } from "../../text/index";
 import { Player, world } from "@minecraft/server";
 import { TaskOptions } from "../interface/TaskOptions";
 import { TaskStatus } from "../enum/TaskStatus";

@@ -1,4 +1,4 @@
-import { parseToRaw, TextProvider } from "@occultus/text-api";
+import { parseToRaw, TextProvider } from "../../text/index";
 import { TutorialConfig } from "../interface/TutorialConfig";
 import { Player } from "@minecraft/server";
 import { TutorialScreen } from "../ui/TutorialScreen";

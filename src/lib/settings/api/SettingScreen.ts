@@ -2,7 +2,7 @@ import { Player, RawMessage } from "@minecraft/server";
 import { FormLike } from "@occultus/core";
 import { SettingManager } from "./SettingManager";
 import { MessageFormData, ModalFormData } from "@minecraft/server-ui";
-import { parseText, parseToRaw } from "@occultus/text-api";
+import { parseText, parseToRaw } from "../../text/index";
 
 export class SettingScreen extends FormLike {
   constructor() {

@@ -10,7 +10,7 @@ import {
   NEGATIVE_EFFECTS,
   NEUTRAL_EFFECTS,
   POSITIVE_EFFECTS
-} from "@occultus/common";
+} from "../../common/index";
 
 /**
  * 状态效果表

@@ -1,6 +1,6 @@
 import { ItemUseAfterEvent, Player, system, world } from "@minecraft/server";
-import { TextProvider } from "@occultus/text-api";
-import { isInCooldown, startCooldown } from "@occultus/toolkit";
+import { TextProvider } from "../../text/index";
+import { isInCooldown, startCooldown } from "../../toolkit/item/cooldown";
 
 export class JobSkillComponent {
   constructor(readonly componentName: string) {

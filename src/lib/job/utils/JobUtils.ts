@@ -8,13 +8,13 @@ import {
   RawMessage,
   system
 } from "@minecraft/server";
-import { parseToRaw } from "@occultus/text-api";
+import { parseToRaw } from "../../text/index";
 import { Job } from "../api/Job";
 import { ModInitializer, RegistriesManager } from "@occultus/core";
-import { getContainer, giveItem } from "@occultus/toolkit";
+import { getContainer, giveItem } from "../../toolkit/entity/entityUtils";
 import { JobCenter } from "../api/JobCenter";
 import { JobServer } from "../api/JobServer";
-import { NumberRangeUtils } from "@occultus/math-api";
+import { NumberRangeUtils } from "../../math/index";
 
 export class JobInternalUtils {
   private constructor() {}

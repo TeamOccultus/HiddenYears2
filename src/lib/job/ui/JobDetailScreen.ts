@@ -1,8 +1,8 @@
 import { ModalFormData } from "@minecraft/server-ui";
 import { Player } from "@minecraft/server";
-import { parseToRaw } from "@occultus/text-api";
+import { parseToRaw } from "../../text/index";
 import { Job } from "../api/Job";
-import { Conditions } from "@occultus/condition-api";
+import { Conditions } from "../../conditions/index";
 import { JobInternalUtils } from "../utils/JobUtils";
 
 export class JobDetailScreen {

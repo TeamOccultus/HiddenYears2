@@ -1,6 +1,6 @@
 import { Player, world } from "@minecraft/server";
 import { EventBus } from "@occultus/core";
-import { TextProvider, parseToRaw } from "@occultus/text-api";
+import { TextProvider, parseToRaw } from "../../text/index";
 import { ToastSendEvent } from "../types/ToastSendEvent";
 
 /**

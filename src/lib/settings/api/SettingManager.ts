@@ -6,7 +6,7 @@ import {
   Vector3,
   world
 } from "@minecraft/server";
-import { Vector3Utils } from "@occultus/math-api";
+import { Vector3Utils } from "../../math/index";
 
 /**
  * 管理模组设置的类

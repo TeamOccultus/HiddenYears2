@@ -7,8 +7,8 @@ import {
   system
 } from "@minecraft/server";
 import { Task } from "../api/Task";
-import { parseToRaw } from "@occultus/text-api";
-import { Format, Color } from "@occultus/text-api";
+import { parseToRaw } from "../../text/index";
+import { Format, Color } from "../../text/index";
 import { TaskStatus } from "../enum/TaskStatus";
 import { TaskGroup } from "../api/TaskGroup";
 import { TaskCenter } from "../api/TaskCenter";

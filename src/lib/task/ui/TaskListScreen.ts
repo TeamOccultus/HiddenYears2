@@ -2,7 +2,7 @@ import { ActionFormData } from "@minecraft/server-ui";
 import { TaskCenter } from "../api/TaskCenter";
 import { TaskGroup } from "../api/TaskGroup";
 import { Player } from "@minecraft/server";
-import { parseToRaw } from "@occultus/text-api";
+import { parseToRaw } from "../../text/index";
 import { Task } from "../api/Task";
 import { TaskUtils } from "../utils/TaskUtils";
 

@@ -1,7 +1,7 @@
 import {
-  positiveEffectsId,
-  negativeEffectsId,
-  neutralEffectsId
+  POSITIVE_EFFECTS,
+  NEGATIVE_EFFECTS,
+  NEUTRAL_EFFECTS
 } from "./EffectList";
 
 /**
@@ -31,8 +31,8 @@ export enum EffectGroups {
 }
 
 export const effectGroupMap = {
-  [EffectGroups.All]: [...positiveEffectsId, ...negativeEffectsId],
-  [EffectGroups.Bad]: negativeEffectsId,
-  [EffectGroups.Good]: positiveEffectsId,
-  [EffectGroups.Neutral]: neutralEffectsId
+  [EffectGroups.All]: [...POSITIVE_EFFECTS, ...NEGATIVE_EFFECTS],
+  [EffectGroups.Bad]: NEGATIVE_EFFECTS,
+  [EffectGroups.Good]: POSITIVE_EFFECTS,
+  [EffectGroups.Neutral]: NEUTRAL_EFFECTS
 };

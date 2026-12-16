@@ -2,8 +2,8 @@ import { MessageFormData } from "@minecraft/server-ui";
 import { Task } from "../api/Task";
 import { TaskGroup } from "../api/TaskGroup";
 import { Player } from "@minecraft/server";
-import { Format } from "@occultus/text-api";
-import { parseToRaw } from "@occultus/text-api";
+import { Format } from "../../text/index";
+import { parseToRaw } from "../../text/index";
 
 export class LockedScreen {
   static create(task: Task | TaskGroup, player: Player): MessageFormData {

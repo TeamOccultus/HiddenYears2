@@ -1,7 +1,7 @@
 import { ItemStack, Player } from "@minecraft/server";
 import { TaskAwards } from "./TaskAwards";
-import { giveItem } from "@occultus/toolkit";
-import { toOneLine } from "@occultus/text-api";
+import { giveItem } from "../../../toolkit/entity/entityUtils";
+import { toOneLine } from "../../../text/index";
 
 export class ItemAwards extends TaskAwards {
   constructor(

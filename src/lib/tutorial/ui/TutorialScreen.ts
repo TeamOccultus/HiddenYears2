@@ -1,7 +1,7 @@
 import { Player } from "@minecraft/server";
 import { Tutorial } from "../api/Tutorial";
 import { ActionFormData } from "@minecraft/server-ui";
-import { parseToRaw } from "@occultus/text-api";
+import { parseToRaw } from "../../text/index";
 
 export class TutorialScreen {
   static create(origin: Tutorial, player: Player) {
