@@ -6,7 +6,6 @@ import {
   Player,
   system,
   TicksPerSecond,
-  world
 } from "@minecraft/server";
 import { getJobDescription } from "../toolkit";
 import { MaigcEnergyConditions } from "../../conditions/ME";
@@ -14,6 +13,9 @@ import { Job } from "../../../../lib/job/api/Job";
 import { ItemConditions } from "../../../../lib/conditions/api/ItemConditions";
 import { JobSkill } from "../../../../lib/job/api/JobSkill";
 import { Vector3Utils } from "../../../../lib/math/api/Vector3Utils";
+import { JobProjectileHitEvent, JobUpgradeEvent } from "@lib/job";
+import { giveItem } from "@lib/toolkit";
+import { EVENT_BUS } from "@initialize";
 
 export const archer = new Job(
   "hiddenyears:archer",
@@ -106,7 +108,10 @@ archer.config.skills = [skill1, skill2];
 
 // 属性“onProjectHitEntity”在类型“Job”上不存在。你是否指的是“onProjectileHitEntity”?
 // 😭 - RRRRRRRawProjectileMC
-archer.onProjectileHitEntity((arg, player) => {
+EVENT_BUS.on<JobProjectileHitEvent>("job:projectile_hit", (arg) => {
+  if (arg.job.id !== archer.id) return;
+  const player = arg.source;
+  if (!(player instanceof Player)) return;
   const entity = arg.getEntityHit().entity;
   if (!entity) return;
   if (!entity.isValid) return;
@@ -123,7 +128,8 @@ archer.onProjectileHitEntity((arg, player) => {
   }
 });
 
-archer.onUpgrade((arg) => {
+EVENT_BUS.on<JobUpgradeEvent>("job:upgrade", (arg) => {
+  if (arg.job.id !== archer.id) return;
   if (arg.recentLevel === 10) {
     giveItem(arg.player, new ItemStack("hiddenyears:archer_gem"));
   }

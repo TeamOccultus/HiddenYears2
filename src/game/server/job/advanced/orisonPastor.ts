@@ -1,13 +1,10 @@
 import { Player, TicksPerSecond } from "@minecraft/server";
-import {
-  EntitiesUtils,
-  EntityHealthUtils,
-  ItemConditions,
-  Job,
-  JobSkill,
-  RandomEvent
-} from "@occultus/api";
 import { getJobDescription } from "../toolkit";
+import { ItemConditions } from "@/lib/conditions";
+import { Job, JobHurtEvent, JobSkill } from "@/lib/job";
+import { RandomEvent } from "@/lib/random";
+import { EntitiesUtils, EntityHealthUtils } from "@/lib/toolkit";
+import { EVENT_BUS } from "@initialize";
 
 export const orisonPastor = new Job(
   "hiddenyears:orison_pastor",
@@ -88,14 +85,14 @@ skill2.onRelease((arg) => {
 
 orisonPastor.config.skills = [skill1, skill2];
 
-orisonPastor.onHurt((arg) => {
-  const player = arg.hurtEntity as Player;
+EVENT_BUS.on<JobHurtEvent>("job:hurt", (arg) => {
+  if (arg.job.id !== orisonPastor.id) return;
+  const player = arg.hurtEntity;
+  if (!(player instanceof Player)) return;
   // 被动技能
   if (orisonPastor.isReleasingSkills(player)) {
     new RandomEvent(0.5, () => {
-      new EntityHealthUtils(arg.hurtEntity).heal(
-        orisonPastor.getLevel(arg.hurtEntity as Player) * 0.7
-      );
+      new EntityHealthUtils(player).heal(orisonPastor.getLevel(player) * 0.7);
     }).call();
   }
 });

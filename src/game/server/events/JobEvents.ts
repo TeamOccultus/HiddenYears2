@@ -4,17 +4,11 @@ import {
   system,
   ItemStack
 } from "@minecraft/server";
-import {
-  Color,
-  consumeEquipmentAmount,
-  Format,
-  getContainer,
-  Job,
-  setEquipmentItem,
-  Toast
-} from "@occultus/api";
 import { JobParams } from "../components/JobOfferComponent/Params";
 import { traveler } from "../job/traveler";
+import { consumeEquipmentAmount, getContainer, setEquipmentItem } from "@/lib/toolkit";
+import { Toast } from "@lib/notification";
+import { Color, Format } from "@lib/text";
 
 export class JobEvents {
   static onUse(arg0: ItemComponentUseEvent, arg1: CustomComponentParameters) {

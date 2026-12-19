@@ -4,7 +4,7 @@ import {
   system
 } from "@minecraft/server";
 import { EggBlockParams } from "./ComponentParams";
-import { RandomEvent } from "@occultus/random-api";
+import { RandomEvent } from "@/lib/random/api/RandomEvent";
 
 export function installEggBlockComponents(name: string) {
   system.beforeEvents.startup.subscribe((init) => {
@@ -29,7 +29,7 @@ function onTick(
     if (typeof currentGrowth !== "number") return;
     if (currentGrowth + 1 > data.max_growth) {
       dimension.setBlockType(block.location, "minecraft:air");
-      dimension.spawnEntity(data.spawn_entity, block.location, {
+      dimension.spawnEntity<string>(data.spawn_entity, block.location, {
         spawnEvent: data.spawn_event
       });
       dimension.spawnParticle(

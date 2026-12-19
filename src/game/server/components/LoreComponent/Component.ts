@@ -1,6 +1,6 @@
 import { system, world } from "@minecraft/server";
 import { LoreComponentParams } from "./Params";
-import { getContainer, pushLore } from "@occultus/api";
+import { getContainer } from "@lib/toolkit";
 
 export class LoreComponent {
   constructor(readonly componentName: string) {

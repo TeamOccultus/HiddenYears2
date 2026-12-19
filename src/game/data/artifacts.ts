@@ -15,7 +15,7 @@ import {
 } from "@minecraft/server";
 import { default as crop } from "../../../config/crop.json";
 import { default as herd } from "../../../config/herd.json";
-import { Artifact } from "../../lib/artifact/api/Artifact";
+import { Artifact } from "@lib/artifact";
 import { Format } from "@lib/text";
 import { EventBus } from "@occultus/core";
 import { Random } from "@lib/random";
@@ -484,7 +484,8 @@ const cursedRing = new Artifact(
   ARTIFACT_HAND,
   "textures/items/cursed_ring"
 );
-cursedRing.onHitEntity((arg) => {
+EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+  if (arg.artifact?.typeId !== cursedRing.typeId) return;
   if (!arg.hitEntity.isValid) return;
   arg.hitEntity.addEffect("minecraft:slowness", 300, {
     amplifier: 2,
@@ -505,14 +506,16 @@ const speedBoots = new Artifact(
   ARTIFACT_FEET,
   "textures/items/speed_boots"
 );
-speedBoots.onEquip((arg) => {
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+  if (arg.artifact?.typeId !== speedBoots.typeId) return;
   addEffect(arg.source, "minecraft:speed", "infinite", {
     amplifier: 2,
     showParticles: false
   });
 });
-speedBoots.onUnequip((player) => {
-  player.removeEffect("minecraft:speed");
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+  if (arg.artifact?.typeId !== speedBoots.typeId) return;
+  arg.source.removeEffect("minecraft:speed");
 });
 
 const hareBoots = new Artifact(
@@ -528,14 +531,16 @@ const hareBoots = new Artifact(
   ARTIFACT_FEET,
   "textures/items/hare_boots"
 );
-hareBoots.onEquip((arg) => {
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+  if (arg.artifact?.typeId !== hareBoots.typeId) return;
   addEffect(arg.source, "minecraft:jump_boost", "infinite", {
     amplifier: 2,
     showParticles: false
   });
 });
-hareBoots.onUnequip((player) => {
-  player.removeEffect("minecraft:jump_boost");
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+  if (arg.artifact?.typeId !== hareBoots.typeId) return;
+  arg.source.removeEffect("minecraft:jump_boost");
 });
 
 const crucifixRunes = new Artifact(
@@ -551,7 +556,8 @@ const crucifixRunes = new Artifact(
   ARTIFACT_RUNES,
   "textures/items/crucifix_runes"
 );
-crucifixRunes.onHurt((arg) => {
+EVENT_BUS.on<ArtifactHurtEvent>("artifact:hurt", (arg) => {
+  if (arg.artifact?.typeId !== crucifixRunes.typeId) return;
   if (!arg.hurtEntity.isValid) return;
   if (arg.hurtEntity.hasTag("hiddenyears:crucifix_runes_cooldown")) return;
   const health = arg.hurtEntity.getComponent("health");
@@ -588,7 +594,8 @@ const gluttonousRunes = new Artifact(
   ARTIFACT_RUNES,
   "textures/items/gluttonous_runes"
 );
-gluttonousRunes.onEquip((arg) => {
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+  if (arg.artifact?.typeId !== gluttonousRunes.typeId) return;
   addEffect(arg.source, "minecraft:strength", 20000, {
     amplifier: 0,
     showParticles: false
@@ -598,8 +605,9 @@ gluttonousRunes.onEquip((arg) => {
     showParticles: false
   });
 });
-gluttonousRunes.onUnequip((player) => {
-  player.removeEffect("minecraft:strength");
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+  if (arg.artifact?.typeId !== gluttonousRunes.typeId) return;
+  arg.source.removeEffect("minecraft:strength");
 });
 
 const imprisonedWing = new Artifact(
@@ -615,7 +623,8 @@ const imprisonedWing = new Artifact(
   ARTIFACT_RUNES,
   "textures/items/imprisoned_wing"
 );
-imprisonedWing.onHitEntity((arg) => {
+EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+  if (arg.artifact?.typeId !== imprisonedWing.typeId) return;
   arg.damagingEntity.addTag("hiddenyears:imprisoned_wing");
   arg.damagingEntity.dimension
     .getEntities({
@@ -651,7 +660,8 @@ const rubyRunes = new Artifact(
   ARTIFACT_RUNES,
   "textures/items/ruby_runes"
 );
-rubyRunes.onEquip((arg) => {
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+  if (arg.artifact?.typeId !== rubyRunes.typeId) return;
   addEffect(arg.source, "minecraft:fire_resistance", "infinite", {
     amplifier: 0,
     showParticles: false
@@ -661,9 +671,10 @@ rubyRunes.onEquip((arg) => {
     showParticles: false
   });
 });
-rubyRunes.onUnequip((player) => {
-  player.removeEffect("minecraft:fire_resistance");
-  player.removeEffect("minecraft:resistance");
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+  if (arg.artifact?.typeId !== rubyRunes.typeId) return;
+  arg.source.removeEffect("minecraft:fire_resistance");
+  arg.source.removeEffect("minecraft:resistance");
 });
 
 const sandRunes = new Artifact(

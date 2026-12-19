@@ -13,7 +13,7 @@ import {
   migrateDamage,
   migrateEnchantments,
   setEquipmentItem
-} from "@occultus/api";
+} from "@lib/toolkit";
 
 export function copyItem(oldItem: ItemStack, to?: string, amount?: number) {
   if (!to) to = oldItem.typeId;

@@ -1,4 +1,4 @@
-import { VirtualEffect } from "../../../lib/effect/api/VirtualEffect";
+import { VirtualEffect } from "@lib/effect";
 
 
 export const erosionEffect = new VirtualEffect("hiddenyears:erosion", 20, {

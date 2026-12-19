@@ -1,6 +1,6 @@
 import { Block, ItemStack } from "@minecraft/server";
 import { CrowbarRecipeManager } from "../recipe/crowbar/CrowbarRecipeManager";
-import { RandomEvent } from "@occultus/api";
+import { RandomEvent } from "@lib/random";
 
 export class CrowbarEvents {
   static spawnNugget(id: string, block: Block) {

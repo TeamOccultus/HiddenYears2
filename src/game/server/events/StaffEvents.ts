@@ -5,17 +5,11 @@ import {
   system,
   TicksPerSecond
 } from "@minecraft/server";
-import {
-  consumeDurability,
-  EntitiesUtils,
-  EntityHealthUtils,
-  setEquipmentItem,
-  toVec3,
-  Vector3Utils
-} from "@occultus/api";
 import { StaffParams } from "../components/StaffComponent/Params";
 import { getPastorLevel } from "../job/toolkit";
 import { getStaffAttack } from "../../core/WeaponToolUtils";
+import { Vector3Utils, toVec3 } from "@/lib/math";
+import { consumeDurability, setEquipmentItem, EntitiesUtils, EntityHealthUtils } from "@/lib/toolkit";
 
 export class StaffEvents {
   static matchPresent(
@@ -89,7 +83,7 @@ export class StaffEvents {
       excludeFamilies: ["noaoe"]
     });
     utils.tryOperateEntity((entity) => {
-      entity.dimension.spawnEntity("lightning_bolt", entity.location);
+      entity.dimension.spawnEntity("minecraft:lightning_bolt", entity.location);
     });
   }
   static onRadiantTouchRelease(

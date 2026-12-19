@@ -1,7 +1,7 @@
 import { ItemComponentUseEvent, system } from "@minecraft/server";
 import { dehydrationEffect } from "../effects/dehydration";
 import { droughtEffect } from "../effects/drought";
-import { setEquipmentItem } from "@occultus/api";
+import { setEquipmentItem } from "@/lib/toolkit";
 
 /**
  * **内部组件**

@@ -1,6 +1,7 @@
 import { Player } from "@minecraft/server";
-import { Conditions, TextProvider } from "@occultus/api";
+import { Conditions } from "@lib/conditions";
 import { MagicEnergy as UCV } from "../../core/MagicEnergy";
+import { TextProvider } from "@/lib/text";
 
 export class MaigcEnergyConditions extends Conditions {
   constructor(

@@ -1,6 +1,6 @@
 import { ItemStack, system, world } from "@minecraft/server";
-import { getContainer, replaceItemStack } from "@occultus/api";
 import { DeprecatedGameplayParams } from "./Params";
+import { getContainer } from "@lib/toolkit";
 
 export class DeprecatedGameplayComponent {
   constructor(readonly componentName: string) {

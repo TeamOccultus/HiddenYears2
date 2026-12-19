@@ -36,6 +36,6 @@
  * @module HiddenYears2
  * @category Core
  */
-import { initialize } from "@/game/server/initialize";
+import { initialize } from "@initialize";
 
 initialize();

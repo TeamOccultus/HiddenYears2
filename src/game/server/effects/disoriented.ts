@@ -1,4 +1,4 @@
-import { VirtualEffect } from "../../../lib/effect/api/VirtualEffect";
+import { VirtualEffect } from "@lib/effect";
 
 
 export const disorientedEffect = new VirtualEffect("hiddenyears:disoriented", 20, {

@@ -4,7 +4,7 @@ import { warrior } from "./beginner/warrior";
 import { archer } from "./beginner/archer";
 import { MaigcEnergyConditions } from "../conditions/ME";
 import { Format } from "../../../lib/text/api/Format";
-import { Job } from "../../../lib/job/api/Job";
+import { Job } from "@lib/job";
 import { ItemConditions } from "../../../lib/conditions/api/ItemConditions";
 
 export const traveler = new Job(

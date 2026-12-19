@@ -1,5 +1,5 @@
+import { EventList } from "@/lib/random";
 import { Entity, system } from "@minecraft/server";
-import { EventList } from "@occultus/api";
 
 function randomRubyMonsterName(entity: Entity) {
   new EventList([

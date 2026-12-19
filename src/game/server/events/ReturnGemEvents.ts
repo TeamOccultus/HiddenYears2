@@ -7,17 +7,15 @@ import {
   Vector3,
   world
 } from "@minecraft/server";
-import {
-  setEquipmentItem,
-  consumeEquipmentAmount,
-  toVec3,
-  Color
-} from "@occultus/api";
+
 import { ReturnGemParams } from "../components/ReturnGemComponent/Params";
 import { MessageFormData, ModalFormData } from "@minecraft/server-ui";
 import { WayStoneForm } from "../../ui/WayStoneForm";
 import { WayPoint } from "../../core/WayPoint";
 import { MagicEnergy } from "../../core/MagicEnergy";
+import { toVec3 } from "@lib/math";
+import { Color } from "@lib/text";
+import { consumeEquipmentAmount, setEquipmentItem } from "@lib/toolkit";
 
 const waystoneIcons = [
   "textures/items/waystone",

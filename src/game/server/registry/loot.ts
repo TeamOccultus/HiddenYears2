@@ -2,14 +2,11 @@
  * @module server/registry/loot
  * @category Registry Bus
  */
-import {
-  CustomBlockLoot,
-  CustomEntityLoot,
-  CustomLootServer
-} from "@occultus/api";
+
 import { TrophyBundleEvents } from "../events/TrophyBundleEvents";
 import { default as entity } from "../../../../config/additions/entity.json";
 import { default as block } from "../../../../config/additions/block.json";
+import { CustomLootServer, CustomEntityLoot, CustomBlockLoot } from "@/lib/loot";
 
 /**
  * 注册自定义掉落物

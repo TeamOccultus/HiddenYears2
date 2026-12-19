@@ -5,13 +5,10 @@ import {
   Player,
   world
 } from "@minecraft/server";
-import {
-  setEquipmentItem,
-  consumeAmount,
-  Vector3Utils,
-  getEquipmentItem
-} from "@occultus/api";
+
 import { FrameActiverParams } from "../components/FrameActiverComponent/Params";
+import { Vector3Utils } from "@/lib/math";
+import { setEquipmentItem, consumeAmount, getEquipmentItem } from "@/lib/toolkit";
 
 export class FrameEvents {
   static onUseOn(
@@ -29,23 +26,23 @@ export class FrameEvents {
     if (block.typeId !== "hiddenyears:ruby_altar") return;
     block.setType("hiddenyears:actived_ruby_altar");
     setEquipmentItem(source, consumeAmount(getEquipmentItem(source), 1));
-    block.dimension.spawnEntity(
+    block.dimension.spawnEntity<string>(
       "hiddenyears:ferocious_ruby_guardian",
       Vector3Utils.add(block.location, { x: 0, y: 1, z: 0 })
     );
-    block.dimension.spawnEntity(
+    block.dimension.spawnEntity<string>(
       "hiddenyears:ruby_zombie",
       Vector3Utils.add(block.location, { x: 2, y: 0, z: 0 })
     );
-    block.dimension.spawnEntity(
+    block.dimension.spawnEntity<string>(
       "hiddenyears:ruby_zombie",
       Vector3Utils.add(block.location, { x: -2, y: 0, z: 0 })
     );
-    block.dimension.spawnEntity(
+    block.dimension.spawnEntity<string>(
       "hiddenyears:ruby_zombie",
       Vector3Utils.add(block.location, { x: 0, y: 0, z: 2 })
     );
-    block.dimension.spawnEntity(
+    block.dimension.spawnEntity<string>(
       "hiddenyears:ruby_zombie",
       Vector3Utils.add(block.location, { x: 0, y: 0, z: -2 })
     );

@@ -5,12 +5,10 @@ import {
   system
 } from "@minecraft/server";
 import { VaultBlockComponentParams } from "./ComponentParams";
-import {
-  consumeEquipmentAmount,
-  getEquipmentItem
-} from "@occultus/toolkit";
-import { Vector3Utils } from "@occultus/math-api";
-import { loot } from "@occultus/loot-api";
+import { loot } from "@/lib/loot";
+import { Vector3Utils } from "@/lib/math";
+import { getEquipmentItem, consumeEquipmentAmount } from "@/lib/toolkit";
+
 
 export function installVaultComponents(name: string) {
   system.beforeEvents.startup.subscribe((init) => {

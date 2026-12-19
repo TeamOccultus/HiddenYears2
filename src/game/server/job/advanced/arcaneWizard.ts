@@ -4,15 +4,12 @@ import {
   system,
   TicksPerSecond
 } from "@minecraft/server";
-import {
-  EntitiesUtils,
-  EntityHealthUtils,
-  ItemConditions,
-  Job,
-  JobSkill,
-  RandomEvent
-} from "@occultus/api";
 import { getJobDescription } from "../toolkit";
+import { ItemConditions } from "@lib/conditions";
+import { Job, JobCauseDamageEvent, JobSkill } from "@lib/job";
+import { RandomEvent } from "@lib/random";
+import { EntityHealthUtils, EntitiesUtils } from "@lib/toolkit";
+import { EVENT_BUS } from "../../initialize";
 
 export const arcaneWizard = new Job(
   "hiddenyears:arcane_wizard",
@@ -99,9 +96,11 @@ skill2.onRelease((arg) => {
 
 arcaneWizard.config.skills = [skill1, skill2];
 
-arcaneWizard.onCauseDamage((arg) => {
-  if (arg.damageSource.cause != EntityDamageCause.magic) return;
-  const player = arg.damageSource.damagingEntity as Player;
+EVENT_BUS.on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
+  if (arg.job.id !== arcaneWizard.id) return;
+  if (arg.damageSource.cause !== EntityDamageCause.magic) return;
+  const player = arg.damageSource.damagingEntity;
+  if (!(player instanceof Player)) return;
   new RandomEvent(0.15, () => {
     player.addEffect("minecraft:absorption", 10, { amplifier: 1 });
   }).call();

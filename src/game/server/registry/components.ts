@@ -2,7 +2,7 @@
  * @module server/registry/component
  * @category Registry Bus
  */
-import { JobSkillComponent } from "@occultus/api";
+
 import { OreTypeComponent } from "../components/OreTypeComponent/Component";
 import { ToolTypeComponent } from "../components/ToolTypeComponent/Component";
 import { WeaponTypeComponent } from "../components/WeaponTypeComponent/Component";
@@ -42,6 +42,7 @@ import { FoodComponents } from "../../../lib/data-driven/FoodComponents/Componen
 import { ToolComponents } from "@occultus/data-driven/src/ToolComponents/Components";
 import { InteractableBlockComponents } from "@occultus/data-driven/src/InteractableBlockComponents/Components";
 import { WeaponComponents } from "@occultus/data-driven/src/WeaponComponents/Components";
+import { JobSkillComponent } from "@/lib/job";
 
 /**
  * 注册自定义组件

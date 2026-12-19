@@ -9,8 +9,8 @@ import {
   EntityWaypoint
 } from "@minecraft/server";
 import { LocatorBarParams } from "../components/LocatorBarComponent/Params";
-import { getEquipmentItem, hexToRgb, setEquipmentItem } from "@occultus/api";
 import { default as bossData } from "../../../../config/boss_locator_bar.json";
+import { getEquipmentItem, setEquipmentItem, hexToRgb } from "@lib/toolkit";
 const bosses: string[] = [...bossData.map((boss) => boss.identifier)];
 
 export class LocatorBarEvents {

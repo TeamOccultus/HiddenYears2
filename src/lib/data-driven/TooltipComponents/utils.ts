@@ -1,6 +1,6 @@
 import { system, world } from "@minecraft/server";
-import { getContainer } from "@occultus/toolkit";
 import { TooltipComponentParams } from "./ComponentParams";
+import { getContainer } from "@/lib/toolkit";
 
 export function installTooltipComponents(name: string) {
   registryComponent(name);

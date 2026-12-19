@@ -1,5 +1,7 @@
+import { Vector3Utils, toVec3 } from "@lib/math";
+import { RandomEvent } from "@lib/random";
+import { getMoonBrightness, Time } from "@lib/time";
 import { EntityDamageCause, world } from "@minecraft/server";
-import { RandomEvent, Time, toVec3, Vector3Utils } from "@occultus/api";
 
 export class LunamutatioEntityEvent {
   static subscribe() {
@@ -8,7 +10,7 @@ export class LunamutatioEntityEvent {
       if (!damagingEntity.matches({ families: ["basic_lunamutatio_monster"] }))
         return;
       if (!hitEntity.isValid) return;
-      const brightness = Time.getMoonBrightness();
+      const brightness = getMoonBrightness();
       hitEntity.applyDamage(10 * brightness, {
         cause: EntityDamageCause.wither,
         damagingEntity: damagingEntity
@@ -27,7 +29,7 @@ export class LunamutatioEntityEvent {
         return;
       if (!hitEntity) return;
       if (!hitEntity.isValid) return;
-      const brightness = Time.getMoonBrightness();
+      const brightness = getMoonBrightness();
       hitEntity.applyDamage(2 * brightness, {
         cause: EntityDamageCause.wither,
         damagingProjectile: event.projectile
@@ -41,7 +43,7 @@ export class LunamutatioEntityEvent {
       if (!damagingEntity.matches({ families: ["lunamutatio_traveler"] }))
         return;
       if (!hitEntity.isValid) return;
-      const brightness = Time.getMoonBrightness();
+      const brightness = getMoonBrightness();
       hitEntity.applyDamage(12 * brightness, {
         cause: EntityDamageCause.wither,
         damagingEntity: damagingEntity
@@ -57,7 +59,7 @@ export class LunamutatioEntityEvent {
         return;
       if (!hitEntity) return;
       if (!hitEntity.isValid) return;
-      const brightness = Time.getMoonBrightness();
+      const brightness = getMoonBrightness();
       hitEntity.applyDamage(4 * brightness, {
         cause: EntityDamageCause.wither,
         damagingProjectile: event.projectile

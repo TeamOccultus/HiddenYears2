@@ -6,7 +6,7 @@ import {
   world
 } from "@minecraft/server";
 import { ArrowPresentParams, ArrowPresents } from "./Params";
-import { Random } from "@occultus/api";
+import { Random } from "@/lib/random";
 
 export class ArrowPresentComponent {
   constructor(readonly componentName: string) {

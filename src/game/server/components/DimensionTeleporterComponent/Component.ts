@@ -1,6 +1,7 @@
 import { Dimension, Entity, Player, system, world } from "@minecraft/server";
 import { DimensionTeleporterComponentParams } from "./Params";
-import { consumeEquipmentAmount, toVec3, Vector3Utils } from "@occultus/api";
+import { toVec3, Vector3Utils } from "@lib/math";
+import { consumeEquipmentAmount } from "@lib/toolkit";
 
 function parseLocationProvider(
   entity: Entity,

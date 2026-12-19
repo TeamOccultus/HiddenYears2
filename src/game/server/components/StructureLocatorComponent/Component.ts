@@ -7,17 +7,11 @@ import {
   world
 } from "@minecraft/server";
 import { StructureLocatorListParams, StructureLocatorParams } from "./Params";
-import {
-  Color,
-  consumeEquipmentAmount,
-  Format,
-  isInCooldown,
-  setEquipmentItem,
-  startCooldown
-} from "@occultus/api";
 import { ModalFormData } from "@minecraft/server-ui";
 import { copyItem } from "../CrossbowComponent";
 import { MagicEnergy } from "../../../core/MagicEnergy";
+import { consumeEquipmentAmount, isInCooldown, setEquipmentItem, startCooldown } from "@/lib/toolkit";
+import { Format, Color } from "@/lib/text";
 
 function getHelperLocation(player: Player) {
   return {

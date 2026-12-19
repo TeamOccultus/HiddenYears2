@@ -3,7 +3,7 @@
  * @category Registry Bus
  */
 
-import { MusicDiscComponents } from "@occultus/api";
+import { MusicDiscComponents } from "@/lib/data-driven";
 
 export function registerMusicDisc() {
   MusicDiscComponents.create({ componentName: "hiddenyears:music_disc" });

@@ -1,5 +1,5 @@
+import { setEquipmentItem, consumeDurability } from "@/lib/toolkit";
 import { GameMode, PlayerInteractWithBlockAfterEvent } from "@minecraft/server";
-import { setEquipmentItem, consumeDurability } from "@occultus/toolkit";
 
 /**
  * 工具的相关内部事件

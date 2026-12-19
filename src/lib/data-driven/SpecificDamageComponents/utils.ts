@@ -6,9 +6,9 @@ import {
   Entity,
   system
 } from "@minecraft/server";
-import { Random } from "@occultus/random-api";
-import { hasFamily } from "@occultus/toolkit";
 import { SpecificDamageParams } from "./ComponentParams";
+import { Random } from "@/lib/random";
+import { hasFamily } from "@/lib/toolkit";
 
 export function installSpecificDamageComponents(name: string) {
   system.beforeEvents.startup.subscribe((init) => {

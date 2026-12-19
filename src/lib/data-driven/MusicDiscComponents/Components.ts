@@ -2,4 +2,4 @@ export {
   MusicDiscComponents,
   MusicDiscComponentParams,
   MusicDiscComponentConfig
-} from "@occultus/music-api";
+} from "@lib/music";

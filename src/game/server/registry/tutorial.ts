@@ -3,8 +3,8 @@
  * @category Registry Bus
  */
 import { CommandPermissionLevel } from "@minecraft/server";
-import { TutorialCenter, TutorialServer } from "@occultus/api";
 import { getAllTutorials } from "../../data/tutorials";
+import { TutorialCenter, TutorialServer } from "@/lib/tutorial";
 
 export const tutorialCenter = new TutorialCenter(
   "hiddenyears:tutorial_center",

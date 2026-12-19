@@ -9,7 +9,7 @@ import {
 import { ToolComponents } from "./Components";
 import { ToolComponentParams } from "./ComponentParams";
 import ToolEvents from "./ToolEvents";
-import { setEquipmentItem, consumeDurability } from "@occultus/toolkit";
+import { setEquipmentItem, consumeDurability } from "@/lib/toolkit";
 
 /**
  * 注册 ToolMaterial 的自定义物品组件

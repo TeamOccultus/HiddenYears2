@@ -1,7 +1,7 @@
 import { ItemStack, system } from "@minecraft/server";
 import { HammerRecipe } from "./HammerRecipeType";
 import { hammerIngredientData, hammerRecipesData } from "./HammerRecipeData";
-import { Random } from "@occultus/api";
+import { Random } from "@lib/random";
 
 export class HammerRecipeManager {
   static ingredients: string[] = hammerIngredientData;

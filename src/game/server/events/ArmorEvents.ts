@@ -3,8 +3,8 @@ import {
   EquipmentSlot,
   Player
 } from "@minecraft/server";
-import { Random } from "@occultus/api";
 import { ArmorEffect, ArmorEffectDetector } from "../../core/ArmorEffect";
+import { Random } from "@lib/random";
 
 export class ArmorEvents {
   /**

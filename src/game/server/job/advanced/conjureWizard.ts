@@ -4,15 +4,11 @@ import {
   system,
   world
 } from "@minecraft/server";
-import {
-  EntitiesUtils,
-  ItemConditions,
-  Job,
-  JobSkill,
-  toVec3,
-  Vector3Utils
-} from "@occultus/api";
 import { getJobDescription } from "../toolkit";
+import { ItemConditions } from "@/lib/conditions";
+import { Job, JobSkill } from "@/lib/job";
+import { Vector3Utils, toVec3 } from "@/lib/math";
+import { EntitiesUtils } from "@/lib/toolkit";
 
 export const conjureWizard = new Job(
   "hiddenyears:conjure_wizard",
@@ -68,7 +64,7 @@ skill1.onRelease((arg) => {
   const spritesId: string[] = [];
   // TODO: 制作仆从
   function summonSprite(offset: [number, number, number]) {
-    const entity = player.dimension.spawnEntity(
+    const entity = player.dimension.spawnEntity<string>(
       "hiddenyears:magic_sprite",
       Vector3Utils.add(player.location, toVec3(...offset))
     );

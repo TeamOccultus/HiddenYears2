@@ -1,6 +1,6 @@
 import { EntityDamageCause, system } from "@minecraft/server";
-import { RandomEvent } from "@occultus/api";
 import { FlowerComponentParams } from "./Params";
+import { RandomEvent } from "@lib/random";
 
 export class FlowerComponent {
   constructor(readonly componentName: string) {

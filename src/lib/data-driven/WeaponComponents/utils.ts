@@ -1,6 +1,6 @@
 import { ItemCustomComponent, StartupEvent, system } from "@minecraft/server";
 import { WeaponComponents } from "./Components";
-import { consumeDurability, setEquipmentItem } from "@occultus/toolkit";
+import { setEquipmentItem, consumeDurability } from "@/lib/toolkit";
 
 /**
  * 为武器材料注册自定义物品组件

@@ -13,6 +13,9 @@ import { Job } from "../../../../lib/job/api/Job";
 import { ItemConditions } from "../../../../lib/conditions/api/ItemConditions";
 import { JobSkill } from "../../../../lib/job/api/JobSkill";
 import { EntitiesUtils } from "../../../../lib/toolkit/entity/EntitiesUtils";
+import { JobUpgradeEvent, JobCauseDamageEvent } from "@/lib/job";
+import { giveItem } from "@/lib/toolkit";
+import { EVENT_BUS } from "@initialize";
 
 export const wizard = new Job(
   "hiddenyears:wizard",
@@ -99,18 +102,19 @@ skill2.onRelease((arg) => {
 
 wizard.config.skills = [skill1, skill2];
 
-wizard.onUpgrade((arg) => {
+EVENT_BUS.on<JobUpgradeEvent>("job:upgrade", (arg) => {
+  if (arg.job.id !== wizard.id) return;
   if (arg.recentLevel === 10) {
     giveItem(arg.player, new ItemStack("hiddenyears:wizard_gem"));
   }
 });
 
-// TODO!!! TODO!!! TODO!!! 26.10会增加EntityHurtBeforeEvent！完全的上位替代！但是现在根本没有哈哈。草泥马MS
-// 已经迁移到了 26.30+，但是要开学了我没时间做，哦不不不我无疑是愤怒的 ——方琉璃
-wizard.onCauseDamage((arg) => {
-  if (arg.damageSource.cause != EntityDamageCause.magic) return;
+EVENT_BUS.on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
+  if (arg.job.id !== wizard.id) return;
+  if (arg.damageSource.cause !== EntityDamageCause.magic) return;
   const hurtEntity = arg.hurtEntity;
-  const player = arg.damageSource.damagingEntity as Player;
+  const player = arg.damageSource.damagingEntity;
+  if (!(player instanceof Player)) return;
   // 已经被移除
   if (!hurtEntity.isValid) return;
   hurtEntity.applyDamage(wizard.getLevel(player) * 0.6, {

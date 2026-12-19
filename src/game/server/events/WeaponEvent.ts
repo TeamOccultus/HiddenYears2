@@ -9,7 +9,6 @@ import {
 } from "@minecraft/server";
 import { WeaponTypeParams } from "../components/WeaponTypeComponent/Params";
 import { LegendWeaponEvent } from "./LegendWeaponEvent";
-import { hasFamily, Random, RandomEvent, Tick } from "@occultus/api";
 import { SpecificDamageParams } from "../components/SpecificDamageComponent/Params";
 import {
   getDaggerAttack,
@@ -17,6 +16,8 @@ import {
   getSledgehammerSkillChance
 } from "../../core/WeaponToolUtils";
 import { bleedEffect } from "../effects/bleed";
+import { RandomEvent, Random } from "@lib/random";
+import { hasFamily } from "@lib/toolkit";
 
 export class WeaponEvent {
   static onHitEntity(

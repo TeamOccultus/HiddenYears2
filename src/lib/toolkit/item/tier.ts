@@ -1,5 +1,5 @@
+import { ItemTiers, tierMap } from "@/lib/common";
 import { ItemStack } from "@minecraft/server";
-import { ItemTiers, tierMap } from "@occultus/common";
 import { OccultusError } from "@occultus/core";
 
 /**

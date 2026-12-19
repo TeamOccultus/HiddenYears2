@@ -1,6 +1,7 @@
 import { Block, ItemStack } from "@minecraft/server";
 import { HammerRecipeManager } from "../recipe/hammer/HammerRecipeManager";
-import { RandomEvent } from "@occultus/api";
+import { RandomEvent } from "@/lib/random";
+
 
 export class HammerEvents {
   static spawnAdditionalMaterial(id: string, block: Block) {

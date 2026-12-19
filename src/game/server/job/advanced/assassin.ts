@@ -1,12 +1,10 @@
 import { EntityDamageCause, Player, TicksPerSecond } from "@minecraft/server";
-import {
-  EntitiesUtils,
-  getEquipmentItem,
-  ItemConditions,
-  Job,
-  JobSkill
-} from "@occultus/api";
+
 import { getJobDescription } from "../toolkit";
+import { ItemConditions } from "@/lib/conditions";
+import { Job, JobCauseDamageEvent, JobSkill } from "@/lib/job";
+import { getEquipmentItem } from "@/lib/toolkit";
+import { EVENT_BUS } from "../../initialize";
 
 /**
  * 刺客职业
@@ -82,8 +80,10 @@ skill2.onRelease((arg) => {
 
 assassin.config.skills = [skill1, skill2];
 
-assassin.onCauseDamage((arg) => {
-  const player = arg.damageSource.damagingEntity as Player;
+EVENT_BUS.on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
+  if (arg.job.id !== assassin.id) return;
+  const player = arg.damageSource.damagingEntity;
+  if (!(player instanceof Player)) return;
   const hurtEntity = arg.hurtEntity;
   if (arg.damageSource.cause !== EntityDamageCause.entityAttack) return;
   const mainHandItem = getEquipmentItem(player);

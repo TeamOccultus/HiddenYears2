@@ -4,15 +4,12 @@ import {
   Player
 } from "@minecraft/server";
 import { BossSpawnerParams } from "../components/BossSpawnerComponent/Params";
-import {
-  consumeAmount,
-  getEquipmentItem,
-  setEquipmentItem,
-  Vector3Utils
-} from "@occultus/api";
+
 import { kingOfRubyCutscene } from "../../data/cutscenes/kingOfRuby";
 import { mutasWrathCutscene } from "../../data/cutscenes/mutasWrath";
 import { pharaohsGhostCutscene } from "../../data/cutscenes/pharaohsGhost";
+import { Vector3Utils } from "@lib/math";
+import { getEquipmentItem, setEquipmentItem, consumeAmount } from "@lib/toolkit";
 
 /**
  * @category Events
@@ -30,7 +27,7 @@ export class BossSpwanerEvents {
     }
   }
   static onSpawn(block: Block, player: Player, params: BossSpawnerParams) {
-    block.dimension.spawnEntity(
+    block.dimension.spawnEntity<string>(
       params.boss,
       Vector3Utils.add(block.location, { x: 2, y: 0, z: 0 })
     );

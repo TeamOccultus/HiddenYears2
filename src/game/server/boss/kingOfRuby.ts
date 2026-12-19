@@ -2,7 +2,7 @@ import { EntityDieAfterEvent, Player, system } from "@minecraft/server";
 import { BossSkill } from "../../../lib/entity/api/BossSkill";
 import { EntityHealthUtils } from "../../../lib/toolkit/entity/EntityHealthUtils";
 import { getAllExp } from "../../../lib/toolkit/entity/entityUtils";
-import { Boss } from "../../../lib/entity/api/Boss";
+import { Boss } from "@lib/entity";
 import { EventBus } from "@occultus/core";
 
 const stealExperience = new BossSkill(

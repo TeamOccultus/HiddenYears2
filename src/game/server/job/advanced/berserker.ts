@@ -1,12 +1,9 @@
 import { EntityDamageCause, Player, TicksPerSecond } from "@minecraft/server";
-import {
-  EntitiesUtils,
-  EntityHealthUtils,
-  ItemConditions,
-  Job,
-  JobSkill
-} from "@occultus/api";
 import { getJobDescription } from "../toolkit";
+import { ItemConditions } from "@lib/conditions";
+import { Job, JobHitEntityEvent, JobSkill } from "@lib/job";
+import { EntityHealthUtils, EntitiesUtils } from "@lib/toolkit";
+import { EVENT_BUS } from "@initialize";
 
 export const berserker = new Job(
   "hiddenyears:berserker",
@@ -80,10 +77,12 @@ skill2.onRelease((arg) => {
 
 berserker.config.skills = [skill1, skill2];
 
-berserker.onHitEntity((arg) => {
+EVENT_BUS.on<JobHitEntityEvent>("job:hit_entity", (arg) => {
+  if (arg.job.id !== berserker.id) return;
   const hurtEntity = arg.hitEntity;
   if (!hurtEntity.isValid) return;
-  const player = arg.damagingEntity as Player;
+  const player = arg.damagingEntity;
+  if (!(player instanceof Player)) return;
   const healthComponent = player.getComponent("minecraft:health");
   if (!healthComponent) return;
   const damagedAmount =

@@ -15,18 +15,13 @@ import { CrowbarEvents } from "../../events/CrowbarEvents";
 import { HammerRecipeManager } from "../../recipe/hammer/HammerRecipeManager";
 import { HammerEvents } from "../../events/HammerEvents";
 import {
-  consumeDurability,
-  getEquipmentItem,
-  Random,
-  RandomEvent,
-  setEquipmentItem
-} from "@occultus/api";
-import {
   getCrowbarCritChance,
   getCrowbarThornChance,
   getHammerSkillChance
 } from "../../../core/WeaponToolUtils";
 import { bleedEffect } from "../../effects/bleed";
+import { consumeDurability, getEquipmentItem, setEquipmentItem } from "@/lib/toolkit";
+import { RandomEvent, Random } from "@/lib/random";
 
 /**
  * 管理隐年工具的一个组件类

@@ -11,14 +11,10 @@ import {
   TicksPerSecond
 } from "@minecraft/server";
 import { TrapComponentParams } from "./Params";
-import {
-  consumeEquipmentAmount,
-  getEquipmentItem,
-  hasFamily,
-  Random,
-  toVec3,
-  Vector3Utils
-} from "@occultus/api";
+import { Vector3Utils, toVec3 } from "@/lib/math";
+import { Random } from "@lib/random";
+import { hasFamily, getEquipmentItem, consumeEquipmentAmount } from "@lib/toolkit";
+
 
 export class TrapComponent {
   constructor(readonly componentName: string) {

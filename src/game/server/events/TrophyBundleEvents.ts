@@ -6,7 +6,8 @@ import {
   system
 } from "@minecraft/server";
 import { TrophyBundleParams } from "../components/TrophyBundleComponent/Params";
-import { setEquipmentItem, loot, RandomEvent } from "@occultus/api";
+import { setEquipmentItem } from "@/lib/toolkit";
+import { loot } from "@lib/loot";
 
 /**
  * 战利品袋的相关事件

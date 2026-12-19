@@ -3,7 +3,7 @@ import {
   ItemComponentUseEvent,
   system
 } from "@minecraft/server";
-import { consumeEquipmentAmount } from "../../../../lib/toolkit/entity/entityUtils";
+import { consumeEquipmentAmount } from "@lib/toolkit";
 import { MagicEnergy } from "../../../core/MagicEnergy";
 import { MagicEnergyParams } from "./Params";
 

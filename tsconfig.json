@@ -16,7 +16,9 @@
     "rootDir": "./src",
     "paths": {
       "@/*": ["./src/*"],
-      "@lib/*": ["./src/lib/*"]
+      "@lib/*": ["./src/lib/*"],
+      "@game/*": ["./src/game/*"],
+      "@initialize": ["./src/game/server/initialize"]
     }
   }
 }

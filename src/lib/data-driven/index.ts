@@ -1,4 +1,4 @@
-export * from "./ArticleComponents/Components";
+export * from "@lib/article/api/Components/Components";
 export * from "./InteractableBlockComponents/Components";
 export * from "./OreBlockComponents/Components";
 export * from "./OreBlockComponents/ComponentParams";

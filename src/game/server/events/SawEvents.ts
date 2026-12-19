@@ -1,6 +1,6 @@
 import { Block, ItemStack } from "@minecraft/server";
 import { SawRecipeManager } from "../recipe/saw/SawRecipeManager";
-import { RandomEvent, Random } from "@occultus/api";
+import { RandomEvent, Random } from "@lib/random";
 
 export class SawEvents {
   static spawnStick(block: Block) {

@@ -9,9 +9,8 @@ import { ComplexPotionRecipeManager } from "../recipe/complexPotion/ComplexPotio
 import { ComplexPotionRecipeType } from "../recipe/complexPotion/ComplexPotionRecipeType";
 import { default as translationMap } from "../../../../config/effect.json";
 import { BlockEntity } from "../../../lib/entity/api/BlockEntity";
-import { Vector3Utils } from "../../../lib/math/api/Vector3Utils";
+import { toVec3, Vector3Utils } from "../../../lib/math/api/Vector3Utils";
 import { consumeEquipmentAmount } from "../../../lib/toolkit/entity/entityUtils";
-import { toVec3 } from "@occultus/api";
 import { BlockWithEntity } from "../../../lib/entity/api/BlockWithEntity";
 import { parseToRomanNumber } from "../../../lib/text/lib/parser";
 

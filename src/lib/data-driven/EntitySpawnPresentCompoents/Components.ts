@@ -2,7 +2,7 @@ import { OccultusError } from "@occultus/core";
 import { installSpawnPresentComponent } from "./utils";
 import { Block, Dimension, ItemStack, Vector3 } from "@minecraft/server";
 import { EntitySpawnPresentComponentParams } from "./ComponentParams";
-import { toVec3, Vector3Utils } from "@occultus/math-api";
+import { Vector3Utils, toVec3 } from "@/lib/math";
 
 /**
  * 允许玩家与方块交互的组件
@@ -27,7 +27,7 @@ export class EntitySpawnPresentComponents {
       .params as EntitySpawnPresentComponentParams;
     if (params.length === 0) return false;
     params.forEach((present) => {
-      dimension.spawnEntity(
+      dimension.spawnEntity<string>(
         present.entity_type,
         Vector3Utils.add(
           origin,

@@ -1,7 +1,7 @@
 import { Player } from "@minecraft/server";
 import { MessageFormData } from "@minecraft/server-ui";
-import { Format } from "@occultus/api";
 import { TaskMigrationSystem } from "./TaskMigrationSystem";
+import { Format } from "@/lib/text/api/Format";
 
 export class TaskMigrationForm {
   static display(player: Player) {

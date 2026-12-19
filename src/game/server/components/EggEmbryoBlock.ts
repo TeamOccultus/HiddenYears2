@@ -1,9 +1,7 @@
+import { EventList } from "@lib/random";
+import { getEquipmentItem, consumeEquipmentAmount } from "@lib/toolkit";
 import { system } from "@minecraft/server";
-import {
-  consumeEquipmentAmount,
-  EventList,
-  getEquipmentItem
-} from "@occultus/api";
+
 
 type EggEmbryoBlockParams = {
   transform_to: string;

@@ -4,14 +4,16 @@ import { swordman } from "../advanced/swordman";
 import {
   EntityDamageCause,
   ItemStack,
+  Player,
   TicksPerSecond
 } from "@minecraft/server";
 import { getJobDescription } from "../toolkit";
 import { MaigcEnergyConditions } from "../../conditions/ME";
-import { Job } from "../../../../lib/job/api/Job";
-import { ItemConditions } from "../../../../lib/conditions/api/ItemConditions";
-import { JobSkill } from "../../../../lib/job/api/JobSkill";
-import { EntitiesUtils } from "../../../../lib/toolkit/entity/EntitiesUtils";
+import { ItemConditions } from "@lib/conditions";
+import { Job, JobCauseDamageEvent, JobHitEntityEvent, JobSkill, JobUpgradeEvent } from "@lib/job";
+import { RandomEvent } from "@lib/random";
+import { EntitiesUtils, giveItem } from "@lib/toolkit";
+import { EVENT_BUS } from "../../initialize";
 
 export const warrior = new Job(
   "hiddenyears:warrior",
@@ -93,20 +95,27 @@ skill2.onRelease((arg) => {
 
 warrior.config.skills = [skill1, skill2];
 
-warrior.onUpgrade((arg) => {
+EVENT_BUS.on<JobUpgradeEvent>("job:upgrade", (arg) => {
+  if (arg.job.id !== warrior.id) return;
   if (arg.recentLevel === 10) {
     giveItem(arg.player, new ItemStack("hiddenyears:warrior_gem"));
   }
 });
 
-warrior.onHitEntity((_arg, player) => {
+EVENT_BUS.on<JobHitEntityEvent>("job:hit_entity", (arg) => {
+  if (arg.job.id !== warrior.id) return;
+  const player = arg.damagingEntity;
+  if (!(player instanceof Player)) return;
   if (new RandomEvent(warrior.getLevel(player) * 0.1, () => {}).call()) {
     player.addEffect("strength", 3 * TicksPerSecond, { amplifier: 2 });
   }
 });
 
-warrior.onCauseDamage((arg, player) => {
+EVENT_BUS.on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
+  if (arg.job.id !== warrior.id) return;
   const { damageSource, hurtEntity } = arg;
+  const player = damageSource.damagingEntity;
+  if (!(player instanceof Player)) return;
   if (damageSource.cause !== EntityDamageCause.entityAttack) return;
   if (skill1.isReleasing(player)) {
     hurtEntity.applyDamage(warrior.getLevel(player) * 0.6, {

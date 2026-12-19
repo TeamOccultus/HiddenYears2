@@ -1,6 +1,6 @@
 import { Entity, EquipmentSlot, Player } from "@minecraft/server";
 import { getEquipmentItem } from "../../../lib/toolkit/entity/entityUtils";
-import { VirtualEffect } from "../../../lib/effect/api/VirtualEffect";
+import { VirtualEffect } from "@lib/effect";
 
 /**
  * 实体被攻击时，判断其是否会获得干旱效果

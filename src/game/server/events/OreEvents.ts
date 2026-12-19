@@ -1,5 +1,5 @@
+import { RandomEvent } from "@lib/random";
 import { GameMode, Player, system } from "@minecraft/server";
-import { RandomEvent } from "@occultus/api";
 
 /**
  * 隐藏之年矿石的相关事件
@@ -13,7 +13,7 @@ import { RandomEvent } from "@occultus/api";
 export class OreEvents {
   static sandcaust(player: Player) {
     new RandomEvent(0.2, () => {
-      player.dimension.spawnEntity(
+      player.dimension.spawnEntity<string>(
         "hiddenyears:sandcaust_silverfish",
         player.location
       );

@@ -2,7 +2,7 @@
  * @module server/initialize
  * @category Initialize Bus
  */
-import { ModInitializer } from "@occultus/core";
+import { EventBus, ModInitializer } from "@occultus/core";
 import { registerItemSystems } from "./registry/item";
 import { registerCustomComponents } from "./registry/components";
 import { registerMusicDisc } from "./registry/musicDisc";
@@ -74,3 +74,8 @@ export function initialize() {
   LocatorBarEvents.subscribeBoss();
   new IngameHelper();
 }
+
+/**
+ * 隐藏之年项目的事件总线
+ */
+export const EVENT_BUS = EventBus.getInstance();

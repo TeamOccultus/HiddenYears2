@@ -8,12 +8,8 @@ import {
   world
 } from "@minecraft/server";
 import { StructurePlacerComponentParams } from "../components/StructurePlacerComponent/Params";
-import {
-  consumeEquipmentAmount,
-  Monologue,
-  setEquipmentItem
-} from "@occultus/api";
 import { arruDreamCutscene } from "../../data/cutscenes/arruDream";
+import { consumeEquipmentAmount } from "@lib/toolkit";
 
 export class StructureEvents {
   static toAnimationMode(mode: string): StructureAnimationMode {

@@ -1,7 +1,7 @@
 import { ItemComponentHitEntityEvent } from "@minecraft/server";
-import { RandomEvent } from "@occultus/api";
 import { droughtEffect } from "../effects/drought";
 import { dehydrationEffect } from "../effects/dehydration";
+import { RandomEvent } from "@/lib/random";
 
 export class LegendWeaponEvent {
   static onSufferingSwordAttack(arg0: ItemComponentHitEntityEvent) {

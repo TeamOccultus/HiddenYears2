@@ -1,6 +1,6 @@
 import { ItemStack, world } from "@minecraft/server";
 import { AdditionalMaterialEvents } from "../server/events/AdditionalMaterialEvents";
-import { getEquipmentItem } from "../../lib/toolkit/entity/entityUtils";
+import { getEquipmentItem } from "@lib/toolkit";
 
 export class AdditionalMaterialSystem {
   constructor() {

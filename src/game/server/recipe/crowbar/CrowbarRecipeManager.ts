@@ -1,7 +1,7 @@
 import { ItemStack, system } from "@minecraft/server";
 import { CrowbarRecipe } from "./CrowbarRecipeType";
 import { crowbarIngredientData, crowbarRecipesData } from "./CrowbarRecipeData";
-import { Random } from "@occultus/api";
+import { Random } from "@/lib/random";
 
 export class CrowbarRecipeManager {
   static ingredients: string[] = crowbarIngredientData;

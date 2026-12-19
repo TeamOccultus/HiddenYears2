@@ -8,8 +8,8 @@ import {
   world
 } from "@minecraft/server";
 import { StructurePlacerComponentParams } from "./ComponentsParams";
-import { consumeEquipmentAmount } from "@occultus/toolkit";
 import { WarningForm } from "./WarningForm";
+import { consumeEquipmentAmount } from "@/lib/toolkit";
 
 export function installStructurePlacerComponent(name: string) {
   system.beforeEvents.startup.subscribe((arg) => {

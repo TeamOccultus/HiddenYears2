@@ -2,7 +2,7 @@
  * @module server/registry/task
  * @category Registry Bus
  */
-import { TaskCenter } from "@occultus/api";
+import { TaskCenter } from "@/lib/task";
 import { getAllChapters } from "../../data/tasks";
 import { CommandPermissionLevel } from "@minecraft/server";
 

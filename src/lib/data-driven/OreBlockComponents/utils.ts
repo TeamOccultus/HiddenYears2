@@ -1,7 +1,7 @@
 import { GameMode, system } from "@minecraft/server";
 import { OreBlockComponents } from "./Components";
 import { OreBlockComponentParams } from "./ComponentParams";
-import { RandomEvent } from "@occultus/random-api";
+import { RandomEvent } from "@/lib/random/api/RandomEvent";
 
 /**
  * 向游戏中注册 {@link OreBlockComponents}

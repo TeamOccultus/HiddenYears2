@@ -1,7 +1,7 @@
 import { system } from "@minecraft/server";
-import { EventList } from "@occultus/random-api";
-import { getEquipmentItem, consumeEquipmentAmount } from "@occultus/toolkit";
 import { TransformableBlockComponentParams } from "./ComponentParams";
+import { EventList } from "@/lib/random";
+import { getEquipmentItem, consumeEquipmentAmount } from "@/lib/toolkit";
 
 export function installTransformableBlockComponents(name: string) {
   system.beforeEvents.startup.subscribe((arg) => {

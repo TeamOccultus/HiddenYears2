@@ -1,10 +1,10 @@
+import { hasFamily, getEquipmentItem, tryOperateEntity } from "@/lib/toolkit";
 import {
   EntityDamageCause,
   EquipmentSlot,
   Player,
   world
 } from "@minecraft/server";
-import { getEquipmentItem, hasFamily, tryOperateEntity } from "@occultus/api";
 
 /**
  * 红宝石相关事件

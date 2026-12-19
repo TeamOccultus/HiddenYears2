@@ -1,6 +1,6 @@
 import { ItemLockMode, ItemStack, world } from "@minecraft/server";
-import { giveItem } from "@occultus/api";
 import { default as items } from "../../../../config/init.json";
+import { giveItem } from "@lib/toolkit";
 
 export class InitalSpawnEvents {
   static subscribe() {

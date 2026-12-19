@@ -5,8 +5,8 @@ import {
   world
 } from "@minecraft/server";
 import { ModInitializer, OccultusError } from "@occultus/core";
-import { getContainer } from "@occultus/toolkit";
 import { DeprecatedGameplayParams } from "./ComponentParams";
+import { getContainer } from "@/lib/toolkit/entity/entityUtils";
 
 export function installDeprecatedComponents(name: string) {
   registryComponent(name);

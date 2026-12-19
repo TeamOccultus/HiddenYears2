@@ -11,9 +11,20 @@ import { NumberRangeUtils } from "../../math/index";
 import { Conditions } from "../../conditions/index";
 import { EventBus } from "@occultus/core";
 import { JobOwnEvent } from "../interface/JobOwnEvent";
+import { JobHitEntityEvent } from "../interface/JobHitEntityEvent"
 
 /**
  * 表示游戏中职业的类
+ * 
+ * 可用事件回调：
+ * - `job:own`，在职业被添加到玩家后被发送，事件数据：{@link JobOwnEvent}
+ * - `job:upgrade`，在玩家尝试升级后（无论是否实际升级成功）被发送，事件数据：{@link JobUpgradeEvent}
+ * - `job:transform`，在玩家成功转职后被发送，事件数据：{@link JobTransformEvent}
+ * - `job:hit_entity`，在拥有职业的玩家击中实体后被发送，事件数据：{@link JobHitEntityEvent}
+ * - `job:mine_block`，在拥有职业的玩家破坏方块后被发送，事件数据：{@link JobMineBlockEvent}
+ * - `job:hurt`，在拥有职业的玩家受到伤害后被发送，事件数据：{@link JobHurtEvent}
+ * - `job:cause_damage`，在拥有职业的玩家作为伤害来源、对非玩家实体造成伤害后被发送（与 `job:hurt` 互斥），事件数据：{@link JobCauseDamageEvent}
+ * - `job:projectile_hit`，在拥有职业的玩家发射的投射物命中实体后被发送，事件数据：{@link JobProjectileHitEvent}
  */
 export class Job {
   /**

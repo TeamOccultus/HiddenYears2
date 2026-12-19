@@ -4,13 +4,9 @@ import {
   Player
 } from "@minecraft/server";
 import { VaultParams } from "../components/VaultComponent/Params";
-import {
-  consumeAmount,
-  getEquipmentItem,
-  loot,
-  setEquipmentItem,
-  Vector3Utils
-} from "@occultus/api";
+import { loot } from "@lib/loot";
+import { Vector3Utils } from "@lib/math";
+import { getEquipmentItem, setEquipmentItem, consumeAmount } from "@lib/toolkit";
 
 /**
  * @category Events

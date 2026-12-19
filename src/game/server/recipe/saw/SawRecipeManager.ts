@@ -2,7 +2,8 @@ import { ItemStack, system } from "@minecraft/server";
 import { CrusherRecipe } from "../crusher/CrusherRecipeType";
 import { sawIngredientData, sawRecipesData } from "./SawRecipeData";
 import { SawRecipe } from "./SawRecipeType";
-import { Random } from "@occultus/api";
+import { Random } from "@/lib/random";
+
 
 export class SawRecipeManager {
   static ingredients: string[] = sawIngredientData;

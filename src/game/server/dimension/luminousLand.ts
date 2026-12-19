@@ -1,5 +1,5 @@
 import { world } from "@minecraft/server";
-import { toVec3 } from "@occultus/api";
+import { toVec3 } from "@lib/math";
 
 const terrainGenerationTag = "hiddenyears:luminous_palace_generated";
 

@@ -6,13 +6,10 @@ import {
   Vector3
 } from "@minecraft/server";
 import { TrialStoneParams } from "../components/TrialStoneComponent/Params";
-import {
-  consumeEquipmentAmount,
-  getEquipmentItem,
-  loot,
-  toVec3,
-  Vector3Utils
-} from "@occultus/api";
+import { loot } from "@/lib/loot";
+import { Vector3Utils, toVec3 } from "@/lib/math";
+import { getEquipmentItem, consumeEquipmentAmount } from "@/lib/toolkit";
+
 
 function canBeUsed(player: Player, params: TrialStoneParams) {
   if (!params.key) return true;
@@ -20,19 +17,19 @@ function canBeUsed(player: Player, params: TrialStoneParams) {
 }
 
 function spawnEntities(dimension: Dimension, location: Vector3) {
-  dimension.spawnEntity(
+  dimension.spawnEntity<string>(
     "hiddenyears:trial_zombie",
     Vector3Utils.add(location, toVec3(2, 0, 0))
   );
-  dimension.spawnEntity(
+  dimension.spawnEntity<string>(
     "hiddenyears:trial_zombie",
     Vector3Utils.add(location, toVec3(-2, 0, 0))
   );
-  dimension.spawnEntity(
+  dimension.spawnEntity<string>(
     "hiddenyears:trial_skeleton",
     Vector3Utils.add(location, toVec3(0, 0, 2))
   );
-  dimension.spawnEntity(
+  dimension.spawnEntity<string>(
     "hiddenyears:trial_skeleton",
     Vector3Utils.add(location, toVec3(0, 0, -2))
   );

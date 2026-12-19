@@ -7,6 +7,10 @@ import { Job } from "../../../../lib/job/api/Job";
 import { ItemConditions } from "../../../../lib/conditions/api/ItemConditions";
 import { JobSkill } from "../../../../lib/job/api/JobSkill";
 import { EntityHealthUtils } from "../../../../lib/toolkit/entity/EntityHealthUtils";
+import { EntitiesUtils, giveItem } from "@/lib/toolkit";
+import { JobHurtEvent, JobUpgradeEvent } from "@/lib/job";
+import { RandomEvent } from "@/lib/random";
+import { EVENT_BUS } from "@initialize";
 
 export const pastor = new Job(
   "hiddenyears:pastor",
@@ -84,7 +88,10 @@ skill2.onRelease((arg) => {
 
 pastor.config.skills = [skill1, skill2];
 
-pastor.onHurt((_arg, player) => {
+EVENT_BUS.on<JobHurtEvent>("job:hurt", (arg) => {
+  if (arg.job.id !== pastor.id) return;
+  const player = arg.hurtEntity;
+  if (!(player instanceof Player)) return;
   if (pastor.isReleasingSkills(player)) {
     new RandomEvent(0.5, () => {
       new EntityHealthUtils(player).heal(pastor.getLevel(player) * 0.8);
@@ -92,7 +99,8 @@ pastor.onHurt((_arg, player) => {
   }
 });
 
-pastor.onUpgrade((arg) => {
+EVENT_BUS.on<JobUpgradeEvent>("job:upgrade", (arg) => {
+  if (arg.job.id !== pastor.id) return;
   if (arg.recentLevel === 10) {
     giveItem(arg.player, new ItemStack("hiddenyears:pastor_gem"));
   }

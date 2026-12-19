@@ -1,14 +1,10 @@
 import { EntityDamageCause, Player, TicksPerSecond } from "@minecraft/server";
-import {
-  EntitiesUtils,
-  getEquipmentItem,
-  ItemConditions,
-  Job,
-  JobSkill,
-  RandomEvent
-} from "@occultus/api";
 import { getJobDescription } from "../toolkit";
-import { MaigcEnergyConditions } from "../../conditions/ME";
+import { ItemConditions } from "@/lib/conditions";
+import { Job, JobCauseDamageEvent, JobSkill } from "@/lib/job";
+import { RandomEvent } from "@/lib/random";
+import { EntitiesUtils, getEquipmentItem } from "@/lib/toolkit";
+import { EVENT_BUS } from "../../initialize";
 
 export const swordman = new Job(
   "hiddenyears:swordman",
@@ -92,10 +88,12 @@ skill2.onRelease((arg) => {
 
 swordman.config.skills = [skill1, skill2];
 
-swordman.onCauseDamage((arg) => {
+EVENT_BUS.on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
+  if (arg.job.id !== swordman.id) return;
   // 这个是为了防止非近战攻击触发
   if (arg.damageSource.cause !== EntityDamageCause.entityAttack) return;
-  const player = arg.damageSource.damagingEntity as Player;
+  const player = arg.damageSource.damagingEntity;
+  if (!(player instanceof Player)) return;
   const mainHandItem = getEquipmentItem(player);
   if (!mainHandItem?.hasTag("minecraft:is_sword")) return;
   if (new RandomEvent(0.25, () => {}).call()) {

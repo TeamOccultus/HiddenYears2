@@ -6,9 +6,9 @@ import {
   system
 } from "@minecraft/server";
 import { TrophyBundleParams } from "./ComponentParams";
-import { setEquipmentItem } from "@occultus/toolkit";
-import { loot } from "@occultus/loot-api";
 import { OccultusError } from "@occultus/core";
+import { loot } from "@/lib/loot";
+import { setEquipmentItem } from "@/lib/toolkit";
 
 export function installTrophyBundleComponent(name: string) {
   system.beforeEvents.startup.subscribe((arg) => {

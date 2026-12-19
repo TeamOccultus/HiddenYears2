@@ -1,6 +1,6 @@
 import { system, EntityDamageCause } from "@minecraft/server";
-import { RandomEvent } from "@occultus/random-api";
 import { ThornyBlockComponentParams } from "./ComponentParams";
+import { RandomEvent } from "@/lib/random";
 
 export function installThornyBlockComponents(name: string) {
   system.beforeEvents.startup.subscribe((event) => {

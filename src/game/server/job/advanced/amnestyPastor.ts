@@ -4,15 +4,12 @@ import {
   system,
   TicksPerSecond
 } from "@minecraft/server";
-import {
-  EntitiesUtils,
-  EntityHealthUtils,
-  ItemConditions,
-  Job,
-  JobSkill,
-  RandomEvent
-} from "@occultus/api";
+import { ItemConditions } from "@/lib/conditions";
+import { Job, JobHitEntityEvent, JobSkill } from "@/lib/job";
+import { EntitiesUtils, EntityHealthUtils, getEquipmentItem } from "@/lib/toolkit";
 import { getJobDescription } from "../toolkit";
+import { RandomEvent } from "@/lib/random";
+import { EVENT_BUS } from "@initialize";
 
 export const amnestyPastor = new Job(
   "hiddenyears:amnesty_pastor",
@@ -93,8 +90,10 @@ skill2.onRelease((arg) => {
 
 amnestyPastor.config.skills = [skill1, skill2];
 
-amnestyPastor.onHitEntity((arg) => {
-  const player = arg.damagingEntity as Player;
+EVENT_BUS.on<JobHitEntityEvent>("job:hit_entity", (arg) => {
+  if (arg.job.id !== amnestyPastor.id) return;
+  const player = arg.damagingEntity;
+  if (!(player instanceof Player)) return;
   new RandomEvent(0.12, () => {
     new EntityHealthUtils(player).heal(amnestyPastor.getLevel(player) * 0.4);
   }).call();
