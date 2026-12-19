@@ -13,7 +13,8 @@ import { ItemConditions } from "@lib/conditions";
 import { Job, JobCauseDamageEvent, JobHitEntityEvent, JobSkill, JobUpgradeEvent } from "@lib/job";
 import { RandomEvent } from "@lib/random";
 import { EntitiesUtils, giveItem } from "@lib/toolkit";
-import { EVENT_BUS } from "../../initialize";
+import { EventBus } from "@occultus/core";
+
 
 export const warrior = new Job(
   "hiddenyears:warrior",
@@ -95,14 +96,14 @@ skill2.onRelease((arg) => {
 
 warrior.config.skills = [skill1, skill2];
 
-EVENT_BUS.on<JobUpgradeEvent>("job:upgrade", (arg) => {
+EventBus.getInstance().on<JobUpgradeEvent>("job:upgrade", (arg) => {
   if (arg.job.id !== warrior.id) return;
   if (arg.recentLevel === 10) {
     giveItem(arg.player, new ItemStack("hiddenyears:warrior_gem"));
   }
 });
 
-EVENT_BUS.on<JobHitEntityEvent>("job:hit_entity", (arg) => {
+EventBus.getInstance().on<JobHitEntityEvent>("job:hit_entity", (arg) => {
   if (arg.job.id !== warrior.id) return;
   const player = arg.damagingEntity;
   if (!(player instanceof Player)) return;
@@ -111,7 +112,7 @@ EVENT_BUS.on<JobHitEntityEvent>("job:hit_entity", (arg) => {
   }
 });
 
-EVENT_BUS.on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
+EventBus.getInstance().on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
   if (arg.job.id !== warrior.id) return;
   const { damageSource, hurtEntity } = arg;
   const player = damageSource.damagingEntity;

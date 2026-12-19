@@ -9,7 +9,8 @@ import { Job, JobHitEntityEvent, JobSkill } from "@/lib/job";
 import { EntitiesUtils, EntityHealthUtils, getEquipmentItem } from "@/lib/toolkit";
 import { getJobDescription } from "../toolkit";
 import { RandomEvent } from "@/lib/random";
-import { EVENT_BUS } from "@initialize";
+import { EventBus } from "@occultus/core";
+
 
 export const amnestyPastor = new Job(
   "hiddenyears:amnesty_pastor",
@@ -90,7 +91,7 @@ skill2.onRelease((arg) => {
 
 amnestyPastor.config.skills = [skill1, skill2];
 
-EVENT_BUS.on<JobHitEntityEvent>("job:hit_entity", (arg) => {
+EventBus.getInstance().on<JobHitEntityEvent>("job:hit_entity", (arg) => {
   if (arg.job.id !== amnestyPastor.id) return;
   const player = arg.damagingEntity;
   if (!(player instanceof Player)) return;

@@ -10,7 +10,8 @@ import { EntityHealthUtils } from "../../../../lib/toolkit/entity/EntityHealthUt
 import { EntitiesUtils, giveItem } from "@/lib/toolkit";
 import { JobHurtEvent, JobUpgradeEvent } from "@/lib/job";
 import { RandomEvent } from "@/lib/random";
-import { EVENT_BUS } from "@initialize";
+import { EventBus } from "@occultus/core";
+
 
 export const pastor = new Job(
   "hiddenyears:pastor",
@@ -88,7 +89,7 @@ skill2.onRelease((arg) => {
 
 pastor.config.skills = [skill1, skill2];
 
-EVENT_BUS.on<JobHurtEvent>("job:hurt", (arg) => {
+EventBus.getInstance().on<JobHurtEvent>("job:hurt", (arg) => {
   if (arg.job.id !== pastor.id) return;
   const player = arg.hurtEntity;
   if (!(player instanceof Player)) return;
@@ -99,7 +100,7 @@ EVENT_BUS.on<JobHurtEvent>("job:hurt", (arg) => {
   }
 });
 
-EVENT_BUS.on<JobUpgradeEvent>("job:upgrade", (arg) => {
+EventBus.getInstance().on<JobUpgradeEvent>("job:upgrade", (arg) => {
   if (arg.job.id !== pastor.id) return;
   if (arg.recentLevel === 10) {
     giveItem(arg.player, new ItemStack("hiddenyears:pastor_gem"));

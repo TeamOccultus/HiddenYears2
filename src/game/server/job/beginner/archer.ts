@@ -15,7 +15,8 @@ import { JobSkill } from "../../../../lib/job/api/JobSkill";
 import { Vector3Utils } from "../../../../lib/math/api/Vector3Utils";
 import { JobProjectileHitEvent, JobUpgradeEvent } from "@lib/job";
 import { giveItem } from "@lib/toolkit";
-import { EVENT_BUS } from "@initialize";
+import { EventBus } from "@occultus/core";
+
 
 export const archer = new Job(
   "hiddenyears:archer",
@@ -108,7 +109,7 @@ archer.config.skills = [skill1, skill2];
 
 // 属性“onProjectHitEntity”在类型“Job”上不存在。你是否指的是“onProjectileHitEntity”?
 // 😭 - RRRRRRRawProjectileMC
-EVENT_BUS.on<JobProjectileHitEvent>("job:projectile_hit", (arg) => {
+EventBus.getInstance().on<JobProjectileHitEvent>("job:projectile_hit", (arg) => {
   if (arg.job.id !== archer.id) return;
   const player = arg.source;
   if (!(player instanceof Player)) return;
@@ -128,7 +129,7 @@ EVENT_BUS.on<JobProjectileHitEvent>("job:projectile_hit", (arg) => {
   }
 });
 
-EVENT_BUS.on<JobUpgradeEvent>("job:upgrade", (arg) => {
+EventBus.getInstance().on<JobUpgradeEvent>("job:upgrade", (arg) => {
   if (arg.job.id !== archer.id) return;
   if (arg.recentLevel === 10) {
     giveItem(arg.player, new ItemStack("hiddenyears:archer_gem"));

@@ -9,7 +9,7 @@
   "header": {
     "name": "pack.name",
     "description": "pack.description",
-    "min_engine_version": "1.26.70",
+    "min_engine_version": "1.27.0",
     "uuid": "cb1b4568-9021-4793-afd2-aeac2bdb18f8",
     "version": "3.1.0-alpha.4",
     "pack_scope": "world"
@@ -34,11 +34,11 @@
     },
     {
       "module_name": "@minecraft/server",
-      "version": "beta"
+      "version": "2.13.0"
     },
     {
       "module_name": "@minecraft/server-ui",
-      "version": "beta"
+      "version": "2.5.0"
     }
   ]
 }

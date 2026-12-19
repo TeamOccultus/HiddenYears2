@@ -1,7 +1,7 @@
 /**
  * @category Data
  */
-import { ArtifactSlot } from "../../lib/artifact/api/ArtifactSlot";
+import { ArtifactSlot } from "@lib/artifact";
 
 
 export const ARTIFACT_HEAD = new ArtifactSlot(

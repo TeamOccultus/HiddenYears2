@@ -8,7 +8,7 @@ import { ArtifactEvents } from "../../events/ArtifactEvents";
 export class ArtifactRegistries extends Registries {
   private artifacts: Map<string, Artifact> = new Map();
   constructor(readonly componentName: string) {
-    super();
+    super("ArtifactRegistries");
   }
   delete(id: string) {
     return this.artifacts.delete(id);
@@ -32,5 +32,4 @@ export class ArtifactRegistries extends Registries {
   register(): void {
     ArtifactEvents.registryConponent(this.componentName);
   }
-  id: string = "ArtifactRegistries";
 }

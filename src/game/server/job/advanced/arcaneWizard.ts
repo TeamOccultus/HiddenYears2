@@ -9,7 +9,8 @@ import { ItemConditions } from "@lib/conditions";
 import { Job, JobCauseDamageEvent, JobSkill } from "@lib/job";
 import { RandomEvent } from "@lib/random";
 import { EntityHealthUtils, EntitiesUtils } from "@lib/toolkit";
-import { EVENT_BUS } from "../../initialize";
+import { EventBus } from "@occultus/core";
+
 
 export const arcaneWizard = new Job(
   "hiddenyears:arcane_wizard",
@@ -96,7 +97,7 @@ skill2.onRelease((arg) => {
 
 arcaneWizard.config.skills = [skill1, skill2];
 
-EVENT_BUS.on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
+EventBus.getInstance().on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
   if (arg.job.id !== arcaneWizard.id) return;
   if (arg.damageSource.cause !== EntityDamageCause.magic) return;
   const player = arg.damageSource.damagingEntity;

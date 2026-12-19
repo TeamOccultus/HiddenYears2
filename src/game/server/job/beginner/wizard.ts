@@ -15,7 +15,8 @@ import { JobSkill } from "../../../../lib/job/api/JobSkill";
 import { EntitiesUtils } from "../../../../lib/toolkit/entity/EntitiesUtils";
 import { JobUpgradeEvent, JobCauseDamageEvent } from "@/lib/job";
 import { giveItem } from "@/lib/toolkit";
-import { EVENT_BUS } from "@initialize";
+import { EventBus } from "@occultus/core";
+
 
 export const wizard = new Job(
   "hiddenyears:wizard",
@@ -102,14 +103,14 @@ skill2.onRelease((arg) => {
 
 wizard.config.skills = [skill1, skill2];
 
-EVENT_BUS.on<JobUpgradeEvent>("job:upgrade", (arg) => {
+EventBus.getInstance().on<JobUpgradeEvent>("job:upgrade", (arg) => {
   if (arg.job.id !== wizard.id) return;
   if (arg.recentLevel === 10) {
     giveItem(arg.player, new ItemStack("hiddenyears:wizard_gem"));
   }
 });
 
-EVENT_BUS.on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
+EventBus.getInstance().on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
   if (arg.job.id !== wizard.id) return;
   if (arg.damageSource.cause !== EntityDamageCause.magic) return;
   const hurtEntity = arg.hurtEntity;

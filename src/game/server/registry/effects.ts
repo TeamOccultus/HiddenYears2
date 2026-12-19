@@ -20,9 +20,8 @@ import { VirtualEffect, VirtualEffectEvent } from "../../../lib/effect";
  * 注册所有模拟效果
  */
 export function registerEffects() {
-  const EVENT_BUS = EventBus.getInstance();
 
-  EVENT_BUS.on<VirtualEffectEvent>("effect:update", (callback) => {
+  EventBus.getInstance().on<VirtualEffectEvent>("effect:update", (callback) => {
     if (callback.effect.id !== bleedEffect.id) return;
     const { entity, effect, amplifier } = callback;
     entity.dimension.spawnParticle(
@@ -36,7 +35,7 @@ export function registerEffects() {
     });
   });
 
-  EVENT_BUS.on<VirtualEffectEvent>("effect:add", (callback) => {
+  EventBus.getInstance().on<VirtualEffectEvent>("effect:add", (callback) => {
     if (callback.effect.id !== bleedEffect.id) return;
     const { entity, effect, amplifier } = callback;
     if (entity instanceof Player) {
@@ -44,7 +43,7 @@ export function registerEffects() {
     }
   });
 
-  EVENT_BUS.on<VirtualEffectEvent>("effect:update", (callback) => {
+  EventBus.getInstance().on<VirtualEffectEvent>("effect:update", (callback) => {
     if (callback.effect.id !== dehydrationEffect.id) return;
     const { entity } = callback;
     if (!isAffectByDehydrationEffect(entity)) return;
@@ -56,7 +55,7 @@ export function registerEffects() {
     entity.addEffect("minecraft:poison", 40, { amplifier: 2 });
   });
 
-  EVENT_BUS.on<VirtualEffectEvent>("effect:add", (callback) => {
+  EventBus.getInstance().on<VirtualEffectEvent>("effect:add", (callback) => {
     if (callback.effect.id !== dehydrationEffect.id) return;
     const { entity } = callback;
     if (entity instanceof Player) {
@@ -65,7 +64,7 @@ export function registerEffects() {
     }
   });
 
-  EVENT_BUS.on<VirtualEffectEvent>("effect:update", (callback) => {
+  EventBus.getInstance().on<VirtualEffectEvent>("effect:update", (callback) => {
     if (callback.effect.id !== droughtEffect.id) return;
     const { entity } = callback;
     if (!isAffectByDroughtEffect(entity)) return;
@@ -76,7 +75,7 @@ export function registerEffects() {
     entity.addEffect("minecraft:poison", 40);
   });
 
-  EVENT_BUS.on<VirtualEffectEvent>("effect:add", (callback) => {
+  EventBus.getInstance().on<VirtualEffectEvent>("effect:add", (callback) => {
     if (callback.effect.id !== droughtEffect.id) return;
     const { entity } = callback;
     if (entity instanceof Player) {
@@ -85,7 +84,7 @@ export function registerEffects() {
     }
   });
 
-  EVENT_BUS.on<VirtualEffectEvent>("effect:update", (callback) => {
+  EventBus.getInstance().on<VirtualEffectEvent>("effect:update", (callback) => {
     if (callback.effect.id !== tetanusEffect.id) return;
     const { entity } = callback;
     if (!isAffectByTetanusEffect(entity)) return;
@@ -95,7 +94,7 @@ export function registerEffects() {
     entity.addEffect("minecraft:wither", 40);
   });
 
-  EVENT_BUS.on<VirtualEffectEvent>("effect:add", (callback) => {
+  EventBus.getInstance().on<VirtualEffectEvent>("effect:add", (callback) => {
     if (callback.effect.id !== tetanusEffect.id) return;
     const { entity } = callback;
     if (entity instanceof Player) {
@@ -103,7 +102,7 @@ export function registerEffects() {
     }
   });
 
-  EVENT_BUS.on<VirtualEffectEvent>("effect:update", (callback) => {
+  EventBus.getInstance().on<VirtualEffectEvent>("effect:update", (callback) => {
     if (callback.effect.id !== disorientedEffect.id) return;
     const { entity, amplifier } = callback;
 
@@ -116,7 +115,7 @@ export function registerEffects() {
     }
   });
 
-  EVENT_BUS.on<VirtualEffectEvent>("effect:update", (callback) => {
+  EventBus.getInstance().on<VirtualEffectEvent>("effect:update", (callback) => {
     if (callback.effect.id !== erosionEffect.id) return;
     const { entity, amplifier } = callback;
 

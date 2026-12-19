@@ -32,7 +32,7 @@
     "compressLevel": 1
   },
   "deployOptions": {
-    "platform": "stable",
+    "platform": "preview",
     "sources": [
       {
         "path": "HiddenYears(BP)",

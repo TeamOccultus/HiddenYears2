@@ -5,7 +5,8 @@ import { ItemConditions } from "@/lib/conditions";
 import { Job, JobProjectileHitEvent, JobSkill } from "@/lib/job";
 import { RandomEvent, EventListData, EventList } from "@/lib/random";
 import { EntitiesUtils, tryOperateEntity } from "@/lib/toolkit";
-import { EVENT_BUS } from "../../initialize";
+import { EventBus } from "@occultus/core";
+
 
 const ENHANCE_COUNT_PROPERTY = "hiddenyears:magic_archer_enhance_count";
 
@@ -93,7 +94,7 @@ magicArcher.config.skills = [skill1, skill2];
 
 // 已严肃修复漏洞：属性“onProjectHitEntity”在类型“Job”上不存在。你是否指的是“onProjectileHitEntity”? —AAA 漓江猫猫批发方总
 // 我错了。-RRR 钻石批发生总
-EVENT_BUS.on<JobProjectileHitEvent>("job:projectile_hit", (arg) => {
+EventBus.getInstance().on<JobProjectileHitEvent>("job:projectile_hit", (arg) => {
   if (arg.job.id !== magicArcher.id) return;
   const hurtEntity = arg.getEntityHit().entity;
   const player = arg.source;

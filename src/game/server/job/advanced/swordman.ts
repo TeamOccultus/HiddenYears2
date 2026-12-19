@@ -4,7 +4,8 @@ import { ItemConditions } from "@/lib/conditions";
 import { Job, JobCauseDamageEvent, JobSkill } from "@/lib/job";
 import { RandomEvent } from "@/lib/random";
 import { EntitiesUtils, getEquipmentItem } from "@/lib/toolkit";
-import { EVENT_BUS } from "../../initialize";
+import { EventBus } from "@occultus/core";
+
 
 export const swordman = new Job(
   "hiddenyears:swordman",
@@ -88,7 +89,7 @@ skill2.onRelease((arg) => {
 
 swordman.config.skills = [skill1, skill2];
 
-EVENT_BUS.on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
+EventBus.getInstance().on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
   if (arg.job.id !== swordman.id) return;
   // 这个是为了防止非近战攻击触发
   if (arg.damageSource.cause !== EntityDamageCause.entityAttack) return;

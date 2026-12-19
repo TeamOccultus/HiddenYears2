@@ -29,8 +29,6 @@ import {
   ArtifactMineBlockEvent
 } from "@/lib/artifact";
 
-const EVENT_BUS = EventBus.getInstance();
-
 /**
  * 钻石制战士徽章
  */
@@ -49,14 +47,14 @@ const diamondBadge = new Artifact(
   ARTIFACT_BODY,
   "textures/items/diamond_badge"
 );
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:equip", (arg) => {
   if (arg.artifact.typeId !== diamondBadge.typeId) return;
   addEffect(arg.source, "minecraft:health_boost", "infinite", {
     amplifier: 4,
     showParticles: false
   });
 });
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
   if (arg.artifact.typeId !== diamondBadge.typeId) return;
   arg.source.removeEffect("minecraft:health_boost");
 });
@@ -78,14 +76,14 @@ const goldenBadge = new Artifact(
   "textures/items/golden_badge"
 );
 
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:equip", (arg) => {
   if (arg.artifact.typeId !== goldenBadge.typeId) return;
   addEffect(arg.source, "minecraft:health_boost", "infinite", {
     amplifier: 3,
     showParticles: false
   });
 });
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
   if (arg.artifact.typeId !== goldenBadge.typeId) return;
   arg.source.removeEffect("minecraft:health_boost");
 });
@@ -107,14 +105,14 @@ const copperBadge = new Artifact(
   "textures/items/copper_badge"
 );
 
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:equip", (arg) => {
   if (arg.artifact.typeId !== copperBadge.typeId) return;
   addEffect(arg.source, "minecraft:health_boost", "infinite", {
     amplifier: 2,
     showParticles: false
   });
 });
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
   if (arg.artifact.typeId !== copperBadge.typeId) return;
   arg.source.removeEffect("minecraft:health_boost");
 });
@@ -134,13 +132,13 @@ const maskOfTheSea = new Artifact(
   ARTIFACT_HEAD,
   "textures/items/mask_of_the_sea"
 );
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:equip", (arg) => {
   if (arg.artifact?.typeId !== maskOfTheSea.typeId) return;
   addEffect(arg.source, "minecraft:conduit_power", "infinite", {
     showParticles: false
   });
 });
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
   if (arg.artifact?.typeId !== maskOfTheSea.typeId) return;
   arg.source.removeEffect("minecraft:conduit_power");
 });
@@ -163,13 +161,13 @@ const sparklingMask = new Artifact(
   "textures/items/sparkling_mask"
 );
 
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:equip", (arg) => {
   if (arg.artifact?.typeId !== sparklingMask.typeId) return;
   addEffect(arg.source, "minecraft:night_vision", "infinite", {
     showParticles: false
   });
 });
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
   if (arg.artifact?.typeId !== sparklingMask.typeId) return;
   arg.source.removeEffect("minecraft:night_vision");
 });
@@ -196,7 +194,7 @@ const soldiersHelmet = new Artifact(
   "textures/items/soldiers_helmet"
 );
 
-EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+EventBus.getInstance().on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
   if (arg.artifact?.typeId !== soldiersHelmet.typeId) return;
   new RandomEvent(0.6, () => {
     arg.hitEntity.applyDamage(Random.integer(8, 2), {
@@ -223,7 +221,7 @@ const herdersHat = new Artifact(
   ARTIFACT_HEAD,
   "textures/items/herders_hat"
 );
-EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+EventBus.getInstance().on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
   if (arg.artifact?.typeId !== herdersHat.typeId) return;
   if (!arg.hitEntity.isValid) return;
   // @ts-ignore
@@ -250,7 +248,7 @@ const farmersHat = new Artifact(
   ARTIFACT_HEAD,
   "textures/items/farmers_hat"
 );
-EVENT_BUS.on<ArtifactMineBlockEvent>("artifact:mine_block", (arg) => {
+EventBus.getInstance().on<ArtifactMineBlockEvent>("artifact:mine_block", (arg) => {
   if (arg.artifact?.typeId !== farmersHat.typeId) return;
   const currectId = arg.brokenBlockPermutation.type.id;
   // @ts-ignore
@@ -279,13 +277,13 @@ const invisibleCape = new Artifact(
   ARTIFACT_BODY,
   "textures/items/invisible_cape"
 );
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:equip", (arg) => {
   if (arg.artifact?.typeId !== invisibleCape.typeId) return;
   addEffect(arg.source, "minecraft:invisibility", "infinite", {
     showParticles: false
   });
 });
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
   if (arg.artifact?.typeId !== invisibleCape.typeId) return;
   arg.source.removeEffect("minecraft:invisibility");
 });
@@ -303,7 +301,7 @@ const thornsCape = new Artifact(
   ARTIFACT_BODY,
   "textures/items/thorns_cape"
 );
-EVENT_BUS.on<ArtifactHurtEvent>("artifact:hurt", (arg) => {
+EventBus.getInstance().on<ArtifactHurtEvent>("artifact:hurt", (arg) => {
   if (arg.artifact?.typeId !== thornsCape.typeId) return;
   const { cause, damagingEntity } = arg.damageSource;
   if (cause !== EntityDamageCause.entityAttack) return;
@@ -336,13 +334,13 @@ const fireCape = new Artifact(
   ARTIFACT_BODY,
   "textures/items/fire_cape"
 );
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:equip", (arg) => {
   if (arg.artifact?.typeId !== fireCape.typeId) return;
   addEffect(arg.source, "minecraft:fire_resistance", "infinite", {
     showParticles: false
   });
 });
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
   if (arg.artifact?.typeId !== fireCape.typeId) return;
   arg.source.removeEffect("minecraft:fire_resistance");
 });
@@ -360,13 +358,13 @@ const magicFeatherCape = new Artifact(
   ARTIFACT_BODY,
   "textures/items/magic_feather_cape"
 );
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:equip", (arg) => {
   if (arg.artifact?.typeId !== magicFeatherCape.typeId) return;
   addEffect(arg.source, "minecraft:slow_falling", "infinite", {
     showParticles: false
   });
 });
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
   if (arg.artifact?.typeId !== magicFeatherCape.typeId) return;
   arg.source.removeEffect("minecraft:slow_falling");
 });
@@ -384,7 +382,7 @@ const minersGlove = new Artifact(
   ARTIFACT_HAND,
   "textures/items/miners_glove"
 );
-EVENT_BUS.on<ArtifactMineBlockEvent>("artifact:mine_block", (arg) => {
+EventBus.getInstance().on<ArtifactMineBlockEvent>("artifact:mine_block", (arg) => {
   if (arg.artifact?.typeId !== minersGlove.typeId) return;
   arg.player.addEffect("minecraft:haste", 6000, {
     showParticles: false
@@ -404,7 +402,7 @@ const fightersGlove = new Artifact(
   ARTIFACT_HAND,
   "textures/items/fighters_glove"
 );
-EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+EventBus.getInstance().on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
   if (arg.artifact?.typeId !== fightersGlove.typeId) return;
   const { hitEntity, damagingEntity } = arg;
   if (!hitEntity.isValid) return;
@@ -439,7 +437,7 @@ const engulfGlove = new Artifact(
   ARTIFACT_HAND,
   "textures/items/engulf_glove"
 );
-EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+EventBus.getInstance().on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
   if (arg.artifact?.typeId !== engulfGlove.typeId) return;
   const { hitEntity, damagingEntity } = arg;
   if (!damagingEntity.isValid) return;
@@ -460,7 +458,7 @@ const rubyRing = new Artifact(
   ARTIFACT_HAND,
   "textures/items/ruby_ring"
 );
-EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+EventBus.getInstance().on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
   if (arg.artifact?.typeId !== rubyRing.typeId) return;
   if (!arg.damagingEntity.isValid) return;
   new RandomEvent(0.8, () => {
@@ -484,7 +482,7 @@ const cursedRing = new Artifact(
   ARTIFACT_HAND,
   "textures/items/cursed_ring"
 );
-EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+EventBus.getInstance().on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
   if (arg.artifact?.typeId !== cursedRing.typeId) return;
   if (!arg.hitEntity.isValid) return;
   arg.hitEntity.addEffect("minecraft:slowness", 300, {
@@ -506,14 +504,14 @@ const speedBoots = new Artifact(
   ARTIFACT_FEET,
   "textures/items/speed_boots"
 );
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:equip", (arg) => {
   if (arg.artifact?.typeId !== speedBoots.typeId) return;
   addEffect(arg.source, "minecraft:speed", "infinite", {
     amplifier: 2,
     showParticles: false
   });
 });
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
   if (arg.artifact?.typeId !== speedBoots.typeId) return;
   arg.source.removeEffect("minecraft:speed");
 });
@@ -531,14 +529,14 @@ const hareBoots = new Artifact(
   ARTIFACT_FEET,
   "textures/items/hare_boots"
 );
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:equip", (arg) => {
   if (arg.artifact?.typeId !== hareBoots.typeId) return;
   addEffect(arg.source, "minecraft:jump_boost", "infinite", {
     amplifier: 2,
     showParticles: false
   });
 });
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
   if (arg.artifact?.typeId !== hareBoots.typeId) return;
   arg.source.removeEffect("minecraft:jump_boost");
 });
@@ -556,7 +554,7 @@ const crucifixRunes = new Artifact(
   ARTIFACT_RUNES,
   "textures/items/crucifix_runes"
 );
-EVENT_BUS.on<ArtifactHurtEvent>("artifact:hurt", (arg) => {
+EventBus.getInstance().on<ArtifactHurtEvent>("artifact:hurt", (arg) => {
   if (arg.artifact?.typeId !== crucifixRunes.typeId) return;
   if (!arg.hurtEntity.isValid) return;
   if (arg.hurtEntity.hasTag("hiddenyears:crucifix_runes_cooldown")) return;
@@ -594,7 +592,7 @@ const gluttonousRunes = new Artifact(
   ARTIFACT_RUNES,
   "textures/items/gluttonous_runes"
 );
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:equip", (arg) => {
   if (arg.artifact?.typeId !== gluttonousRunes.typeId) return;
   addEffect(arg.source, "minecraft:strength", 20000, {
     amplifier: 0,
@@ -605,7 +603,7 @@ EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
     showParticles: false
   });
 });
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
   if (arg.artifact?.typeId !== gluttonousRunes.typeId) return;
   arg.source.removeEffect("minecraft:strength");
 });
@@ -623,7 +621,7 @@ const imprisonedWing = new Artifact(
   ARTIFACT_RUNES,
   "textures/items/imprisoned_wing"
 );
-EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+EventBus.getInstance().on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
   if (arg.artifact?.typeId !== imprisonedWing.typeId) return;
   arg.damagingEntity.addTag("hiddenyears:imprisoned_wing");
   arg.damagingEntity.dimension
@@ -660,7 +658,7 @@ const rubyRunes = new Artifact(
   ARTIFACT_RUNES,
   "textures/items/ruby_runes"
 );
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:equip", (arg) => {
   if (arg.artifact?.typeId !== rubyRunes.typeId) return;
   addEffect(arg.source, "minecraft:fire_resistance", "infinite", {
     amplifier: 0,
@@ -671,7 +669,7 @@ EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
     showParticles: false
   });
 });
-EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+EventBus.getInstance().on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
   if (arg.artifact?.typeId !== rubyRunes.typeId) return;
   arg.source.removeEffect("minecraft:fire_resistance");
   arg.source.removeEffect("minecraft:resistance");

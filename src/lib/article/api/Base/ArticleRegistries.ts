@@ -14,13 +14,14 @@ import { system } from "@minecraft/server";
  * @since 1.0.0
  */
 export class ArticleRegistries extends Registries {
-  id = "ArticleRegistries";
   /**
    * @category Internal
    * @since 1.0.0
    */
   private registry: Map<string, Article | ArticleCenter> = new Map();
-
+  constructor(){
+    super("ArticleRegistries")
+  }
   add(value: ReadableArticle | ReadableArticle[]): void {
     if (Array.isArray(value)) {
       value.forEach((article) => this.add(article));

@@ -5,10 +5,9 @@ import { system } from "@minecraft/server";
 export class SkillRegistrires extends Registries {
   static prefix: string = "starock.skill:";
   constructor() {
-    super();
+    super("skill");
   }
   private registry: Map<string, Skill> = new Map();
-  id = "skill";
   delete(id: string) {
     return this.registry.delete(id);
   }

@@ -5,9 +5,7 @@
 import { CommandPermissionLevel } from "@minecraft/server";
 import * as slots from "../../data/artifactSlots";
 import { artifacts } from "../../data/artifacts";
-import { ArtifactSlotRegistries } from "../../../lib/artifact/api/base/ArtifactSlotRegistries";
-import { ArtifactForm } from "../../../lib/artifact/api/ArtifactForm";
-import { ArtifactRegistries } from "../../../lib/artifact/api/base/ArtifactRegistries";
+import { ArtifactRegistries, ArtifactSlotRegistries, ArtifactForm } from "@lib/artifact";
 
 export function registerArtifacts() {
   const registry = new ArtifactRegistries("hiddenyears:artifacts");

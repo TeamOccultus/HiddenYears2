@@ -8,7 +8,7 @@
   "header": {
     "name": "pack.name",
     "description": "pack.description",
-    "min_engine_version": [1, 26, 60],
+    "min_engine_version": [1, 27, 0],
     "uuid": "b16bb643-fe64-43a2-8423-820a57145c4d",
     "version": "3.1.0-alpha.4"
   },
@@ -20,18 +20,6 @@
       "version": "3.1.0-alpha.4"
     }
   ],
-  /*"subpacks": [
-    {
-      "folder_name": "ambient",
-      "name": "[Beta] 环境音效",
-      "memory_tier": 1
-    },
-    {
-      "folder_name": "normal",
-      "name": "禁用环境音效",
-      "memory_tier": 0
-    }
-  ],*/
   "dependencies": [
     {
       "uuid": "cb1b4568-9021-4793-afd2-aeac2bdb18f8",

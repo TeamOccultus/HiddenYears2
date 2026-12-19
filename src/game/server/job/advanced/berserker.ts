@@ -3,7 +3,8 @@ import { getJobDescription } from "../toolkit";
 import { ItemConditions } from "@lib/conditions";
 import { Job, JobHitEntityEvent, JobSkill } from "@lib/job";
 import { EntityHealthUtils, EntitiesUtils } from "@lib/toolkit";
-import { EVENT_BUS } from "@initialize";
+import { EventBus } from "@occultus/core";
+
 
 export const berserker = new Job(
   "hiddenyears:berserker",
@@ -77,7 +78,7 @@ skill2.onRelease((arg) => {
 
 berserker.config.skills = [skill1, skill2];
 
-EVENT_BUS.on<JobHitEntityEvent>("job:hit_entity", (arg) => {
+EventBus.getInstance().on<JobHitEntityEvent>("job:hit_entity", (arg) => {
   if (arg.job.id !== berserker.id) return;
   const hurtEntity = arg.hitEntity;
   if (!hurtEntity.isValid) return;

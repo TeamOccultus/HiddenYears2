@@ -4,7 +4,8 @@ import { getJobDescription } from "../toolkit";
 import { ItemConditions } from "@/lib/conditions";
 import { Job, JobCauseDamageEvent, JobSkill } from "@/lib/job";
 import { getEquipmentItem } from "@/lib/toolkit";
-import { EVENT_BUS } from "../../initialize";
+import { EventBus } from "@occultus/core";
+
 
 /**
  * 刺客职业
@@ -80,7 +81,7 @@ skill2.onRelease((arg) => {
 
 assassin.config.skills = [skill1, skill2];
 
-EVENT_BUS.on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
+EventBus.getInstance().on<JobCauseDamageEvent>("job:cause_damage", (arg) => {
   if (arg.job.id !== assassin.id) return;
   const player = arg.damageSource.damagingEntity;
   if (!(player instanceof Player)) return;

@@ -4,7 +4,8 @@ import { ItemConditions } from "@/lib/conditions";
 import { Job, JobHurtEvent, JobSkill } from "@/lib/job";
 import { RandomEvent } from "@/lib/random";
 import { EntitiesUtils, EntityHealthUtils } from "@/lib/toolkit";
-import { EVENT_BUS } from "@initialize";
+import { EventBus } from "@occultus/core";
+
 
 export const orisonPastor = new Job(
   "hiddenyears:orison_pastor",
@@ -85,7 +86,7 @@ skill2.onRelease((arg) => {
 
 orisonPastor.config.skills = [skill1, skill2];
 
-EVENT_BUS.on<JobHurtEvent>("job:hurt", (arg) => {
+EventBus.getInstance().on<JobHurtEvent>("job:hurt", (arg) => {
   if (arg.job.id !== orisonPastor.id) return;
   const player = arg.hurtEntity;
   if (!(player instanceof Player)) return;

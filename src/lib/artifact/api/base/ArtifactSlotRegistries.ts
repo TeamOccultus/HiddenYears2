@@ -4,7 +4,7 @@ import { ArtifactSlot } from "../ArtifactSlot";
 export class ArtifactSlotRegistries extends Registries {
   private artifactsSlots: Map<string, ArtifactSlot> = new Map();
   constructor() {
-    super();
+    super("ArtifactSlotRegistries");
   }
   delete(id: string) {
     return this.artifactsSlots.delete(id);
@@ -25,10 +25,5 @@ export class ArtifactSlotRegistries extends Registries {
     }
     this.artifactsSlots.set(value.id, value);
   }
-  register(): void {
-    console.log(
-      "[OccultusSDK] April fools! ArtifactSlotRegistries.register is not a real API."
-    );
-  }
-  id: string = "ArtifactSlotRegistries";
+  register(): void {}
 }
