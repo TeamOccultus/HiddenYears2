@@ -7,6 +7,7 @@ export class LunamutatioEntityEvent {
   static subscribe() {
     world.afterEvents.entityHitEntity.subscribe((event) => {
       const { hitEntity, damagingEntity } = event;
+      if (!damagingEntity.isValid) return;
       if (!damagingEntity.matches({ families: ["basic_lunamutatio_monster"] }))
         return;
       if (!hitEntity.isValid) return;
@@ -22,6 +23,7 @@ export class LunamutatioEntityEvent {
     world.afterEvents.projectileHitEntity.subscribe((event) => {
       const { source } = event;
       const hitEntity = event.getEntityHit().entity;
+      if (!hitEntity) return;
       if (
         !source ||
         !source.matches({ families: ["basic_lunamutatio_monster"] })
@@ -70,6 +72,7 @@ export class LunamutatioEntityEvent {
     });
     world.afterEvents.entityDie.subscribe((event) => {
       const { damageSource, deadEntity } = event;
+      if(!deadEntity.isValid) return;
       if (
         deadEntity.matches({ families: ["basic_lunamutatio_monster"] }) ||
         deadEntity.matches({ families: ["lunamutatio_traveler"] })
