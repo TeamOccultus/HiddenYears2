@@ -1,7 +1,7 @@
-import { Conditions } from "@occultus/condition-api";
 import { Job } from "../api/Job";
 import { UpgradeCondition } from "./UpgradeCondition";
 import { JobSkill } from "../api/JobSkill";
+import { Conditions } from "@/lib/conditions";
 
 /**
  * 职业的相关配置

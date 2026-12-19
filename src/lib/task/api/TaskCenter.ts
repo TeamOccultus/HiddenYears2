@@ -1,9 +1,9 @@
 import { CustomCommand, Player } from "@minecraft/server";
-import { TextProvider } from "@occultus/text-api";
 import { TaskCenterOptions } from "../interface/TaskCenterOptions";
 import { TaskListScreen } from "../ui/TaskListScreen";
 import { TaskUtils } from "../utils/TaskUtils";
 import { FormLike } from "@occultus/core";
+import { TextProvider } from "@/lib/text";
 
 /**
  * 表示任务中心的类，即所谓「任务书/任务面板」

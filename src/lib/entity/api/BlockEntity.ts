@@ -1,7 +1,6 @@
 import { Entity, ItemStack, Vector3, world } from "@minecraft/server";
 import { BlockEntityData } from "../interface/BlockEntityData.js";
-import { ItemStackData } from "@occultus/common";
-
+import { ItemStackData } from "@/lib/common/index.js";
 /**
  * 方块实体
  */

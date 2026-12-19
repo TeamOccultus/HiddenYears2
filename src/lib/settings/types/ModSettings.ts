@@ -1,4 +1,4 @@
-import { TextProvider } from "@occultus/text-api";
+import { TextProvider } from "@/lib/text";
 import { ModSettingScope } from "./ModSettingScope";
 
 export type ModSettings =

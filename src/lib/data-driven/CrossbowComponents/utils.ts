@@ -8,16 +8,10 @@ import {
   world
 } from "@minecraft/server";
 import {
-  consumeDurability,
-  getEquipmentItem,
-  migrateDamage,
-  migrateEnchantments,
-  setEquipmentItem
-} from "@occultus/toolkit";
-import {
   CrossbowComponentParams,
   CrossbowPullingLevels
 } from "./ComponentParams";
+import { migrateDamage, migrateEnchantments, consumeDurability, getEquipmentItem, setEquipmentItem } from "@/lib/toolkit";
 
 export function installCrossbowComponents(name: string) {
   world.afterEvents.itemReleaseUse.subscribe((arg) => {

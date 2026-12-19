@@ -1,10 +1,9 @@
 import { Player } from "@minecraft/server";
-import { TutorialCenter } from "./TutorialCenter";
-import { TextProvider } from "@occultus/text-api";
 import { TutorialGroupConfig } from "../interface/TutorialGroupConfig";
 import { TutorialListScreen } from "../ui/TutorialListScreen";
 import { TutorialSet } from "../types";
 import { FormLike } from "@occultus/core";
+import { TextProvider } from "@/lib/text";
 
 /**
  * 表示教程组的类

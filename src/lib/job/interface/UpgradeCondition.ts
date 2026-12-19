@@ -1,4 +1,4 @@
-import { Conditions } from "@occultus/condition-api";
+import { Conditions } from "@/lib/conditions";
 
 /**
  * 职业的升级条件

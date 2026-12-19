@@ -1,11 +1,11 @@
 import { CustomCommand, Player, system } from "@minecraft/server";
-import { TextProvider } from "@occultus/text-api";
 import { CenterElement } from "../types/CenterElement";
 import { TutorialListScreen } from "../ui/TutorialListScreen";
 import { FormLike, OccultusError } from "@occultus/core";
 import { Tutorial } from "./Tutorial";
 import { RawTutorialData } from "../types/RawTutorialData";
 import { registerTutorialCommand, registerTutorialComponent } from "../utils/utils";
+import { TextProvider } from "@/lib/text/types/TextProvider";
 
 /**
  * 表示教程中心的类

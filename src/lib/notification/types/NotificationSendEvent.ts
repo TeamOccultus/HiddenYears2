@@ -1,5 +1,5 @@
+import { TextProvider } from "@/lib/text";
 import { Player } from "@minecraft/server";
-import { TextProvider } from "@occultus/text-api";
 
 /**
  * 吐司信息发送后的事件

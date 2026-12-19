@@ -1,4 +1,4 @@
-import { TextProvider } from "@occultus/text-api";
+import { TextProvider } from "@/lib/text";
 
 /**
  * 一组教程

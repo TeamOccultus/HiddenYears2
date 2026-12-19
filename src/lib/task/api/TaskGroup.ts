@@ -1,12 +1,10 @@
 import { Player } from "@minecraft/server";
-import { TextProvider } from "@occultus/text-api";
 import { TaskGroupOptions } from "../interface/TaskGroupOptions";
 import { TaskStatus } from "../enum/TaskStatus";
-import { Task } from "./Task";
-import { TaskCenter } from "./TaskCenter";
 import { LockedScreen } from "../ui/LockedScreen";
 import { TaskListScreen } from "../ui/TaskListScreen";
 import { FormLike } from "@occultus/core";
+import { TextProvider } from "@/lib/text";
 
 export class TaskGroup extends FormLike {
   constructor(

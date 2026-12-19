@@ -47,7 +47,7 @@ function onPlayerInteract(
 }
 
 function onSpawn(block: Block, player: Player, params: BossSpawnerParams) {
-  block.dimension.spawnEntity(
+  block.dimension.spawnEntity<string>(
     params.boss,
     Vector3Utils.add(block.location, { x: 2, y: 0, z: 0 })
   );

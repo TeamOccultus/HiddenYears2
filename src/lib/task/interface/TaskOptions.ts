@@ -1,6 +1,6 @@
-import { TextProvider } from "@occultus/text-api";
+import { Conditions } from "@/lib/conditions";
+import { TextProvider } from "@/lib/text";
 import { TaskAwards } from "../api/awards/TaskAwards";
-import { Conditions } from "@occultus/condition-api";
 import { Task } from "../api/Task";
 
 /**

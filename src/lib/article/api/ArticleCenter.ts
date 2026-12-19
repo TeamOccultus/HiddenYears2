@@ -4,6 +4,7 @@ import { ArticleRegistries } from "./Base/ArticleRegistries";
 import { autoGetArticles, generateContentForm } from "../lib/utils";
 import { FormLike, OccultusError } from "@occultus/core";
 import { ReadableArticle } from "../types/ReadableArticle";
+import { TextProvider } from "@/lib/text";
 
 /**
  * 集中显示文章的类
