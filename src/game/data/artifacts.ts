@@ -22,7 +22,7 @@ import { Random } from "@lib/random";
 import { RandomEvent } from "../../lib/random/api/RandomEvent";
 import { EntityHealthUtils } from "../../lib/toolkit/entity/EntityHealthUtils";
 import { addEffect } from "../../lib/toolkit/entity/entityUtils";
-import { ArtifactBaseEvent, ArtifactHitEntityEvent, ArtifactMineBlockEvent } from "@/lib/artifact";
+import { ArtifactBaseEvent, ArtifactHitEntityEvent, ArtifactHurtEvent, ArtifactMineBlockEvent } from "@/lib/artifact";
 
 const EVENT_BUS = EventBus.getInstance();
 
@@ -274,13 +274,15 @@ const invisibleCape = new Artifact(
   ARTIFACT_BODY,
   "textures/items/invisible_cape"
 );
-invisibleCape.onEquip((arg) => {
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+  if (arg.artifact?.typeId !== invisibleCape.typeId) return;
   addEffect(arg.source, "minecraft:invisibility", "infinite", {
     showParticles: false
   });
 });
-invisibleCape.onUnequip((player) => {
-  player.removeEffect("minecraft:invisibility");
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+  if (arg.artifact?.typeId !== invisibleCape.typeId) return;
+  arg.source.removeEffect("minecraft:invisibility");
 });
 
 const thornsCape = new Artifact(
@@ -296,7 +298,8 @@ const thornsCape = new Artifact(
   ARTIFACT_BODY,
   "textures/items/thorns_cape"
 );
-thornsCape.onHurt((arg) => {
+EVENT_BUS.on<ArtifactHurtEvent>("artifact:hurt", (arg) => {
+  if (arg.artifact?.typeId !== thornsCape.typeId) return;
   const { cause, damagingEntity } = arg.damageSource;
   if (cause === EntityDamageCause.entityAttack) return;
   if (!damagingEntity) return;
@@ -328,13 +331,15 @@ const fireCape = new Artifact(
   ARTIFACT_BODY,
   "textures/items/fire_cape"
 );
-fireCape.onEquip((arg) => {
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+  if (arg.artifact?.typeId !== fireCape.typeId) return;
   addEffect(arg.source, "minecraft:fire_resistance", "infinite", {
     showParticles: false
   });
 });
-fireCape.onUnequip((player) => {
-  player.removeEffect("minecraft:fire_resistance");
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+  if (arg.artifact?.typeId !== fireCape.typeId) return;
+  arg.source.removeEffect("minecraft:fire_resistance");
 });
 
 const magicFeatherCape = new Artifact(
