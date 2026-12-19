@@ -22,7 +22,12 @@ import { Random } from "@lib/random";
 import { RandomEvent } from "../../lib/random/api/RandomEvent";
 import { EntityHealthUtils } from "../../lib/toolkit/entity/EntityHealthUtils";
 import { addEffect } from "../../lib/toolkit/entity/entityUtils";
-import { ArtifactBaseEvent, ArtifactHitEntityEvent, ArtifactHurtEvent, ArtifactMineBlockEvent } from "@/lib/artifact";
+import {
+  ArtifactBaseEvent,
+  ArtifactHitEntityEvent,
+  ArtifactHurtEvent,
+  ArtifactMineBlockEvent
+} from "@/lib/artifact";
 
 const EVENT_BUS = EventBus.getInstance();
 
@@ -355,13 +360,15 @@ const magicFeatherCape = new Artifact(
   ARTIFACT_BODY,
   "textures/items/magic_feather_cape"
 );
-magicFeatherCape.onEquip((arg) => {
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+  if (arg.artifact?.typeId !== magicFeatherCape.typeId) return;
   addEffect(arg.source, "minecraft:slow_falling", "infinite", {
     showParticles: false
   });
 });
-magicFeatherCape.onUnequip((player) => {
-  player.removeEffect("minecraft:slow_falling");
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+  if (arg.artifact?.typeId !== magicFeatherCape.typeId) return;
+  arg.source.removeEffect("minecraft:slow_falling");
 });
 
 const minersGlove = new Artifact(
@@ -377,7 +384,8 @@ const minersGlove = new Artifact(
   ARTIFACT_HAND,
   "textures/items/miners_glove"
 );
-minersGlove.onMineBlock((arg) => {
+EVENT_BUS.on<ArtifactMineBlockEvent>("artifact:mine_block", (arg) => {
+  if (arg.artifact?.typeId !== minersGlove.typeId) return;
   arg.player.addEffect("minecraft:haste", 6000, {
     showParticles: false
   });
@@ -396,7 +404,8 @@ const fightersGlove = new Artifact(
   ARTIFACT_HAND,
   "textures/items/fighters_glove"
 );
-fightersGlove.onHitEntity((arg) => {
+EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+  if (arg.artifact?.typeId !== fightersGlove.typeId) return;
   const { hitEntity, damagingEntity } = arg;
   if (!hitEntity.isValid) return;
   hitEntity.applyDamage(Random.integer(12, 10), {
@@ -430,7 +439,8 @@ const engulfGlove = new Artifact(
   ARTIFACT_HAND,
   "textures/items/engulf_glove"
 );
-engulfGlove.onHitEntity((arg) => {
+EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+  if (arg.artifact?.typeId !== engulfGlove.typeId) return;
   const { hitEntity, damagingEntity } = arg;
   if (!damagingEntity.isValid) return;
   const rand = Random.integer(5, 1);
@@ -450,12 +460,13 @@ const rubyRing = new Artifact(
   ARTIFACT_HAND,
   "textures/items/ruby_ring"
 );
-rubyRing.onHitEntity((arg) => {
+EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+  if (arg.artifact?.typeId !== rubyRing.typeId) return;
   if (!arg.damagingEntity.isValid) return;
   new RandomEvent(0.8, () => {
     if (!(arg.damagingEntity instanceof Player)) return;
     arg.damagingEntity.addExperience(Random.integer(10, 5));
-  });
+  }).call();
 });
 
 const cursedRing = new Artifact(
