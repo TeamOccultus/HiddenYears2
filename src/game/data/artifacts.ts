@@ -301,7 +301,7 @@ const thornsCape = new Artifact(
 EVENT_BUS.on<ArtifactHurtEvent>("artifact:hurt", (arg) => {
   if (arg.artifact?.typeId !== thornsCape.typeId) return;
   const { cause, damagingEntity } = arg.damageSource;
-  if (cause === EntityDamageCause.entityAttack) return;
+  if (cause !== EntityDamageCause.entityAttack) return;
   if (!damagingEntity) return;
   damagingEntity.applyDamage(arg.damage * 1.2, {
     cause: EntityDamageCause.thorns,
