@@ -1,14 +1,24 @@
-import {
-  Player,
-} from "@minecraft/server";
+import { Player } from "@minecraft/server";
 import { ArtifactSlot } from "./ArtifactSlot";
 import { MessageFormData } from "@minecraft/server-ui";
 import { FormLike } from "@occultus/core";
 import { TextProvider } from "../../text/types/TextProvider";
 import { parseText } from "../../text";
-
+import {
+  ArtifactHurtEvent,
+  ArtifactHitEntityEvent,
+  ArtifactMineBlockEvent,
+  ArtifactBaseEvent
+} from "./EventData";
 /**
  * 表示饰品的类
+ *
+ * 可用事件回调：
+ * - `artifact:hit_entity`，在玩家击中实体后被发送，事件数据：{@link ArtifactHitEntityEvent}
+ * - `artifact:mine_block`，在玩家破坏方块后被发送，事件数据：{@link ArtifactMineBlockEvent}
+ * - `artifact:hurt`，在玩家受到伤害后被发送，事件数据：{@link ArtifactHurtEvent}
+ * - `artifact:equip`，在饰品被装备到槽位后被发送，事件数据：{@link ArtifactBaseEvent}
+ * - `artifact:unequip`，在饰品被卸下后被发送，事件数据：{@link ArtifactBaseEvent}
  */
 export class Artifact extends FormLike {
   /**

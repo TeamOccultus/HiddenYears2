@@ -1,4 +1,10 @@
-import { ARTIFACT_BODY, ARTIFACT_FEET, ARTIFACT_HAND, ARTIFACT_HEAD, ARTIFACT_RUNES } from "./artifactSlots";
+import {
+  ARTIFACT_BODY,
+  ARTIFACT_FEET,
+  ARTIFACT_HAND,
+  ARTIFACT_HEAD,
+  ARTIFACT_RUNES
+} from "./artifactSlots";
 import {
   Entity,
   EntityDamageCause,
@@ -10,12 +16,15 @@ import {
 import { default as crop } from "../../../config/crop.json";
 import { default as herd } from "../../../config/herd.json";
 import { Artifact } from "../../lib/artifact/api/Artifact";
-import { Format } from "../../lib/text/api/Format";
+import { Format } from "@lib/text";
 import { EventBus } from "@occultus/core";
-import { Random } from "../../lib/random/api/Random";
+import { Random } from "@lib/random";
 import { RandomEvent } from "../../lib/random/api/RandomEvent";
-import { EntityHealthUtils } from "@occultus/api";
+import { EntityHealthUtils } from "../../lib/toolkit/entity/EntityHealthUtils";
 import { addEffect } from "../../lib/toolkit/entity/entityUtils";
+import { ArtifactBaseEvent, ArtifactHitEntityEvent, ArtifactMineBlockEvent } from "@/lib/artifact";
+
+const EVENT_BUS = EventBus.getInstance();
 
 /**
  * 钻石制战士徽章
@@ -23,7 +32,6 @@ import { addEffect } from "../../lib/toolkit/entity/entityUtils";
 const diamondBadge = new Artifact(
   "hiddenyears:diamond_badge",
   { translate: "item.hiddenyears:diamond_badge" },
-
   {
     rawtext: [
       { translate: "item.hiddenyears:diamond_badge.story0" },
@@ -36,16 +44,16 @@ const diamondBadge = new Artifact(
   ARTIFACT_BODY,
   "textures/items/diamond_badge"
 );
-EventBus.getInstance()
-
-diamondBadge.onEquip((arg) => {
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+  if (arg.artifact.typeId !== diamondBadge.typeId) return;
   addEffect(arg.source, "minecraft:health_boost", "infinite", {
     amplifier: 4,
     showParticles: false
   });
 });
-diamondBadge.onUnequip((player) => {
-  player.removeEffect("minecraft:health_boost");
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+  if (arg.artifact.typeId !== diamondBadge.typeId) return;
+  arg.source.removeEffect("minecraft:health_boost");
 });
 
 /**
@@ -64,14 +72,17 @@ const goldenBadge = new Artifact(
   ARTIFACT_BODY,
   "textures/items/golden_badge"
 );
-goldenBadge.onEquip((arg) => {
+
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+  if (arg.artifact.typeId !== goldenBadge.typeId) return;
   addEffect(arg.source, "minecraft:health_boost", "infinite", {
     amplifier: 3,
     showParticles: false
   });
 });
-goldenBadge.onUnequip((player) => {
-  player.removeEffect("minecraft:health_boost");
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+  if (arg.artifact.typeId !== goldenBadge.typeId) return;
+  arg.source.removeEffect("minecraft:health_boost");
 });
 
 /**
@@ -90,14 +101,17 @@ const copperBadge = new Artifact(
   ARTIFACT_BODY,
   "textures/items/copper_badge"
 );
-copperBadge.onEquip((arg) => {
+
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+  if (arg.artifact.typeId !== copperBadge.typeId) return;
   addEffect(arg.source, "minecraft:health_boost", "infinite", {
     amplifier: 2,
     showParticles: false
   });
 });
-copperBadge.onUnequip((player) => {
-  player.removeEffect("minecraft:health_boost");
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+  if (arg.artifact.typeId !== copperBadge.typeId) return;
+  arg.source.removeEffect("minecraft:health_boost");
 });
 
 const maskOfTheSea = new Artifact(
@@ -115,13 +129,15 @@ const maskOfTheSea = new Artifact(
   ARTIFACT_HEAD,
   "textures/items/mask_of_the_sea"
 );
-maskOfTheSea.onEquip((arg) => {
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+  if (arg.artifact?.typeId !== maskOfTheSea.typeId) return;
   addEffect(arg.source, "minecraft:conduit_power", "infinite", {
     showParticles: false
   });
 });
-maskOfTheSea.onUnequip((player) => {
-  player.removeEffect("minecraft:conduit_power");
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+  if (arg.artifact?.typeId !== maskOfTheSea.typeId) return;
+  arg.source.removeEffect("minecraft:conduit_power");
 });
 
 const sparklingMask = new Artifact(
@@ -141,13 +157,16 @@ const sparklingMask = new Artifact(
   ARTIFACT_HEAD,
   "textures/items/sparkling_mask"
 );
-sparklingMask.onEquip((arg) => {
+
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:equip", (arg) => {
+  if (arg.artifact?.typeId !== sparklingMask.typeId) return;
   addEffect(arg.source, "minecraft:night_vision", "infinite", {
     showParticles: false
   });
 });
-sparklingMask.onUnequip((player) => {
-  player.removeEffect("minecraft:night_vision");
+EVENT_BUS.on<ArtifactBaseEvent>("artifact:unequip", (arg) => {
+  if (arg.artifact?.typeId !== sparklingMask.typeId) return;
+  arg.source.removeEffect("minecraft:night_vision");
 });
 
 const soldiersHelmet = new Artifact(
@@ -171,7 +190,9 @@ const soldiersHelmet = new Artifact(
   ARTIFACT_HEAD,
   "textures/items/soldiers_helmet"
 );
-soldiersHelmet.onHitEntity((arg) => {
+
+EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+  if (arg.artifact?.typeId !== soldiersHelmet.typeId) return;
   new RandomEvent(0.6, () => {
     arg.hitEntity.applyDamage(Random.integer(8, 2), {
       cause: EntityDamageCause.entityAttack,
@@ -197,7 +218,8 @@ const herdersHat = new Artifact(
   ARTIFACT_HEAD,
   "textures/items/herders_hat"
 );
-herdersHat.onHitEntity((arg) => {
+EVENT_BUS.on<ArtifactHitEntityEvent>("artifact:hit_entity", (arg) => {
+  if (arg.artifact?.typeId !== herdersHat.typeId) return;
   if (!arg.hitEntity.isValid) return;
   // @ts-ignore
   if (!herd[arg.hitEntity.typeId]) return;
@@ -223,7 +245,8 @@ const farmersHat = new Artifact(
   ARTIFACT_HEAD,
   "textures/items/farmers_hat"
 );
-farmersHat.onMineBlock((arg) => {
+EVENT_BUS.on<ArtifactMineBlockEvent>("artifact:mine_block", (arg) => {
+  if (arg.artifact?.typeId !== farmersHat.typeId) return;
   const currectId = arg.brokenBlockPermutation.type.id;
   // @ts-ignore
   if (!crop[currectId]) return;

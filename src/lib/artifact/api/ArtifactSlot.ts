@@ -72,11 +72,13 @@ export class ArtifactSlot extends FormLike {
           itemStack: event?.itemStack
         });
       }
-      EventBus.getInstance().emit<ArtifactBaseEvent>("artifact:equip", {
-        artifact: art,
-        source: player,
-        itemStack: event?.itemStack
-      });
+      if (artifact) {
+        EventBus.getInstance().emit<ArtifactBaseEvent>("artifact:equip", {
+          artifact,
+          source: player,
+          itemStack: event?.itemStack
+        });
+      }
     });
   }
   /**
