@@ -1,4 +1,10 @@
-import { Container, EquipmentSlot, ItemStack, Player } from "@minecraft/server";
+import {
+  Container,
+  EquipmentSlot,
+  HandSlot,
+  ItemStack,
+  Player
+} from "@minecraft/server";
 import {
   getContainer,
   getEquipmentItem,
@@ -224,4 +230,30 @@ export function replaceItemByTag(
     }
   }
   return amount;
+}
+
+export function toEquipSlot(handSlot: HandSlot): EquipmentSlot {
+  if (handSlot === HandSlot.Mainhand) return EquipmentSlot.Mainhand;
+  if (handSlot === HandSlot.Offhand) return EquipmentSlot.Offhand;
+  throw new Error();
+}
+
+export function toHandSlot(equipSlot: EquipmentSlot): HandSlot {
+  if (equipSlot === EquipmentSlot.Mainhand) return HandSlot.Mainhand;
+  if (equipSlot === EquipmentSlot.Offhand) return HandSlot.Offhand;
+  throw new Error();
+}
+
+export function isInHandSlot(player: Player, item: ItemStack) {
+  if (player.getItemInHandSlot(HandSlot.Mainhand).type.id === item.type.id) {
+    console.log(item.type.id);
+    return HandSlot.Mainhand;
+  }
+
+  if (player.getItemInHandSlot(HandSlot.Offhand).type.id === item.type.id) {
+    console.log(item.type.id);
+    return HandSlot.Offhand;
+  }
+
+  return undefined;
 }

@@ -1,7 +1,6 @@
 import { ItemComponentUseEvent, system } from "@minecraft/server";
 import { dehydrationEffect } from "../effects/dehydration";
 import { droughtEffect } from "../effects/drought";
-import { setEquipmentItem } from "@/lib/toolkit";
 
 /**
  * **内部组件**
@@ -25,7 +24,7 @@ function onUseCallback(arg0: ItemComponentUseEvent) {
   const player = arg0.source;
   droughtEffect.remove(player);
   dehydrationEffect.remove(player);
-  setEquipmentItem(player);
+  player.setItemInHandSlot(arg0.handSlot, undefined);
   player.playSound("ambient.weather.rain");
   player.addTag("hiddenyears:immune_desert_debuff");
   player.onScreenDisplay.setActionBar({

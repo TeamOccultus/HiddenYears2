@@ -37,5 +37,12 @@
  * @category Core
  */
 import { initialize } from "@initialize";
+import { HandSlot, world } from "@minecraft/server";
+import { isInHandSlot } from "./lib/toolkit";
 
 initialize();
+world.afterEvents.chatSend.subscribe((arg) => {
+  console.warn(
+    isInHandSlot(arg.sender, arg.sender.getItemInHandSlot(HandSlot.Mainhand))
+  );
+});
