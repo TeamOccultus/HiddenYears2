@@ -9,7 +9,11 @@ import { StaffParams } from "../components/StaffComponent/Params";
 import { getPastorLevel } from "../job/toolkit";
 import { getStaffAttack } from "../../core/WeaponToolUtils";
 import { Vector3Utils, toVec3 } from "@/lib/math";
-import { consumeDurability, setEquipmentItem, EntitiesUtils, EntityHealthUtils } from "@/lib/toolkit";
+import {
+  consumeDurability,
+  EntitiesUtils,
+  EntityHealthUtils
+} from "@/lib/toolkit";
 
 export class StaffEvents {
   static matchPresent(
@@ -40,7 +44,7 @@ export class StaffEvents {
     }
 
     const newItem = consumeDurability(itemStack, 1, source);
-    setEquipmentItem(source, newItem);
+    source.setItemInHandSlot(arg0.handSlot, newItem);
 
     source.addTag("hiddenyears:immune_magic_attack");
     if (params.sound_event) source.playSound(params.sound_event);
