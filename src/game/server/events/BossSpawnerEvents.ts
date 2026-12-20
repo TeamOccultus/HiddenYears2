@@ -9,20 +9,25 @@ import { kingOfRubyCutscene } from "../../data/cutscenes/kingOfRuby";
 import { mutasWrathCutscene } from "../../data/cutscenes/mutasWrath";
 import { pharaohsGhostCutscene } from "../../data/cutscenes/pharaohsGhost";
 import { Vector3Utils } from "@lib/math";
-import { getEquipmentItem, setEquipmentItem, consumeAmount } from "@lib/toolkit";
+import {
+  consumeAmount
+} from "@lib/toolkit";
 
 /**
  * @category Events
  */
 export class BossSpwanerEvents {
-  static matchCutscene(name: "king_of_ruby" | "mutas_wrath" | "pharaohs_ghost", player: Player){
-    if(name==="king_of_ruby"){
-     return kingOfRubyCutscene(player);
+  static matchCutscene(
+    name: "king_of_ruby" | "mutas_wrath" | "pharaohs_ghost",
+    player: Player
+  ) {
+    if (name === "king_of_ruby") {
+      return kingOfRubyCutscene(player);
     }
-    if(name==="mutas_wrath"){
+    if (name === "mutas_wrath") {
       return mutasWrathCutscene(player);
     }
-    if(name==="pharaohs_ghost"){
+    if (name === "pharaohs_ghost") {
       return pharaohsGhostCutscene(player);
     }
   }
@@ -33,7 +38,7 @@ export class BossSpwanerEvents {
     );
     player.playSound(params.client_events.sound_event ?? "empty");
     block.setType(params.transform_to);
-    if((params.cutscene)){
+    if (params.cutscene) {
       this.matchCutscene(params.cutscene, player);
       return;
     }
@@ -62,15 +67,15 @@ export class BossSpwanerEvents {
     arg0: BlockComponentPlayerInteractEvent,
     params: BossSpawnerParams
   ) {
-    const { player, block } = arg0;
-    const item = getEquipmentItem(player);
+    const { player, block, handSlot } = arg0;
+    const item = player.getItemInHandSlot(handSlot);
     if (params.key === "none") {
       this.onSpawn(block, player, params);
       return;
     }
     if (item.typeId === params.key) {
       this.onSpawn(block, player, params);
-      setEquipmentItem(player, consumeAmount(getEquipmentItem(player), 1));
+      player.setItemInHandSlot(handSlot, consumeAmount(item, 1));
       return;
     }
     player.onScreenDisplay.setActionBar({
