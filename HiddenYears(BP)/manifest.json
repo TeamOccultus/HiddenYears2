@@ -34,11 +34,11 @@
     },
     {
       "module_name": "@minecraft/server",
-      "version": "2.13.0"
+      "version": "beta"
     },
     {
       "module_name": "@minecraft/server-ui",
-      "version": "2.5.0"
+      "version": "beta"
     }
   ]
 }

@@ -3,7 +3,11 @@ import {
   ItemComponentUseEvent,
   system
 } from "@minecraft/server";
-import { consumeEquipmentAmount } from "@lib/toolkit";
+import {
+  consumeAmount,
+  consumeEquipmentAmount,
+  toEquipSlot
+} from "@lib/toolkit";
 import { MagicEnergy } from "../../../core/MagicEnergy";
 import { MagicEnergyParams } from "./Params";
 
@@ -23,11 +27,11 @@ function itemOnUse(
   arg0: ItemComponentUseEvent,
   arg1: CustomComponentParameters
 ) {
-  const { source, itemStack  } = arg0;
+  const { source, itemStack, handSlot } = arg0;
   const p = arg1.params as MagicEnergyParams;
   let num: number = 1;
   if (source.isSneaking) num = itemStack.amount;
-  consumeEquipmentAmount(source, num);
+  source.setItemInHandSlot(handSlot, consumeAmount(itemStack, num));
   source.onScreenDisplay.setActionBar({
     translate: "message.hiddenyears:ucv_add",
     with: [(p.magic_energy * num).toString()]
